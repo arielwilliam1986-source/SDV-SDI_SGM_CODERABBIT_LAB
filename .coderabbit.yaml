@@ -1,0 +1,65 @@
+# SDV-SDI_SGM_CODERABBIT_LAB
+# Configuración controlada de revisión técnica
+
+language: "es"
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  in_progress_fortune: false
+  review_status: true
+  collapse_walkthrough: false
+  changed_files_summary: true
+
+  auto_review:
+    enabled: true
+    drafts: false
+
+  tools:
+    # Python
+    ruff:
+      enabled: true
+    pylint:
+      enabled: true
+    flake8:
+      enabled: true
+
+    # Bash y YAML
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+
+    # Seguridad
+    gitleaks:
+      enabled: true
+    semgrep:
+      enabled: true
+
+    # GitHub Actions
+    actionlint:
+      enabled: true
+
+    # Tecnologías ajenas al laboratorio
+    biome:
+      enabled: false
+    hadolint:
+      enabled: false
+    swiftlint:
+      enabled: false
+    phpstan:
+      enabled: false
+    phpmd:
+      enabled: false
+    phpcs:
+      enabled: false
+    golangci-lint:
+      enabled: false
+    eslint:
+      enabled: false
+
+chat:
+  auto_reply: false
