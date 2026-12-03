@@ -1,0 +1,138 @@
+[
+  {
+    "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-back_mt_8_[C].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "PCM_16"
+  },
+  {
+    "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-full_mt_8_[E].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-lead_mt_8_[D].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "PCM_16"
+  },
+  {
+    "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-back_mt_0_[C].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "PCM_16"
+  },
+  {
+    "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-full_mt_0_[E].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-lead_mt_0_[D].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "PCM_16"
+  },
+  {
+    "path": "Para obtener SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_instrum_[B].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "PCM_16"
+  },
+  {
+    "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_restored_[A].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_instrum_[B].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "PCM_16"
+  },
+  {
+    "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_restored_[A].wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDV/Stems Masks Simples/Bs-Roformer_ver_2025.07_mt_81_instrum.wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Para obtener SDV/Stems Masks Simples/Mel-Band_ver_2024.10_mt_4_instrum.wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "FLOAT"
+  },
+  {
+    "path": "Theatre Of Tragedy - Highlights.wav",
+    "samplerate": 44100,
+    "channels": 2,
+    "frames": 1323000,
+    "duration": 30.0,
+    "subtype": "PCM_16"
+  }
+]
