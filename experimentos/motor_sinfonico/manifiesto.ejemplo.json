@@ -1,0 +1,93 @@
+{
+  "esquema": 1,
+  "mix": {
+    "archivo": "Mix original.flac",
+    "transformaciones_previas": null
+  },
+  "base": {
+    "bs-roformer": {
+      "vocal": {
+        "archivo": "Guias/bs-roformer_vocal.wav",
+        "modelo": "BS Roformer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": "Guias/bs-roformer_instrumental.wav",
+        "modelo": "BS Roformer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "mel-band": {
+      "vocal": {
+        "archivo": "Guias/mel-band_vocal.wav",
+        "modelo": "Mel-Band",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": "Guias/mel-band_instrumental.wav",
+        "modelo": "Mel-Band",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "polarformer": {
+      "vocal": {
+        "archivo": "Guias/polarformer_vocal.wav",
+        "modelo": "PolarFormer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": "Guias/polarformer_instrumental.wav",
+        "modelo": "PolarFormer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "sub-roformer": {
+      "vocal": {
+        "archivo": "Guias/sub-roformer_vocal.wav",
+        "modelo": "Sub Roformer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": "Guias/sub-roformer_instrumental.wav",
+        "modelo": "Sub Roformer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    }
+  },
+  "reverb": [
+    {
+      "archivo": "Guias/Reverb Instrument.wav",
+      "modelo": "Anvuew v2 mt3",
+      "version": null,
+      "servicio": "MVSep",
+      "modo": "extract-vocals-first",
+      "transformaciones_previas": null
+    }
+  ],
+  "karaoke": [
+    {
+      "archivo": "Guias/Karaoke Vocals Full.wav",
+      "modelo": "MVSep Team mt8",
+      "version": null,
+      "servicio": "MVSep",
+      "modo": "extract-vocals-first",
+      "transformaciones_previas": null
+    }
+  ]
+}
