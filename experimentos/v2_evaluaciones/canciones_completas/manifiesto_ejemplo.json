@@ -1,0 +1,13 @@
+{
+  "mix": "audio/mix.wav",
+  "reverb": [
+    {"nombre": "anvuew_mt3", "A": "audio/reverb1_restored.wav", "B": "audio/reverb1_instrument.wav", "D": "audio/reverb1_noreverb.wav"},
+    {"nombre": "sucial_mt4", "A": "audio/reverb2_restored.wav", "B": "audio/reverb2_instrument.wav", "D": "audio/reverb2_noreverb.wav"}
+  ],
+  "karaoke": [
+    {"nombre": "bs_roformer_mt8", "C": "audio/karaoke1_backs.wav", "D": "audio/karaoke1_lead.wav", "E": "audio/karaoke1_full.wav"},
+    {"nombre": "viperx_aufr33_mt0", "C": "audio/karaoke2_backs.wav", "D": "audio/karaoke2_lead.wav", "E": "audio/karaoke2_full.wav"}
+  ],
+  "apoyo_sdv": ["audio/bs_roformer_mt81_instrumental.wav", "audio/mel_band_mt4_instrumental.wav"],
+  "apoyo_sdi": ["audio/polarformer_mt163_vocals.wav", "audio/multichannel_mt3_vocals.wav"]
+}
