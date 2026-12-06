@@ -106,25 +106,31 @@ def lag_estimate(ref, sample):
     return LAG - best
 
 
+def alignment_starts(frames):
+    """Conserva inicio, centro y fin; añade ventanas sin solapar la guía."""
+    span = frames - WINDOW - 2*LAG
+    if span < 2*WINDOW:
+        return []
+    # Impar para conservar el centro. Máximo fijo, aun en pistas largas.
+    count = min(23, 2*(span // (2*WINDOW)) + 1)
+    return [LAG + i*span//(count-1) for i in range(count)]
+
+
 def alignment_diagnostic(paths, frames):
-    if frames < 3*WINDOW + 2*LAG:
-        return {str(p): [[], []] for p in paths[1:]}
-    starts = [LAG, (frames-WINDOW)//2, frames-WINDOW-LAG]
-    with sf.SoundFile(str(paths[0])) as mix:
-        reference = []
-        for pos in starts:
-            mix.seek(pos-LAG)
-            reference.append(read_block(mix, WINDOW+2*LAG))
+    starts = alignment_starts(frames)
     result = {}
-    for path in paths[1:]:
-        lags = [[], []]
-        with sf.SoundFile(str(path)) as guide:
-            for pos, ref in zip(starts, reference):
-                guide.seek(pos)
-                window = read_block(guide, WINDOW)
-                for c in range(2):
-                    lags[c].append(lag_estimate(ref[:, c], window[:, c]))
-        result[str(path)] = lags
+    with sf.SoundFile(str(paths[0])) as mix:
+        for path in paths[1:]:
+            lags = [[], []]
+            with sf.SoundFile(str(path)) as guide:
+                for pos in starts:
+                    mix.seek(pos-LAG)
+                    ref = read_block(mix, WINDOW+2*LAG)
+                    guide.seek(pos)
+                    window = read_block(guide, WINDOW)
+                    for c in range(2):
+                        lags[c].append(lag_estimate(ref[:, c], window[:, c]))
+            result[str(path)] = lags
     return result
 
 
@@ -141,6 +147,7 @@ def inventory(manifest_path):
     lags = alignment_diagnostic(paths, frames)
     for entry in entries[1:]:
         entry['retardos_indicativos_L_R'] = lags[entry['ruta']]
+        entry['inicios_ventanas_indicativas'] = alignment_starts(frames)
     sample = {'mix_sha256': entries[0]['sha256'], 'muestras': frames,
               'metodo': '', 'referencia': '',
               'guias': [{'sha256': item['sha256'], 'desplazamiento_L_R': [None, None]}
@@ -342,6 +349,8 @@ def main(engine):
     try:
         if args.inventario:
             _, entries, template, _ = inventory(args.manifiesto)
+            print(f'Ventanas indicativas (muestras de inicio): {entries[1]["inicios_ventanas_indicativas"]}',
+                  file=sys.stderr)
             for entry in entries[1:]:
                 print(f'{entry["ruta"]}: {entry["retardos_indicativos_L_R"]}', file=sys.stderr)
             print(json.dumps(template, ensure_ascii=False, indent=2))

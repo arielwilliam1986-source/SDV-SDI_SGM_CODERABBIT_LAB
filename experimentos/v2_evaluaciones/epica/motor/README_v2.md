@@ -45,9 +45,21 @@ python -m pip install -r requirements.txt
 python motor_propio_dual_v2.py --manifiesto /ruta/manifiesto.json --inventario > alineacion.json
 ```
 
-El inventario ordena las guías según el manifiesto y emite un JSON con hashes y offsets `null`. La salida de error muestra, por canal, indicios de retardo para las tres ventanas analizadas. Adjunta la referencia a una medición de sincronía o al registro de una exportación con índice de muestra común que cubra las 16 guías exactas. En el JSON, indica el `metodo` y la `referencia` de esa evidencia, y cambia los offsets a `[0, 0]` solo donde la referencia lo demuestre. El orden y los hashes ligan el JSON al Mix y a las 16 guías; el motor comprueba ese vínculo, pero no autentica el informe externo. Sin evidencia exacta, la guía queda sin verificar y se detiene la separación.
+<!-- coderabbit-ai-generated:v1 -->
 
-La correlación es un control adicional, por canal. Busca ±2048 muestras en tres ventanas de 16.384 muestras; solo registra picos con correlación absoluta ≥0,80 y una ventaja de al menos 0,015 respecto a picos alejados más de 32 muestras. Bloquea un retardo distinto de cero que se repita en dos ventanas del mismo canal. Una guía distinta del Mix, un silencio, una señal periódica, retardos fuera del rango o un desplazamiento variable pueden dejar el resultado ambiguo. Un pico en cero o la falta de un pico no certifican alineación. El motor conserva cada canal y no cambia automáticamente polaridad, ganancia o fase.
+<!-- coderabbit-ai-generated-section:v1:bb8a5e76b7da6c1c33f98682115c294dfb827cd735d7fbde01ad804c120c0beb -->
+
+El inventario ordena las guías según el manifiesto y emite un JSON con hashes y offsets `null`. La salida de error muestra, por canal, indicios de retardo para las ventanas analizadas. Adjunta la referencia a una medición de sincronía o al registro de una exportación con índice de muestra común que cubra las 16 guías exactas. En el JSON, indica el `metodo` y la `referencia` de esa evidencia, y cambia los offsets a `[0, 0]` solo donde la referencia lo demuestre. El orden y los hashes ligan el JSON al Mix y a las 16 guías; el motor comprueba ese vínculo, pero no autentica el informe externo. Sin evidencia exacta, la guía queda sin verificar y se detiene la separación.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:9636c40132324f24896f5c6eac108c41e1b6f4b51ccdb7e32a98ecac050d719c -->
+
+La correlación es un control adicional, por canal. Busca ±2048 muestras en hasta 23 ventanas distribuidas de 16.384 muestras, conservando inicio, centro y fin; solo registra picos con correlación absoluta ≥0,80 y una ventaja de al menos 0,015 respecto a picos alejados más de 32 muestras. Bloquea un retardo distinto de cero que se repita en dos ventanas del mismo canal. Una guía distinta del Mix, un silencio, una señal periódica, retardos fuera del rango o un desplazamiento variable pueden dejar el resultado ambiguo. Un pico en cero o la falta de un pico no certifican alineación. El motor conserva cada canal y no cambia automáticamente polaridad, ganancia o fase. El inventario indica los índices de inicio. Véase la [guía de canciones completas](../../canciones_completas/README.md).
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Ejecutar y comparar
 

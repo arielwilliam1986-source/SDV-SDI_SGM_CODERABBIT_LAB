@@ -19,7 +19,23 @@ python evaluar.py elis verificar --mix ../mis_datos/audio/mix.wav --corrida nuev
 
 Para Epica, usa `epica` en los tres comandos. Las rutas de argumentos se resuelven desde el directorio actual; el motor se localiza desde el propio script. La carpeta de salida debe ser nueva. Las salidas del motor y del verificador conservan el esquema v2 y los hashes; el verificador comprueba la corrida nueva con su subcarpeta `base/`. Si mueves la corrida, proporciona el mismo Mix mediante `--mix`: no se usan las rutas históricas del JSON para abrirlo. Conserva los 17 archivos de entrada sin cambios mientras se procesan; los hashes detectan modificaciones persistentes, pero no son un control de bloqueo contra escrituras concurrentes.
 
-El diagnóstico entrega `plantilla_evidencia_externa` con hashes y offsets nulos. Guárdala separadamente y documenta método, referencia y offsets por canal **solo con evidencia externa comprobada**. No rellenes la plantilla con los máximos de correlación. El ejecutor conserva la validación original de v2, incluida la comprobación de contradicciones de sus tres ventanas, y no utiliza el diagnóstico ampliado como prueba de alineación.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:cd8e462c615a4057eacaa4350e6c6809a4082c0655c61b1359cbc1ca880b3c6f -->
+
+El diagnóstico entrega `plantilla_evidencia_externa` con hashes y offsets nulos. Guárdala separadamente y documenta método, referencia y offsets por canal **solo con evidencia externa comprobada**. No rellenes la plantilla con los máximos de correlación. El ejecutor conserva la validación original de v2, incluida la comprobación de contradicciones de hasta 23 ventanas distribuidas, y no utiliza el diagnóstico ampliado como prueba de alineación.
+
+## Uso directo de los motores
+
+Los dos ejecutables nativos aceptan canciones completas desde el mismo contrato del manifiesto. Usa `--inventario` para comprobar las entradas y obtener una plantilla sin certificar; su salida de errores muestra el inicio de las ventanas y los retardos indicativos por canal. Usa `--alineacion evidencia_externa.json` para ejecutar. La guía del motor describe las dos convenciones:
+
+- [Elis: propio dual v2](../elis/motor/README_v2.md), opción `--vocal menos-res`.
+- [Epica: fusión dual v2](../epica/motor/README_v2.md), opción `--vocal mas-res`.
+
+La comprobación nativa conserva inicio, centro y fin y añade ventanas intermedias hasta un máximo de 23. La regla de bloqueo sigue siendo dos indicios del mismo retardo distinto de cero en un canal: con más cobertura puede detener una corrida que antes pasaba porque la discrepancia quedaba entre las tres ventanas. El motor no desplaza el audio ni rellena automáticamente la evidencia.
+
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Diagnóstico reproducible
 
