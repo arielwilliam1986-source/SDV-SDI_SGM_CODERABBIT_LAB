@@ -1,0 +1,122 @@
+{
+  "mix_sha256": "3e0f1a87ba2bb0b77f4e325a1061902e869c14033225d47fba1cc6f8f317c37f",
+  "muestras": 1323000,
+  "metodo": "Correlación por canal del fragmento completo y sus dos mitades: máximo en cero en búsqueda ±2048. Los desplazamientos expresan los máximos observados, no prueban la fase o ausencia de desviaciones locales.",
+  "referencia": "Will indica que los archivos completos estaban alineados; se usó el extractor compartido que aplica los mismos índices. No se dispone aquí de los originales completos ni sus hashes.",
+  "guias": [
+    {
+      "sha256": "689ac704064d765f53c3dee759136bd328320c76df775b070e99a93e0ee1e986",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "b955c1312f1ec67a64393d89587c596efa70a9ca2d65b0cc070961f2c2520cb4",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "5d28b7c6d9c0e247742bd3485f611de8e327d8660d96789ad18fd18d39beaa8e",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "938ad2d23927672ca5b92d4101a79d37d3c73696515977b9fabfd710dc4d5565",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "b453aa147040c7e687b96efd5dddf3b46f38eb872c1c6b6006bdcc6cdc1bb472",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "915ad558cdc2d718dcec89d9ddd5bf1cb5a1d2ab24bcb4b3dccdb7e44480b8f5",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "55987bf25b9a5fa80d0dcbf6bc6b90aae423a80c1870e694ba578fd0cbdd1bfe",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "278b494446558d122df1bd26b5bdadc812266886cb0429f49bfcc60445f5bc1a",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "9debc380c8881d4607dbdfdf91911fe1f6d083167b79aa3785207a54ab14e10a",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "aedd336d3c6af10bdfcdf167d3c840ffd0b27a45390cc30f05755880fd882bd9",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "0398ce38cdd6ef19ad7d52595b96551f5a55d0b719242345603a128778eecd66",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "9b179a683ed41e0e82d294973400805fa0132f7ef1349776b081d38232afae5f",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "944b266e483e89710862682c0106b5c11cfa98f29a773dcc399b6b8ef584270b",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "60d5f1b09bed9f5e32c7ea09ce475041b5e087e4163c9a957b415f8d68a3308f",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "d6abaafd8daad1f84b623209ba87ffaab623efc9e82595a1835b0811a7081999",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "6483045ca995280889ce95aa4b33f670fdd1023a9f5dd3d4583333b4d598c7ed",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    }
+  ],
+  "limitaciones": "La guía Sucial NoReverb tiene correlación débil en una de las mitades. Este método no garantiza alineación perfecta de todas las muestras. No se aplicó corrección.",
+  "diagnostico_canal_sha256": "ec7fd19dd2dbb7ec4ac2552350d3a84c98a0fcb0f4453717b59d1c6d10bcdc5c"
+}

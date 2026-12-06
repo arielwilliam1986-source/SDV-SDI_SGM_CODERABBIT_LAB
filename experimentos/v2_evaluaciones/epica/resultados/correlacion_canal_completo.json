@@ -1,0 +1,679 @@
+{
+  "_provenance": "CodeRabbit, correlación por canal; no garantiza alineación perfecta o fase",
+  "mix_sha256": "3e0f1a87ba2bb0b77f4e325a1061902e869c14033225d47fba1cc6f8f317c37f",
+  "limite_busqueda_muestras": 2048,
+  "resultados": [
+    {
+      "archivo": "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_restored_[A].wav",
+      "sha256": "689ac704064d765f53c3dee759136bd328320c76df775b070e99a93e0ee1e986",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.9884397083609923,
+            "margen_segundo": 0.022790227423635123
+          },
+          {
+            "lag": 0,
+            "corr": 0.9894003170316836,
+            "margen_segundo": 0.019422687734727107
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9849771384010734,
+            "margen_segundo": 0.023018478150786503
+          },
+          {
+            "lag": 0,
+            "corr": 0.9850687507991823,
+            "margen_segundo": 0.019039130747568356
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9918883525594846,
+            "margen_segundo": 0.022577407109856895
+          },
+          {
+            "lag": 0,
+            "corr": 0.9938084886154592,
+            "margen_segundo": 0.019798255547890498
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_instrum_[B].wav",
+      "sha256": "b955c1312f1ec67a64393d89587c596efa70a9ca2d65b0cc070961f2c2520cb4",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.9097631400429765,
+            "margen_segundo": 0.018060426465075996
+          },
+          {
+            "lag": 0,
+            "corr": 0.9181647423474958,
+            "margen_segundo": 0.01498734093716425
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9070362308267135,
+            "margen_segundo": 0.01847649656493633
+          },
+          {
+            "lag": 0,
+            "corr": 0.9135468447996584,
+            "margen_segundo": 0.014887819711310035
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9124256776825145,
+            "margen_segundo": 0.017659627518385457
+          },
+          {
+            "lag": 0,
+            "corr": 0.9227601940598256,
+            "margen_segundo": 0.015085832054596238
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav",
+      "sha256": "5d28b7c6d9c0e247742bd3485f611de8e327d8660d96789ad18fd18d39beaa8e",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.47753157409780883,
+            "margen_segundo": 0.018046449961750644
+          },
+          {
+            "lag": 0,
+            "corr": 0.4605158905062093,
+            "margen_segundo": 0.01703117376212354
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.4742930761289157,
+            "margen_segundo": 0.017949276397278502
+          },
+          {
+            "lag": 0,
+            "corr": 0.4616373241649788,
+            "margen_segundo": 0.0164695178157091
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.4812359111914412,
+            "margen_segundo": 0.01816696480516594
+          },
+          {
+            "lag": 0,
+            "corr": 0.46047314050433863,
+            "margen_segundo": 0.01757844885252935
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_restored_[A].wav",
+      "sha256": "938ad2d23927672ca5b92d4101a79d37d3c73696515977b9fabfd710dc4d5565",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.9183244311506511,
+            "margen_segundo": 0.01829268533376882
+          },
+          {
+            "lag": 0,
+            "corr": 0.9264348018112246,
+            "margen_segundo": 0.015213229925201688
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9242733630248869,
+            "margen_segundo": 0.018938514062109557
+          },
+          {
+            "lag": 0,
+            "corr": 0.9300880068877884,
+            "margen_segundo": 0.015340519682993659
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9125135663382489,
+            "margen_segundo": 0.01766133241308787
+          },
+          {
+            "lag": 0,
+            "corr": 0.9228281300797498,
+            "margen_segundo": 0.01508728578737395
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_instrum_[B].wav",
+      "sha256": "b453aa147040c7e687b96efd5dddf3b46f38eb872c1c6b6006bdcc6cdc1bb472",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.9097577566038957,
+            "margen_segundo": 0.018060628148161006
+          },
+          {
+            "lag": 0,
+            "corr": 0.9181602186873062,
+            "margen_segundo": 0.01498761958828887
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9070307180188298,
+            "margen_segundo": 0.018476850260186972
+          },
+          {
+            "lag": 0,
+            "corr": 0.9135420623213025,
+            "margen_segundo": 0.014888336389516144
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9124204165631024,
+            "margen_segundo": 0.017659682311282787
+          },
+          {
+            "lag": 0,
+            "corr": 0.9227559271078354,
+            "margen_segundo": 0.015085877917179191
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav",
+      "sha256": "915ad558cdc2d718dcec89d9ddd5bf1cb5a1d2ab24bcb4b3dccdb7e44480b8f5",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.19270603198002756,
+            "margen_segundo": 0.004513494468400853
+          },
+          {
+            "lag": 0,
+            "corr": 0.19206926449038583,
+            "margen_segundo": 0.004072097287871973
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.27332108041430225,
+            "margen_segundo": 0.006412348874873519
+          },
+          {
+            "lag": 0,
+            "corr": 0.27123988799084936,
+            "margen_segundo": 0.005759201602631159
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.022088088714139892,
+            "margen_segundo": 0.0003634655483151991
+          },
+          {
+            "lag": 0,
+            "corr": 0.01907022825248851,
+            "margen_segundo": 0.0002657909540768645
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-back_mt_8_[C].wav",
+      "sha256": "55987bf25b9a5fa80d0dcbf6bc6b90aae423a80c1870e694ba578fd0cbdd1bfe",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.473331579591657,
+            "margen_segundo": 0.022428999206971167
+          },
+          {
+            "lag": 0,
+            "corr": 0.45983376569931983,
+            "margen_segundo": 0.017798653222917626
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.5099714934683532,
+            "margen_segundo": 0.025307807673454807
+          },
+          {
+            "lag": 0,
+            "corr": 0.4995950938225267,
+            "margen_segundo": 0.019651782380572136
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.4643628562491568,
+            "margen_segundo": 0.019962661373206403
+          },
+          {
+            "lag": 0,
+            "corr": 0.44357985758979995,
+            "margen_segundo": 0.016594283635116225
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-lead_[D].wav",
+      "sha256": "278b494446558d122df1bd26b5bdadc812266886cb0429f49bfcc60445f5bc1a",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.4573524086855719,
+            "margen_segundo": 0.016949481013562973
+          },
+          {
+            "lag": 0,
+            "corr": 0.4406796133601542,
+            "margen_segundo": 0.014983367458625552
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.43047316914441575,
+            "margen_segundo": 0.011434294667476752
+          },
+          {
+            "lag": 0,
+            "corr": 0.42405961500861433,
+            "margen_segundo": 0.00965403945788329
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.4893393684340382,
+            "margen_segundo": 0.021102764012295216
+          },
+          {
+            "lag": 0,
+            "corr": 0.4648053308025664,
+            "margen_segundo": 0.019059032128611764
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-full_[E].wav",
+      "sha256": "9debc380c8881d4607dbdfdf91911fe1f6d083167b79aa3785207a54ab14e10a",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.5244097064344138,
+            "margen_segundo": 0.022589696394769154
+          },
+          {
+            "lag": 0,
+            "corr": 0.5066878421192809,
+            "margen_segundo": 0.01882477497403895
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.5338031381187318,
+            "margen_segundo": 0.022582986885366307
+          },
+          {
+            "lag": 0,
+            "corr": 0.5216775667423477,
+            "margen_segundo": 0.017756431048469246
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.515083371288747,
+            "margen_segundo": 0.02260695707337057
+          },
+          {
+            "lag": 0,
+            "corr": 0.49130702735211995,
+            "margen_segundo": 0.019967297241554827
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-back_mt_0_[C].wav",
+      "sha256": "aedd336d3c6af10bdfcdf167d3c840ffd0b27a45390cc30f05755880fd882bd9",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.3361101269327983,
+            "margen_segundo": 0.016989799016744023
+          },
+          {
+            "lag": 0,
+            "corr": 0.319888921776842,
+            "margen_segundo": 0.013199776084246051
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.3472101367518252,
+            "margen_segundo": 0.024372852505522458
+          },
+          {
+            "lag": 0,
+            "corr": 0.33534325448542196,
+            "margen_segundo": 0.018722301330784452
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.3252816072027711,
+            "margen_segundo": 0.009796703701867304
+          },
+          {
+            "lag": 0,
+            "corr": 0.3043919674965846,
+            "margen_segundo": 0.007665899141863219
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-lead_[D].wav",
+      "sha256": "0398ce38cdd6ef19ad7d52595b96551f5a55d0b719242345603a128778eecd66",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.43699726326436755,
+            "margen_segundo": 0.01687039805131696
+          },
+          {
+            "lag": 0,
+            "corr": 0.42621320781856376,
+            "margen_segundo": 0.014846631834027568
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.44621759393002225,
+            "margen_segundo": 0.011430907882292007
+          },
+          {
+            "lag": 0,
+            "corr": 0.4407816158692107,
+            "margen_segundo": 0.009629979691715973
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.42784672856768835,
+            "margen_segundo": 0.022306332346279156
+          },
+          {
+            "lag": 0,
+            "corr": 0.41122240445690295,
+            "margen_segundo": 0.020314437178806877
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-full_[E].wav",
+      "sha256": "9b179a683ed41e0e82d294973400805fa0132f7ef1349776b081d38232afae5f",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.5244088797857037,
+            "margen_segundo": 0.022589972042696083
+          },
+          {
+            "lag": 0,
+            "corr": 0.5066891935587635,
+            "margen_segundo": 0.01882490744064408
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.5338036735853867,
+            "margen_segundo": 0.022583159244601414
+          },
+          {
+            "lag": 0,
+            "corr": 0.5216797638591036,
+            "margen_segundo": 0.01775639924797312
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.5150811771155717,
+            "margen_segundo": 0.02260733725381836
+          },
+          {
+            "lag": 0,
+            "corr": 0.4913074931295214,
+            "margen_segundo": 0.019967599458024454
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDV/Stems Masks Simples/Bs-Roformer_ver_2025.07_mt_81_instrum.wav",
+      "sha256": "944b266e483e89710862682c0106b5c11cfa98f29a773dcc399b6b8ef584270b",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.9097590284272743,
+            "margen_segundo": 0.018060796439374527
+          },
+          {
+            "lag": 0,
+            "corr": 0.9181613951622329,
+            "margen_segundo": 0.014987482096393112
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9070304799762007,
+            "margen_segundo": 0.018476994465714602
+          },
+          {
+            "lag": 0,
+            "corr": 0.9135417668092367,
+            "margen_segundo": 0.0148880278311051
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9124231475761952,
+            "margen_segundo": 0.017659874036155432
+          },
+          {
+            "lag": 0,
+            "corr": 0.9227585430444133,
+            "margen_segundo": 0.015085907557587652
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDV/Stems Masks Simples/Mel-Band_ver_2024.10_mt_4_instrum.wav",
+      "sha256": "60d5f1b09bed9f5e32c7ea09ce475041b5e087e4163c9a957b415f8d68a3308f",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.9071933884436463,
+            "margen_segundo": 0.01802849644247284
+          },
+          {
+            "lag": 0,
+            "corr": 0.916438296697341,
+            "margen_segundo": 0.014867546365352702
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9049103574868445,
+            "margen_segundo": 0.018384256001495625
+          },
+          {
+            "lag": 0,
+            "corr": 0.9120999608430549,
+            "margen_segundo": 0.014658084561639084
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.9094340033218651,
+            "margen_segundo": 0.017686684076402392
+          },
+          {
+            "lag": 0,
+            "corr": 0.9207645148980637,
+            "margen_segundo": 0.015073539920130052
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav",
+      "sha256": "d6abaafd8daad1f84b623209ba87ffaab623efc9e82595a1835b0811a7081999",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.5227647933926944,
+            "margen_segundo": 0.02256433586433837
+          },
+          {
+            "lag": 0,
+            "corr": 0.5057745354777872,
+            "margen_segundo": 0.01883877394337463
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.5295784348021122,
+            "margen_segundo": 0.022663965412148213
+          },
+          {
+            "lag": 0,
+            "corr": 0.5190201129405833,
+            "margen_segundo": 0.017871546757132095
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.5160311604767772,
+            "margen_segundo": 0.02247302576631871
+          },
+          {
+            "lag": 0,
+            "corr": 0.4922283450907812,
+            "margen_segundo": 0.01987048688985721
+          }
+        ]
+      }
+    },
+    {
+      "archivo": "For SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav",
+      "sha256": "6483045ca995280889ce95aa4b33f670fdd1023a9f5dd3d4583333b4d598c7ed",
+      "mediciones": {
+        "completo": [
+          {
+            "lag": 0,
+            "corr": 0.530063456612602,
+            "margen_segundo": 0.022571347682392773
+          },
+          {
+            "lag": 0,
+            "corr": 0.5108786183237504,
+            "margen_segundo": 0.01879746941191235
+          }
+        ],
+        "primera_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.5408783571905216,
+            "margen_segundo": 0.022733162111332472
+          },
+          {
+            "lag": 0,
+            "corr": 0.5266051885134166,
+            "margen_segundo": 0.017969484162579374
+          }
+        ],
+        "segunda_mitad": [
+          {
+            "lag": 0,
+            "corr": 0.5193257356741062,
+            "margen_segundo": 0.022418198919455512
+          },
+          {
+            "lag": 0,
+            "corr": 0.4947343897929207,
+            "margen_segundo": 0.01968113195492105
+          }
+        ]
+      }
+    }
+  ]
+}
