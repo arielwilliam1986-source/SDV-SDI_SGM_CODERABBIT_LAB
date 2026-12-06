@@ -1,0 +1,123 @@
+{
+  "mix_sha256": "f139e851c84f15a2bfc52579e97d9cc951be51ab99c406fa6a7edc6aa3625d48",
+  "muestras": 1323000,
+  "metodo": "Retardo estimado por maximo de correlacion: fragmento completo y dos mitades, L y R; seleccion 0 en ±2048. Estimacion, no prueba absoluta de fase o alineacion.",
+  "referencia": "Will reporta 16 guias completas con maxima correlacion en 0 global y ambas mitades mono; recorte usa mismos indices segun script recibido. Los archivos completos y hashes no estan disponibles aqui.",
+  "guias": [
+    {
+      "sha256": "0a44886028f66430a0a97a5958e4ec1cdc247ad19b7631da7527d43a8126ca15",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "ba09c5c19b9e3a8504f50f605eb46f0d6f1639919ded304577876cc5573bf5cc",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "9f626a152a9c80f61851d11fabfa205f0a5b765338d8e95ca8b44db8ba9e585f",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "614e1830204ed11e9875d716b09b6b76c188b303b064a3fb007ccf43ef6d8a91",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "e85d283ac6af1648337f113d7769cea466ae58c3b50042f2e8fcc9699e478695",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "a93f344d172650ddb5cefd173fc444f105501feca53ae640a20319855071395c",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "411618074836aebb6a071015ff009bdfebdbbffcda79c0bb7e6ccf250a409468",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "aa61c4844e824979de51e62bc90a071c8a73597e2c79c4f3fb1d49c54595b630",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "e26b5ca8c5eb262240ab88708a1ff57ce7db36eff6ac3bc4fc862d32b4f20416",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "54081b1895313e94c13562dd05676136de2fc7313ede99665e0f4de42745c0c7",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "af08cd67728772f8266c5d9144ca20561e4bdaaa8dbfcf3d912cc5cbb6f88f29",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "ce78277aa68b020f2d56f7ffc805e106a9ed4afe2dabd2513762baa776eadaf6",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "04c7ebf9dc011f7e0466af4259d6c0c96399f439099cbb19be05370eea60c2ec",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "f24f466f8fd5b495c0bafd9c71c6f055e7a73341a174a9d180fafd3b4d0c5916",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "bd03b288a9f8f38e6b82f52dc93787be02771f8ad5903f3125fa4c3cf951a3e1",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    },
+    {
+      "sha256": "13f3655bb6e79d19a24e4370a826c3345da4e2da7b0ad6cccd6dbf965b682ca2",
+      "desplazamiento_L_R": [
+        0,
+        0
+      ]
+    }
+  ],
+  "limitaciones": "En tres guias, algunas ventanas cortas arrojan picos no nulos; correlacion no garantiza alineacion exacta por muestra ni demuestra un retraso real. No se aplico correccion.",
+  "diagnostico_canal_sha256": "f03dbe0a324ac2c0ea4e5e40f907380dba5c7024f72c58383558ff84147adab0",
+  "diagnostico_ventanas_sha256": "cf8a036bad7eb445b37c09b173df142388472021984c79e35920488e628351f7"
+}

@@ -1,0 +1,20 @@
+{
+  "_provenance": "CodeRabbit: lectura independiente de las salidas; no es validacion perceptual",
+  "frames": 1323000,
+  "errores_maximos": {
+    "formula_v": 0.0,
+    "mix_pair": 0.0,
+    "mix_res": 0.0,
+    "v_vs_base": 4.656612873077393e-10
+  },
+  "diferencia_sdi_dos_stems_frente_a_base": {
+    "rms_L_R": [
+      0.0011018218847318967,
+      0.0011076669338198257
+    ],
+    "pico_L_R": [
+      0.00978405773639679,
+      0.011491335928440094
+    ]
+  }
+}

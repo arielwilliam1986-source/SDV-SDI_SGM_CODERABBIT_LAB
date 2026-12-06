@@ -1,0 +1,472 @@
+[
+  {
+    "archivo": "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": 261,
+          "pico": 0.04963,
+          "margen_lejos": 0.00369,
+          "score_cero": 0.00771
+        },
+        {
+          "lag_muestras": 276,
+          "pico": 0.05693,
+          "margen_lejos": 0.01064,
+          "score_cero": 0.02081
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.46359,
+          "margen_lejos": 0.01092,
+          "score_cero": 0.46359
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.60444,
+          "margen_lejos": 0.01783,
+          "score_cero": 0.60444
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.05068,
+          "margen_lejos": 0.01504,
+          "score_cero": 0.05068
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.08182,
+          "margen_lejos": 0.02831,
+          "score_cero": 0.08182
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": -99,
+          "pico": 0.25868,
+          "margen_lejos": 0.00154,
+          "score_cero": 0.01313
+        },
+        {
+          "lag_muestras": 33,
+          "pico": 0.1655,
+          "margen_lejos": 0.00764,
+          "score_cero": 0.04202
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.47328,
+          "margen_lejos": 0.01413,
+          "score_cero": 0.47328
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.61376,
+          "margen_lejos": 0.01915,
+          "score_cero": 0.61376
+        }
+      ],
+      [
+        {
+          "lag_muestras": -101,
+          "pico": 0.16418,
+          "margen_lejos": 0.00053,
+          "score_cero": 0.16366
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.22682,
+          "margen_lejos": 0.00356,
+          "score_cero": 0.22682
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-back_[C].wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.4152,
+          "margen_lejos": 0.13176,
+          "score_cero": 0.4152
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.40814,
+          "margen_lejos": 0.2446,
+          "score_cero": 0.40814
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.39949,
+          "margen_lejos": 0.03093,
+          "score_cero": 0.39949
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.55556,
+          "margen_lejos": 0.02973,
+          "score_cero": 0.55556
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.38264,
+          "margen_lejos": 0.06782,
+          "score_cero": 0.38264
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.3261,
+          "margen_lejos": 0.05136,
+          "score_cero": 0.3261
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-lead_[D].wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": -1029,
+          "pico": 0.19512,
+          "margen_lejos": 0.00363,
+          "score_cero": 0.02982
+        },
+        {
+          "lag_muestras": 1019,
+          "pico": 0.1503,
+          "margen_lejos": 0.01339,
+          "score_cero": 0.01442
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.4843,
+          "margen_lejos": 0.01704,
+          "score_cero": 0.4843
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.62912,
+          "margen_lejos": 0.02302,
+          "score_cero": 0.62912
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.14466,
+          "margen_lejos": 0.03957,
+          "score_cero": 0.14466
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.18908,
+          "margen_lejos": 0.05058,
+          "score_cero": 0.18908
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-full_[E].wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.41533,
+          "margen_lejos": 0.1316,
+          "score_cero": 0.41533
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.40823,
+          "margen_lejos": 0.24506,
+          "score_cero": 0.40823
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.48445,
+          "margen_lejos": 0.01709,
+          "score_cero": 0.48445
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.62936,
+          "margen_lejos": 0.02323,
+          "score_cero": 0.62936
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.38798,
+          "margen_lejos": 0.07022,
+          "score_cero": 0.38798
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.33588,
+          "margen_lejos": 0.05496,
+          "score_cero": 0.33588
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-back_[C].wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.41531,
+          "margen_lejos": 0.13158,
+          "score_cero": 0.41531
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.40823,
+          "margen_lejos": 0.24509,
+          "score_cero": 0.40823
+        }
+      ],
+      [
+        {
+          "lag_muestras": 2,
+          "pico": 0.37044,
+          "margen_lejos": 0.00601,
+          "score_cero": 0.36698
+        },
+        {
+          "lag_muestras": 1,
+          "pico": 0.51079,
+          "margen_lejos": 0.01193,
+          "score_cero": 0.51043
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.38284,
+          "margen_lejos": 0.06751,
+          "score_cero": 0.38284
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.32618,
+          "margen_lejos": 0.05062,
+          "score_cero": 0.32618
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-lead_[D].wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": 71,
+          "pico": 0.04523,
+          "margen_lejos": 0.0011,
+          "score_cero": 0.03495
+        },
+        {
+          "lag_muestras": -89,
+          "pico": 0.03991,
+          "margen_lejos": 0.00024,
+          "score_cero": 0.01681
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.48446,
+          "margen_lejos": 0.01713,
+          "score_cero": 0.48446
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.62939,
+          "margen_lejos": 0.02324,
+          "score_cero": 0.62939
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.10669,
+          "margen_lejos": 0.03761,
+          "score_cero": 0.10669
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.15709,
+          "margen_lejos": 0.04136,
+          "score_cero": 0.15709
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-full_[E].wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.41532,
+          "margen_lejos": 0.13159,
+          "score_cero": 0.41532
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.40823,
+          "margen_lejos": 0.24509,
+          "score_cero": 0.40823
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.48446,
+          "margen_lejos": 0.01709,
+          "score_cero": 0.48446
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.62937,
+          "margen_lejos": 0.02322,
+          "score_cero": 0.62937
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.38808,
+          "margen_lejos": 0.07024,
+          "score_cero": 0.38808
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.33588,
+          "margen_lejos": 0.05495,
+          "score_cero": 0.33588
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.42254,
+          "margen_lejos": 0.14419,
+          "score_cero": 0.42254
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.41459,
+          "margen_lejos": 0.24483,
+          "score_cero": 0.41459
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.4831,
+          "margen_lejos": 0.01665,
+          "score_cero": 0.4831
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.62953,
+          "margen_lejos": 0.02307,
+          "score_cero": 0.62953
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.40224,
+          "margen_lejos": 0.0723,
+          "score_cero": 0.40224
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.34633,
+          "margen_lejos": 0.04981,
+          "score_cero": 0.34633
+        }
+      ]
+    ]
+  },
+  {
+    "archivo": "For SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav",
+    "ventanas": [
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.42295,
+          "margen_lejos": 0.1343,
+          "score_cero": 0.42295
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.41202,
+          "margen_lejos": 0.2381,
+          "score_cero": 0.41202
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.48253,
+          "margen_lejos": 0.01501,
+          "score_cero": 0.48253
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.6275,
+          "margen_lejos": 0.02096,
+          "score_cero": 0.6275
+        }
+      ],
+      [
+        {
+          "lag_muestras": 0,
+          "pico": 0.44314,
+          "margen_lejos": 0.06958,
+          "score_cero": 0.44314
+        },
+        {
+          "lag_muestras": 0,
+          "pico": 0.36013,
+          "margen_lejos": 0.05861,
+          "score_cero": 0.36013
+        }
+      ]
+    ]
+  }
+]

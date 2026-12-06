@@ -1,0 +1,341 @@
+{
+  "files": [
+    {
+      "name": "MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-back_mt_8_[C].wav",
+      "peak": 0.3641357421875,
+      "rms": [
+        0.036761753207959165,
+        0.03909537156357217
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.2064329453444489
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.2152576704529402
+        }
+      ]
+    },
+    {
+      "name": "MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-full_mt_8_[E].wav",
+      "peak": 0.8615857362747192,
+      "rms": [
+        0.10475966121689817,
+        0.10826798206000407
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.4019784391454671
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.40759839571576234
+        }
+      ]
+    },
+    {
+      "name": "MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-lead_mt_8_[D].wav",
+      "peak": 0.742462158203125,
+      "rms": [
+        0.09310128325570323,
+        0.09512544683129764
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.3690267327087101
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.37373092151461
+        }
+      ]
+    },
+    {
+      "name": "MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-back_mt_0_[C].wav",
+      "peak": 0.465087890625,
+      "rms": [
+        0.03651159141741966,
+        0.03845978861610228
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.20235201003131054
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.20603622677052133
+        }
+      ]
+    },
+    {
+      "name": "MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-full_mt_0_[E].wav",
+      "peak": 0.8615293502807617,
+      "rms": [
+        0.10476090853130396,
+        0.1082690204199566
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.40197814728063763
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.40760064637901755
+        }
+      ]
+    },
+    {
+      "name": "MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-lead_mt_0_[D].wav",
+      "peak": 0.790008544921875,
+      "rms": [
+        0.09361962683081906,
+        0.0962533123917047
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.37089838023826016
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.37615960158560147
+        }
+      ]
+    },
+    {
+      "name": "BS-PolarFormer_mt_163_vocals.wav",
+      "peak": 0.8798012733459473,
+      "rms": [
+        0.10529737628837084,
+        0.10882223086312887
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.40227458194724774
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.408046569223303
+        }
+      ]
+    },
+    {
+      "name": "MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav",
+      "peak": 0.8757172226905823,
+      "rms": [
+        0.10489363130144337,
+        0.10856058573600127
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.4025807117566553
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.40878568873273935
+        }
+      ]
+    },
+    {
+      "name": "Reverb_Removal_by_anvuew_v2_mt_3_instrum_[B].wav",
+      "peak": 1.3006914854049683,
+      "rms": [
+        0.25321591356474954,
+        0.2583905425951766
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9254696123280108
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9239054515570575
+        }
+      ]
+    },
+    {
+      "name": "Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav",
+      "peak": 0.76690673828125,
+      "rms": [
+        0.09464865123880269,
+        0.09496724594423317
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.36641624035687664
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.37043385891561287
+        }
+      ]
+    },
+    {
+      "name": "Reverb_Removal_by_anvuew_v2_mt_3_restored_[A].wav",
+      "peak": 1.1138114929199219,
+      "rms": [
+        0.2715700470434552,
+        0.27681809805566854
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9906264609573474
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9894854319018468
+        }
+      ]
+    },
+    {
+      "name": "Reverb_Removal_by_sucial_mt_4_instrum_[B].wav",
+      "peak": 1.3008179664611816,
+      "rms": [
+        0.25321591853009484,
+        0.25839039192699315
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9254686633377205
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9239029227429641
+        }
+      ]
+    },
+    {
+      "name": "Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav",
+      "peak": 0.8287353515625,
+      "rms": [
+        0.09625425739549781,
+        0.09885553096973114
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.3771263590824238
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.3799840456855897
+        }
+      ]
+    },
+    {
+      "name": "Reverb_Removal_by_sucial_mt_4_restored_[A].wav",
+      "peak": 1.183618426322937,
+      "rms": [
+        0.2726059220158972,
+        0.27856436361052933
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9928012918871626
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9918397290877535
+        }
+      ]
+    },
+    {
+      "name": "Bs-Roformer_ver_2025.07_mt_81_instrum.wav",
+      "peak": 1.3007051944732666,
+      "rms": [
+        0.25321582436185525,
+        0.2583903352839839
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.925468995989702
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9239035615779563
+        }
+      ]
+    },
+    {
+      "name": "Mel-Band_ver_2024.10_mt_4_instrum.wav",
+      "peak": 1.3026235103607178,
+      "rms": [
+        0.25314351483254116,
+        0.2582415986649177
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.92527227414343
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 0.9234780487396479
+        }
+      ]
+    },
+    {
+      "name": "Theatre Of Tragedy - Highlights.wav",
+      "peak": 0.98773193359375,
+      "rms": [
+        0.27645487776493405,
+        0.28285797195558243
+      ],
+      "correlation": [
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 1.0
+        },
+        {
+          "lag_de_max_correlacion": 0,
+          "corr_cero": 1.0
+        }
+      ]
+    }
+  ],
+  "comparisons": {
+    "anvuew_v2": {
+      "rms_per_channel": [
+        2.00288174963774e-05,
+        1.8666088787553607e-05
+      ],
+      "peak": 3.0517578125e-05
+    },
+    "sucial": {
+      "rms_per_channel": [
+        1.9430780283745713e-05,
+        1.9074618148588547e-05
+      ],
+      "peak": 3.0517578125e-05
+    },
+    "124_bands_by_MVSep_Team": {
+      "rms_per_channel": [
+        0.0018455988181074303,
+        0.001987420830044421
+      ],
+      "peak": 0.025268882513046265
+    },
+    "viperx_and_aufr33": {
+      "rms_per_channel": [
+        3.35473740777389e-05,
+        3.3416927122284557e-05
+      ],
+      "peak": 6.103367519505465e-05
+    }
+  },
+  "lag_note": "Correlación con la mezcla solo es un indicio, no prueba que las fuentes estén alineadas."
+}

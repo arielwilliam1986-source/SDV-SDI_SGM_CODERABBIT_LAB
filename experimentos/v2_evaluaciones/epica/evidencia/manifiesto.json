@@ -1,0 +1,39 @@
+{
+  "mix": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/Epica - The Obsessive Devotion.wav",
+  "reverb": [
+    {
+      "nombre": "Reverb_Removal_by_anvuew_v2_mt_3_",
+      "A": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_restored_[A].wav",
+      "B": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_instrum_[B].wav",
+      "D": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav"
+    },
+    {
+      "nombre": "Reverb_Removal_by_sucial_mt_4_",
+      "A": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_restored_[A].wav",
+      "B": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_instrum_[B].wav",
+      "D": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav"
+    }
+  ],
+  "karaoke": [
+    {
+      "nombre": "MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_",
+      "C": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-back_mt_8_[C].wav",
+      "D": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-lead_[D].wav",
+      "E": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-full_[E].wav"
+    },
+    {
+      "nombre": "MVSep_Karaoke_Model_by_viperx_and_aufr33_",
+      "C": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-back_mt_0_[C].wav",
+      "D": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-lead_[D].wav",
+      "E": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-full_[E].wav"
+    }
+  ],
+  "apoyo_sdv": [
+    "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Simples/Bs-Roformer_ver_2025.07_mt_81_instrum.wav",
+    "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Simples/Mel-Band_ver_2024.10_mt_4_instrum.wav"
+  ],
+  "apoyo_sdi": [
+    "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav",
+    "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav"
+  ]
+}

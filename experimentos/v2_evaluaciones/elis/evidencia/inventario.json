@@ -1,0 +1,946 @@
+{
+  "repositorio_commit": "d74f2123c455cb0cfe26e7575731fb9cc104dedf",
+  "manifiesto_sha256": "600672735518a599b4ea177c47f92ae3f3302c43dce7d85d7213bdaa28200068",
+  "inputs": [
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/Elis - Die Stadt.wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "f139e851c84f15a2bfc52579e97d9cc951be51ab99c406fa6a7edc6aa3625d48",
+      "senal": {
+        "rms_L_R": [
+          0.4210031729616469,
+          0.4054978912035939
+        ],
+        "pico_L_R": [
+          0.999969482421875,
+          1.0
+        ],
+        "energia_L_R": [
+          234493.3775847135,
+          217538.95811645314
+        ],
+        "dc_media_L_R": [
+          0.0009926728517470355,
+          0.0010966013982632984
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          true
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_restored_[A].wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "0a44886028f66430a0a97a5958e4ec1cdc247ad19b7631da7527d43a8126ca15",
+      "senal": {
+        "rms_L_R": [
+          0.4071053550417626,
+          0.3922223960468676
+        ],
+        "pico_L_R": [
+          1.2272157669067383,
+          1.203725814819336
+        ],
+        "energia_L_R": [
+          219267.1008471681,
+          203528.21373206677
+        ],
+        "dc_media_L_R": [
+          0.0009904751115833335,
+          0.0009281367971556577
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          2708,
+          2012
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_instrum_[B].wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "ba09c5c19b9e3a8504f50f605eb46f0d6f1639919ded304577876cc5573bf5cc",
+      "senal": {
+        "rms_L_R": [
+          0.35921893093852875,
+          0.342812934756275
+        ],
+        "pico_L_R": [
+          1.2856733798980713,
+          1.2674503326416016
+        ],
+        "energia_L_R": [
+          170717.5919759316,
+          155479.8969965059
+        ],
+        "dc_media_L_R": [
+          0.0003516455680606065,
+          0.000443096049853401
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          1570,
+          974
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "9f626a152a9c80f61851d11fabfa205f0a5b765338d8e95ca8b44db8ba9e585f",
+      "senal": {
+        "rms_L_R": [
+          0.18393393026358307,
+          0.18377606692998355
+        ],
+        "pico_L_R": [
+          0.892547607421875,
+          0.8966064453125
+        ],
+        "energia_L_R": [
+          44759.326799022034,
+          44682.529392983764
+        ],
+        "dc_media_L_R": [
+          0.0006236269165869472,
+          0.0004698615964397912
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_restored_[A].wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "614e1830204ed11e9875d716b09b6b76c188b303b064a3fb007ccf43ef6d8a91",
+      "senal": {
+        "rms_L_R": [
+          0.4110540463216617,
+          0.3965867961973348
+        ],
+        "pico_L_R": [
+          1.227255940437317,
+          1.1808890104293823
+        ],
+        "energia_L_R": [
+          223541.2625635745,
+          208082.87799260175
+        ],
+        "dc_media_L_R": [
+          0.0010135149048836002,
+          0.0011222090098117793
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          true,
+          true
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          1989,
+          1585
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_instrum_[B].wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "e85d283ac6af1648337f113d7769cea466ae58c3b50042f2e8fcc9699e478695",
+      "senal": {
+        "rms_L_R": [
+          0.35921845503658645,
+          0.3428122357809319
+        ],
+        "pico_L_R": [
+          1.285702109336853,
+          1.2674058675765991
+        ],
+        "energia_L_R": [
+          170717.1396346278,
+          155479.26296848338
+        ],
+        "dc_media_L_R": [
+          0.00035169669215714185,
+          0.00044320792318151055
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          1570,
+          975
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "a93f344d172650ddb5cefd173fc444f105501feca53ae640a20319855071395c",
+      "senal": {
+        "rms_L_R": [
+          0.18994610863497197,
+          0.19033585424061197
+        ],
+        "pico_L_R": [
+          0.9663645029067993,
+          0.9337774515151978
+        ],
+        "energia_L_R": [
+          47733.21049750722,
+          47929.296592773106
+        ],
+        "dc_media_L_R": [
+          0.0006618182108767068,
+          0.0006790010865948398
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-back_[C].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "411618074836aebb6a071015ff009bdfebdbbffcda79c0bb7e6ccf250a409468",
+      "senal": {
+        "rms_L_R": [
+          0.07008504180027583,
+          0.0667768420778317
+        ],
+        "pico_L_R": [
+          0.585479736328125,
+          0.467132568359375
+        ],
+        "energia_L_R": [
+          6498.4610103257,
+          5899.451001925394
+        ],
+        "dc_media_L_R": [
+          2.318224110390684e-05,
+          -4.57233131968065e-07
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-lead_[D].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "aa61c4844e824979de51e62bc90a071c8a73597e2c79c4f3fb1d49c54595b630",
+      "senal": {
+        "rms_L_R": [
+          0.19135076107233165,
+          0.1901397635988075
+        ],
+        "pico_L_R": [
+          0.9295654296875,
+          0.890289306640625
+        ],
+        "energia_L_R": [
+          48441.79550839681,
+          47830.590594965965
+        ],
+        "dc_media_L_R": [
+          0.0005263471884522037,
+          0.0005312416958971088
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-full_[E].wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "e26b5ca8c5eb262240ab88708a1ff57ce7db36eff6ac3bc4fc862d32b4f20416",
+      "senal": {
+        "rms_L_R": [
+          0.20390160574747335,
+          0.20176243159458368
+        ],
+        "pico_L_R": [
+          1.0360342264175415,
+          0.9763786792755127
+        ],
+        "energia_L_R": [
+          55004.86916532462,
+          53856.78825631484
+        ],
+        "dc_media_L_R": [
+          0.0006411396276944726,
+          0.0006535134123764939
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          1,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-back_[C].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "54081b1895313e94c13562dd05676136de2fc7313ede99665e0f4de42745c0c7",
+      "senal": {
+        "rms_L_R": [
+          0.06997578064989425,
+          0.06663291704918864
+        ],
+        "pico_L_R": [
+          0.583953857421875,
+          0.46710205078125
+        ],
+        "energia_L_R": [
+          6478.214868014678,
+          5874.048074422404
+        ],
+        "dc_media_L_R": [
+          4.274011036706349e-05,
+          4.6443278917469764e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-lead_[D].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "af08cd67728772f8266c5d9144ca20561e4bdaaa8dbfcf3d912cc5cbb6f88f29",
+      "senal": {
+        "rms_L_R": [
+          0.19070533644205134,
+          0.18953225107755553
+        ],
+        "pico_L_R": [
+          0.9239501953125,
+          0.880950927734375
+        ],
+        "energia_L_R": [
+          48115.55903471075,
+          47525.4333646493
+        ],
+        "dc_media_L_R": [
+          0.0005675645339516015,
+          0.0005762104198775864
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-full_[E].wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "ce78277aa68b020f2d56f7ffc805e106a9ed4afe2dabd2513762baa776eadaf6",
+      "senal": {
+        "rms_L_R": [
+          0.2039022427068093,
+          0.2017637502223025
+        ],
+        "pico_L_R": [
+          1.0360982418060303,
+          0.9762969017028809
+        ],
+        "energia_L_R": [
+          55005.212820486464,
+          53857.49222568464
+        ],
+        "dc_media_L_R": [
+          0.0006407934015857262,
+          0.0006531553467306717
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          1,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDV/Stems Masks Simples/Bs-Roformer_ver_2025.07_mt_81_instrum.wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "04c7ebf9dc011f7e0466af4259d6c0c96399f439099cbb19be05370eea60c2ec",
+      "senal": {
+        "rms_L_R": [
+          0.3592190045085134,
+          0.34281320874354915
+        ],
+        "pico_L_R": [
+          1.2857551574707031,
+          1.2677605152130127
+        ],
+        "energia_L_R": [
+          170717.66190371563,
+          155480.14552581077
+        ],
+        "dc_media_L_R": [
+          0.0003516580448611082,
+          0.00044320224116358624
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          1570,
+          975
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDV/Stems Masks Simples/Mel-Band_ver_2024.10_mt_4_instrum.wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "f24f466f8fd5b495c0bafd9c71c6f055e7a73341a174a9d180fafd3b4d0c5916",
+      "senal": {
+        "rms_L_R": [
+          0.35943802546514864,
+          0.34307547091239954
+        ],
+        "pico_L_R": [
+          1.3114022016525269,
+          1.3725647926330566
+        ],
+        "energia_L_R": [
+          170925.90336082684,
+          155718.1302753547
+        ],
+        "dc_media_L_R": [
+          0.0002573724569761964,
+          0.0003607680081623775
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          1612,
+          1000
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "bd03b288a9f8f38e6b82f52dc93787be02771f8ad5903f3125fa4c3cf951a3e1",
+      "senal": {
+        "rms_L_R": [
+          0.20614589877363204,
+          0.20412169466977356
+        ],
+        "pico_L_R": [
+          1.0509934425354004,
+          1.0000232458114624
+        ],
+        "energia_L_R": [
+          56222.382081912445,
+          55123.67642872013
+        ],
+        "dc_media_L_R": [
+          0.0008538534969920005,
+          0.0008541373047447737
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          5,
+          1
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/elis-die-stadt-coderabbit-audio/For SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav",
+      "formato": "WAV",
+      "codificacion": "FLOAT",
+      "bits": 32,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "13f3655bb6e79d19a24e4370a826c3345da4e2da7b0ad6cccd6dbf965b682ca2",
+      "senal": {
+        "rms_L_R": [
+          0.2049529808953334,
+          0.20322540794933083
+        ],
+        "pico_L_R": [
+          1.0492364168167114,
+          1.0147202014923096
+        ],
+        "energia_L_R": [
+          55573.57335193907,
+          54640.64939505547
+        ],
+        "dc_media_L_R": [
+          0.0007355120979789828,
+          0.0007359978938999521
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          3,
+          1
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  ]
+}
