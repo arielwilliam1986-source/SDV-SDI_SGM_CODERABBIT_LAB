@@ -1,6 +1,7 @@
 # Generado por CodeRabbit. No usa audio de las canciones.
 import json
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 import sys
 import tempfile
@@ -51,7 +52,7 @@ class NativeTests(unittest.TestCase):
                         writer.write(rng.normal(0, .04, (min(65536, frames-pos), 2)))
                 names = [f'guia {i}.wav' for i in range(16)]
                 for name in names:
-                    (root/name).hardlink_to(mix)
+                    copyfile(mix, root / name)
                 manifest = root/'manifest.json'
                 manifest.write_text(json.dumps(dict(
                     mix=mix.name, reverb=[dict(zip(('nombre','A','B','D'), (str(i), *names[i*3:i*3+3]))) for i in range(2)],

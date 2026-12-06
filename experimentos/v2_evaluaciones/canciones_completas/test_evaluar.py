@@ -1,6 +1,7 @@
 # Generado por CodeRabbit. Solo audio sintético.
 import json
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 import sys
 import tempfile
@@ -32,7 +33,7 @@ class FullSongTests(unittest.TestCase):
             sf.write(self.root / f'guia {i}.wav', data, 44100, subtype='FLOAT')
         for n in range(2, 17):
             # Rutas distintas; el mismo contenido es válido para una fixture.
-            (self.root/f'guia {n}.wav').hardlink_to(self.root/'guia 0.wav')
+            copyfile(self.root / 'guia 0.wav', self.root / f'guia {n}.wav')
         names = [f'guia {i}.wav' for i in range(17)]
         self.manifest = self.root/'entradas.json'
         self.manifest.write_text(json.dumps(dict(
