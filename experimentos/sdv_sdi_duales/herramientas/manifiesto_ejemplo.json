@@ -1,0 +1,39 @@
+{
+  "mix": "Theatre Of Tragedy - Highlights.wav",
+  "reverb": [
+    {
+      "nombre": "anvuew_v2_mt_3",
+      "A": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_restored_[A].wav",
+      "B": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_instrum_[B].wav",
+      "D": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav"
+    },
+    {
+      "nombre": "sucial_mt_4",
+      "A": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_restored_[A].wav",
+      "B": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_instrum_[B].wav",
+      "D": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav"
+    }
+  ],
+  "karaoke": [
+    {
+      "nombre": "124_bands_by_MVSep_Team",
+      "C": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-back_mt_8_[C].wav",
+      "D": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-lead_mt_8_[D].wav",
+      "E": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-full_mt_8_[E].wav"
+    },
+    {
+      "nombre": "Model_by_viperx_and_aufr33",
+      "C": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-back_mt_0_[C].wav",
+      "D": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-lead_mt_0_[D].wav",
+      "E": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-full_mt_0_[E].wav"
+    }
+  ],
+  "apoyo_sdv": [
+    "Para obtener SDV/Stems Masks Simples/Bs-Roformer_ver_2025.07_mt_81_instrum.wav",
+    "Para obtener SDV/Stems Masks Simples/Mel-Band_ver_2024.10_mt_4_instrum.wav"
+  ],
+  "apoyo_sdi": [
+    "Para obtener SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav",
+    "Para obtener SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav"
+  ]
+}

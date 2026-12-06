@@ -1,0 +1,946 @@
+{
+  "repositorio_commit": "3b4e03545a030ed2004de210895a63771ca1f573",
+  "manifiesto_sha256": "f078906bd8d202599bc8abb79058408494e9b2be06267ae4ab122ce748907c7a",
+  "inputs": [
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/Epica - The Obsessive Devotion.wav",
+      "formato": "WAV",
+      "codificacion": "PCM_24",
+      "bits": 24,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "3e0f1a87ba2bb0b77f4e325a1061902e869c14033225d47fba1cc6f8f317c37f",
+      "senal": {
+        "rms_L_R": [
+          0.1230647534868246,
+          0.1305832519450703
+        ],
+        "pico_L_R": [
+          0.6074275970458984,
+          0.6275109052658081
+        ],
+        "energia_L_R": [
+          20036.747087672557,
+          22559.777065951268
+        ],
+        "dc_media_L_R": [
+          3.4073300192235368e-06,
+          -2.2016909657692425e-06
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_restored_[A].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "689ac704064d765f53c3dee759136bd328320c76df775b070e99a93e0ee1e986",
+      "senal": {
+        "rms_L_R": [
+          0.11764833540174088,
+          0.1250043282318075
+        ],
+        "pico_L_R": [
+          0.60626220703125,
+          0.623046875
+        ],
+        "energia_L_R": [
+          18311.816078565083,
+          20673.306587454863
+        ],
+        "dc_media_L_R": [
+          -9.62623140619095e-06,
+          9.011681658340419e-06
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_instrum_[B].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "b955c1312f1ec67a64393d89587c596efa70a9ca2d65b0cc070961f2c2520cb4",
+      "senal": {
+        "rms_L_R": [
+          0.1055962736644155,
+          0.11345096704954756
+        ],
+        "pico_L_R": [
+          0.551910400390625,
+          0.623016357421875
+        ],
+        "energia_L_R": [
+          14752.208094624802,
+          17028.49430608377
+        ],
+        "dc_media_L_R": [
+          -9.133590502173091e-06,
+          7.97862819172808e-06
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          null,
+          0
+        ],
+        [
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "5d28b7c6d9c0e247742bd3485f611de8e327d8660d96789ad18fd18d39beaa8e",
+      "senal": {
+        "rms_L_R": [
+          0.04234419612114891,
+          0.04237128352829647
+        ],
+        "pico_L_R": [
+          0.255401611328125,
+          0.266693115234375
+        ],
+        "energia_L_R": [
+          2372.179940428585,
+          2375.2158585460857
+        ],
+        "dc_media_L_R": [
+          -1.5746193768305933e-05,
+          -1.4211111148018235e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_restored_[A].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "938ad2d23927672ca5b92d4101a79d37d3c73696515977b9fabfd710dc4d5565",
+      "senal": {
+        "rms_L_R": [
+          0.10630425338158239,
+          0.11418260212303558
+        ],
+        "pico_L_R": [
+          0.551849365234375,
+          0.623046875
+        ],
+        "energia_L_R": [
+          14950.686241721734,
+          17248.832948298194
+        ],
+        "dc_media_L_R": [
+          -1.0184013383999434e-05,
+          7.2901027272888324e-06
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          null,
+          0
+        ],
+        [
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_instrum_[B].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "b453aa147040c7e687b96efd5dddf3b46f38eb872c1c6b6006bdcc6cdc1bb472",
+      "senal": {
+        "rms_L_R": [
+          0.1055952544424661,
+          0.11345013218424747
+        ],
+        "pico_L_R": [
+          0.551910400390625,
+          0.623016357421875
+        ],
+        "energia_L_R": [
+          14751.923317497596,
+          17028.243687740527
+        ],
+        "dc_media_L_R": [
+          -9.25026314779384e-06,
+          8.370420379523337e-06
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          null,
+          0
+        ],
+        [
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "915ad558cdc2d718dcec89d9ddd5bf1cb5a1d2ab24bcb4b3dccdb7e44480b8f5",
+      "senal": {
+        "rms_L_R": [
+          0.008072849252402725,
+          0.008419144504546436
+        ],
+        "pico_L_R": [
+          0.148284912109375,
+          0.137603759765625
+        ],
+        "energia_L_R": [
+          86.22109415382147,
+          93.77687831129879
+        ],
+        "dc_media_L_R": [
+          -1.6179298867984694e-05,
+          -1.6332486499374056e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-back_mt_8_[C].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "55987bf25b9a5fa80d0dcbf6bc6b90aae423a80c1870e694ba578fd0cbdd1bfe",
+      "senal": {
+        "rms_L_R": [
+          0.027363529158934367,
+          0.028116473687194724
+        ],
+        "pico_L_R": [
+          0.240142822265625,
+          0.19866943359375
+        ],
+        "energia_L_R": [
+          990.6130891861394,
+          1045.8792505133897
+        ],
+        "dc_media_L_R": [
+          -1.444441030535478e-05,
+          -3.099165013227513e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-lead_[D].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "278b494446558d122df1bd26b5bdadc812266886cb0429f49bfcc60445f5bc1a",
+      "senal": {
+        "rms_L_R": [
+          0.029766824236153785,
+          0.02961234058065425
+        ],
+        "pico_L_R": [
+          0.22479248046875,
+          0.211029052734375
+        ],
+        "energia_L_R": [
+          1172.2624406153336,
+          1160.1264155013487
+        ],
+        "dc_media_L_R": [
+          -1.5261487895939627e-05,
+          -1.780272791625331e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-full_[E].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "9debc380c8881d4607dbdfdf91911fe1f6d083167b79aa3785207a54ab14e10a",
+      "senal": {
+        "rms_L_R": [
+          0.05148389376202739,
+          0.05213834076941849
+        ],
+        "pico_L_R": [
+          0.3043212890625,
+          0.301055908203125
+        ],
+        "energia_L_R": [
+          3506.732312258333,
+          3596.451902942732
+        ],
+        "dc_media_L_R": [
+          -1.786000315924981e-05,
+          -4.10741227914777e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-back_mt_0_[C].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "aedd336d3c6af10bdfcdf167d3c840ffd0b27a45390cc30f05755880fd882bd9",
+      "senal": {
+        "rms_L_R": [
+          0.030075025298582813,
+          0.02978418559515202
+        ],
+        "pico_L_R": [
+          0.302337646484375,
+          0.29766845703125
+        ],
+        "energia_L_R": [
+          1196.6629550978541,
+          1173.630272402428
+        ],
+        "dc_media_L_R": [
+          -2.1405255353009258e-05,
+          -4.493075577670304e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-lead_[D].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "0398ce38cdd6ef19ad7d52595b96551f5a55d0b719242345603a128778eecd66",
+      "senal": {
+        "rms_L_R": [
+          0.03864975827388922,
+          0.039627965811433116
+        ],
+        "pico_L_R": [
+          0.2672119140625,
+          0.31170654296875
+        ],
+        "energia_L_R": [
+          1976.3024467555806,
+          2077.607017167844
+        ],
+        "dc_media_L_R": [
+          -1.1683711299189814e-05,
+          -1.118509605448082e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-full_[E].wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "9b179a683ed41e0e82d294973400805fa0132f7ef1349776b081d38232afae5f",
+      "senal": {
+        "rms_L_R": [
+          0.05148340075215119,
+          0.05213766508048768
+        ],
+        "pico_L_R": [
+          0.3043212890625,
+          0.30108642578125
+        ],
+        "energia_L_R": [
+          3506.6651516277343,
+          3596.3586868196726
+        ],
+        "dc_media_L_R": [
+          -1.783615193039021e-05,
+          -4.0863521515376983e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Simples/Bs-Roformer_ver_2025.07_mt_81_instrum.wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "944b266e483e89710862682c0106b5c11cfa98f29a773dcc399b6b8ef584270b",
+      "senal": {
+        "rms_L_R": [
+          0.10559523023556658,
+          0.11345015570714692
+        ],
+        "pico_L_R": [
+          0.551910400390625,
+          0.623016357421875
+        ],
+        "energia_L_R": [
+          14751.916553968564,
+          17028.25074905809
+        ],
+        "dc_media_L_R": [
+          -9.29538210683579e-06,
+          8.322948591328892e-06
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          null,
+          0
+        ],
+        [
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDV/Stems Masks Simples/Mel-Band_ver_2024.10_mt_4_instrum.wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "60d5f1b09bed9f5e32c7ea09ce475041b5e087e4163c9a957b415f8d68a3308f",
+      "senal": {
+        "rms_L_R": [
+          0.10516723854607245,
+          0.11313217978130588
+        ],
+        "pico_L_R": [
+          0.550872802734375,
+          0.6273193359375
+        ],
+        "energia_L_R": [
+          14632.575887886807,
+          16932.931605038233
+        ],
+        "dc_media_L_R": [
+          9.060053057681405e-06,
+          -6.487603450668461e-06
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          0,
+          null,
+          0
+        ],
+        [
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "d6abaafd8daad1f84b623209ba87ffaab623efc9e82595a1835b0811a7081999",
+      "senal": {
+        "rms_L_R": [
+          0.052478864979472815,
+          0.053348162848488236
+        ],
+        "pico_L_R": [
+          0.31866455078125,
+          0.321807861328125
+        ],
+        "energia_L_R": [
+          3643.583369593136,
+          3765.29303212557
+        ],
+        "dc_media_L_R": [
+          -2.5109877121421484e-05,
+          -2.9218977901490457e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ruta": "/home/vercel-sandbox/workspace/repos/epica-obsessive-devotion-coderabbit-audio/For SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav",
+      "formato": "WAV",
+      "codificacion": "PCM_16",
+      "bits": 16,
+      "muestras": 1323000,
+      "hz": 44100,
+      "canales": 2,
+      "sha256": "6483045ca995280889ce95aa4b33f670fdd1023a9f5dd3d4583333b4d598c7ed",
+      "senal": {
+        "rms_L_R": [
+          0.0521786188458613,
+          0.05266391748266301
+        ],
+        "pico_L_R": [
+          0.32110595703125,
+          0.306671142578125
+        ],
+        "energia_L_R": [
+          3602.010734147392,
+          3669.324894713238
+        ],
+        "dc_media_L_R": [
+          -3.621481551605017e-05,
+          -2.619400082081444e-05
+        ],
+        "silencio_L_R": [
+          false,
+          false
+        ],
+        "baja_energia_L_R": [
+          false,
+          false
+        ],
+        "dc_supera_0_001_L_R": [
+          false,
+          false
+        ],
+        "muestras_en_o_fuera_del_limite_nominal_L_R": [
+          0,
+          0
+        ]
+      },
+      "retardos_indicativos_L_R": [
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  ]
+}

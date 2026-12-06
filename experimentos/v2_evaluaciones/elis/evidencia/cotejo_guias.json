@@ -1,0 +1,113 @@
+{
+  "referencia": "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-full_[E].wav",
+  "retardos_indicativos": {
+    "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav": [
+      [
+        null,
+        0,
+        null
+      ],
+      [
+        null,
+        0,
+        null
+      ]
+    ],
+    "For SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav": [
+      [
+        null,
+        0,
+        null
+      ],
+      [
+        null,
+        0,
+        null
+      ]
+    ],
+    "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-back_[C].wav": [
+      [
+        0,
+        null,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_mt_8_vocals-lead_[D].wav": [
+      [
+        null,
+        0,
+        null
+      ],
+      [
+        null,
+        0,
+        null
+      ]
+    ],
+    "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-back_[C].wav": [
+      [
+        0,
+        null,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-lead_[D].wav": [
+      [
+        null,
+        0,
+        null
+      ],
+      [
+        null,
+        0,
+        null
+      ]
+    ],
+    "For SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_mt_0_vocals-full_[E].wav": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "For SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "For SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

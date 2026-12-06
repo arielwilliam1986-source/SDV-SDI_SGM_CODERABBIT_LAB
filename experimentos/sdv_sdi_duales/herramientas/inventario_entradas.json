@@ -1,0 +1,107 @@
+{
+  "commit": "0db668df9a2fb8bcafe86642f5ce9de52a5d23c7",
+  "files": [
+    {
+      "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-back_mt_8_[C].wav",
+      "git_blob": "b13536c0f53ecc44f275ddb2c42c4bef5b289db3",
+      "sha256": "6c8696f6bc1dd9303eb6a7e0e27df5132ce0c8d23d932b4a8fee726fbe5a8cc9",
+      "size": 5292044
+    },
+    {
+      "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-full_mt_8_[E].wav",
+      "git_blob": "ebb7f33ffdf4262c7bb90c13c1a464da2b6efa39",
+      "sha256": "4400437a0e111506e04d939f0cbf86d86f211533c55259d0a0a20bc4ca6110c8",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_BS-Roformer_124_bands_by_MVSep_Team_vocals-lead_mt_8_[D].wav",
+      "git_blob": "c0cbd97a198410c2573eae0c57cf976254c91696",
+      "sha256": "1a9087a2503beccee2ed06d1e673c9aa463d4dc571105976ec6e5c500a84acce",
+      "size": 5292044
+    },
+    {
+      "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-back_mt_0_[C].wav",
+      "git_blob": "faf50083ab26607a4c05c1ba53c18f7c7361618a",
+      "sha256": "0c52ac975a632171e224fcfb3f745111b1c812798d2b987f1654b870fc8220fc",
+      "size": 5292044
+    },
+    {
+      "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-full_mt_0_[E].wav",
+      "git_blob": "95c3c1fcd818a337c2685f6f55aa21441d097b4a",
+      "sha256": "909934703540f70541a809c994f5976d5f146e1c08fa4bd87d2c9069ec089c55",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDI/Stems Masks MVSep Karaoke/MVSep_Karaoke_Model_by_viperx_and_aufr33_vocals-lead_mt_0_[D].wav",
+      "git_blob": "dbaa3fbe4a74b9904df0fb1ab24ca59350ae4964",
+      "sha256": "1a4f1027246f3adf35494a4c341e9d2cb398e63c5b51be8c88dd9e63892dff07",
+      "size": 5292044
+    },
+    {
+      "path": "Para obtener SDI/Stems Masks Simples/BS-PolarFormer_mt_163_vocals.wav",
+      "git_blob": "37fe40eac62e006f5c498a7e3dc7e7a5f595f781",
+      "sha256": "a728fc5c7909ab5b39c969b3599b34099cae10c52695afab7601c7862ad2a3f6",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDI/Stems Masks Simples/MVSep_Multichannel_MelBand_Roformer_XL_mt_3_vocals.wav",
+      "git_blob": "ab2918b7552de2da70027d8cff7c9807cea73dd0",
+      "sha256": "fffa6ee39cee0e3eaf3b224590620b99d4af8ab2b633f4cc017e910319565400",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_instrum_[B].wav",
+      "git_blob": "f72d79e2d166150e4663247287a65bcbc6aa3560",
+      "sha256": "9c393740a227a57d0cfe35a2f1383051990e9f3c597d69df53508388f9ea8bf4",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_noreverb_[D].wav",
+      "git_blob": "ed74e97f125d2bc28cbbcd19181bb5ccea1907f4",
+      "sha256": "3574298b4bd85ce262b0c9e5a08b3fb264d00db877adc08417cc1e224cea1cea",
+      "size": 5292044
+    },
+    {
+      "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_anvuew_v2_mt_3_restored_[A].wav",
+      "git_blob": "de630b8c62361e1baee2c0c0d90e53d0f911c344",
+      "sha256": "17e259d3e59c68ae984b54333c7127f19cf458d7ccb4fbd3e6e65a2d15ccea5f",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_instrum_[B].wav",
+      "git_blob": "b585424ad09c9d5c91054b31a3d5ef147340c978",
+      "sha256": "f9e2ea9c61888515f018faa2a2435ad8985603bfd75e3c00f70fbd0935559abb",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_noreverb_[D].wav",
+      "git_blob": "10319feb5f89edc9dc43be5fe57d1be129771cf0",
+      "sha256": "e8ee972dfbec04af7b04e82e2afe7eb488378d71064984ab80d4602d1787acfa",
+      "size": 5292044
+    },
+    {
+      "path": "Para obtener SDV/Stems Masks Reverb Removal/Reverb_Removal_by_sucial_mt_4_restored_[A].wav",
+      "git_blob": "508587568be7ac7b488fbc1d74b2676d6ed02018",
+      "sha256": "46e4daafdeacc3f38950b2001b067a1b8ad84035c8f9fdbd6a395100f1b8c3c8",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDV/Stems Masks Simples/Bs-Roformer_ver_2025.07_mt_81_instrum.wav",
+      "git_blob": "74d8d2f30874e28e10e4373e5dc3b7bb44be80f6",
+      "sha256": "c8ffe72efdc256c5ec5f773af3018d63156a293399aa1f7a45829b08a5a9bf8a",
+      "size": 10584088
+    },
+    {
+      "path": "Para obtener SDV/Stems Masks Simples/Mel-Band_ver_2024.10_mt_4_instrum.wav",
+      "git_blob": "8f888c8639fab08f7f35beee49994c08cfd13e3e",
+      "sha256": "0838b7e3fc3995ce0761b69e30c75aad20a160f92d0166646adce7b27f99f785",
+      "size": 10584088
+    },
+    {
+      "path": "Theatre Of Tragedy - Highlights.wav",
+      "git_blob": "1b0c39c9179f8507735a8f8e8d3782be3f0b249c",
+      "sha256": "73e899d00d73633a388bf178ef7093f90d86395616305845cfaf0e71bffecf90",
+      "size": 5292044
+    }
+  ]
+}
