@@ -1,0 +1,60 @@
+Suite histórica: OPENBLAS_NUM_THREADS=1 /tmp/sgm-combinacion-env/bin/python -B -m unittest -v test_banco
+test_F1 (test_banco.FixturesTests.test_F1) ... ok
+test_F10 (test_banco.FixturesTests.test_F10) ... ok
+test_F11 (test_banco.FixturesTests.test_F11) ... ok
+test_F12 (test_banco.FixturesTests.test_F12) ... ok
+test_F2 (test_banco.FixturesTests.test_F2) ... ok
+test_F3 (test_banco.FixturesTests.test_F3) ... ok
+test_F4 (test_banco.FixturesTests.test_F4) ... ok
+test_F5 (test_banco.FixturesTests.test_F5) ... ok
+test_F6 (test_banco.FixturesTests.test_F6) ... ok
+test_F7 (test_banco.FixturesTests.test_F7) ... ok
+test_F8 (test_banco.FixturesTests.test_F8) ... ok
+test_F9 (test_banco.FixturesTests.test_F9) ... ok
+test_estereo_fuentes_y_aislamiento (test_banco.FixturesTests.test_estereo_fuentes_y_aislamiento) ... ok
+test_fase (test_banco.FixturesTests.test_fase) ... ok
+test_all_zero_mix_no_scores (test_banco.NumericsTests.test_all_zero_mix_no_scores) ... ok
+test_bateria_determinista (test_banco.NumericsTests.test_bateria_determinista) ... ok
+test_complement_orientation_and_fixed_control (test_banco.NumericsTests.test_complement_orientation_and_fixed_control) ... ok
+test_fusion_abstains (test_banco.NumericsTests.test_fusion_abstains) ... ok
+test_invalid_and_overflow (test_banco.NumericsTests.test_invalid_and_overflow) ... ok
+test_json_nonfinite_and_overflow (test_banco.NumericsTests.test_json_nonfinite_and_overflow) ... ok
+test_metrics_known (test_banco.NumericsTests.test_metrics_known) ... ok
+test_no_import_motor (test_banco.NumericsTests.test_no_import_motor) ... ok
+test_projection_complements_and_clipping (test_banco.NumericsTests.test_projection_complements_and_clipping) ... ok
+test_projection_limited_counts_by_candidate_and_channel (test_banco.NumericsTests.test_projection_limited_counts_by_candidate_and_channel) ... ok
+test_synthetic_reproducibility (test_banco.NumericsTests.test_synthetic_reproducibility) ... ok
+test_thresholds_strict (test_banco.NumericsTests.test_thresholds_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.264s
+
+OK
+Código de salida: 0
+Suite nueva: OPENBLAS_NUM_THREADS=1 /tmp/sgm-combinacion-env/bin/python -B -m unittest -v test_estrategias_combinacion
+test_N01_duplicacion (test_estrategias_combinacion.CombinationTests.test_N01_duplicacion) ... ok
+test_N02_error_compartido (test_estrategias_combinacion.CombinationTests.test_N02_error_compartido) ... ok
+test_N03_error_cruzado (test_estrategias_combinacion.CombinationTests.test_N03_error_cruzado) ... ok
+test_N04_familia_degradada (test_estrategias_combinacion.CombinationTests.test_N04_familia_degradada) ... ok
+test_N05_calidad_local (test_estrategias_combinacion.CombinationTests.test_N05_calidad_local) ... ok
+test_N06_cobertura_estereo (test_estrategias_combinacion.CombinationTests.test_N06_cobertura_estereo) ... ok
+test_N07_contradiccion (test_estrategias_combinacion.CombinationTests.test_N07_contradiccion) ... ok
+test_N08_fase (test_estrategias_combinacion.CombinationTests.test_N08_fase) ... ok
+test_N09_dominancia (test_estrategias_combinacion.CombinationTests.test_N09_dominancia) ... ok
+test_N10_pesos (test_estrategias_combinacion.CombinationTests.test_N10_pesos) ... ok
+test_N11_ausencia (test_estrategias_combinacion.CombinationTests.test_N11_ausencia) ... ok
+test_N12_polaridad_y_limites (test_estrategias_combinacion.CombinationTests.test_N12_polaridad_y_limites) ... ok
+test_aislamiento_izquierda_derecha (test_estrategias_combinacion.CombinationTests.test_aislamiento_izquierda_derecha) ... ok
+test_ceros_y_votos_ausentes (test_estrategias_combinacion.CombinationTests.test_ceros_y_votos_ausentes) ... ok
+test_cobertura_comun_vacia_y_resumen (test_estrategias_combinacion.CombinationTests.test_cobertura_comun_vacia_y_resumen) ... ok
+test_comparaciones_predeclaradas_y_reproducibilidad (test_estrategias_combinacion.CombinationTests.test_comparaciones_predeclaradas_y_reproducibilidad) ... ok
+test_estrategia_no_recibe_verdad (test_estrategias_combinacion.CombinationTests.test_estrategia_no_recibe_verdad) ... ok
+test_familias_renormalizan_en_dos_niveles (test_estrategias_combinacion.CombinationTests.test_familias_renormalizan_en_dos_niveles) ... ok
+test_intercambio_canales (test_estrategias_combinacion.CombinationTests.test_intercambio_canales) ... ok
+test_orientacion_y_metodos_separados (test_estrategias_combinacion.CombinationTests.test_orientacion_y_metodos_separados) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 7.841s
+
+OK
+Código de salida: 0
