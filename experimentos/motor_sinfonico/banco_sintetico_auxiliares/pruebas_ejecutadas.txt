@@ -1,0 +1,30 @@
+test_F1 (test_banco.FixturesTests.test_F1) ... ok
+test_F10 (test_banco.FixturesTests.test_F10) ... ok
+test_F11 (test_banco.FixturesTests.test_F11) ... ok
+test_F12 (test_banco.FixturesTests.test_F12) ... ok
+test_F2 (test_banco.FixturesTests.test_F2) ... ok
+test_F3 (test_banco.FixturesTests.test_F3) ... ok
+test_F4 (test_banco.FixturesTests.test_F4) ... ok
+test_F5 (test_banco.FixturesTests.test_F5) ... ok
+test_F6 (test_banco.FixturesTests.test_F6) ... ok
+test_F7 (test_banco.FixturesTests.test_F7) ... ok
+test_F8 (test_banco.FixturesTests.test_F8) ... ok
+test_F9 (test_banco.FixturesTests.test_F9) ... ok
+test_estereo_fuentes_y_aislamiento (test_banco.FixturesTests.test_estereo_fuentes_y_aislamiento) ... ok
+test_fase (test_banco.FixturesTests.test_fase) ... ok
+test_all_zero_mix_no_scores (test_banco.NumericsTests.test_all_zero_mix_no_scores) ... ok
+test_bateria_determinista (test_banco.NumericsTests.test_bateria_determinista) ... ok
+test_complement_orientation_and_fixed_control (test_banco.NumericsTests.test_complement_orientation_and_fixed_control) ... ok
+test_fusion_abstains (test_banco.NumericsTests.test_fusion_abstains) ... ok
+test_invalid_and_overflow (test_banco.NumericsTests.test_invalid_and_overflow) ... ok
+test_json_nonfinite_and_overflow (test_banco.NumericsTests.test_json_nonfinite_and_overflow) ... ok
+test_metrics_known (test_banco.NumericsTests.test_metrics_known) ... ok
+test_no_import_motor (test_banco.NumericsTests.test_no_import_motor) ... ok
+test_projection_complements_and_clipping (test_banco.NumericsTests.test_projection_complements_and_clipping) ... ok
+test_synthetic_reproducibility (test_banco.NumericsTests.test_synthetic_reproducibility) ... ok
+test_thresholds_strict (test_banco.NumericsTests.test_thresholds_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.117s
+
+OK
