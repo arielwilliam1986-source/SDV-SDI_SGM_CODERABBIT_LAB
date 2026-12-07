@@ -6,7 +6,15 @@ Para Will y para auditoría independiente de Cris. **Estado: diseño documental.
 
 ## 1. Alcance y arquitectura
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c31342013182239aefdeb203f707aa14740e8c784a9541b0f16bf14b7a0c35c0 -->
+
 El banco propuesto sería un experimento independiente, sin importar ni llamar al motor en sus pruebas principales y sin leer canciones. Operaría sobre arreglos de valores complejos sintéticos por canal, frecuencia y trama, con fuentes conocidas. Su objetivo es medir condiciones en que una guía aislada, reconstruida, fusionada o descartada se aproxima al reparto de referencia. No se autoriza todavía crearlo ni ejecutarlo.
+
+**Alcance metodológico.** Los coeficientes complejos elegidos de forma independiente por frecuencia y trama sirven para estudiar álgebra, orientación, fase, polaridad, contradicción, fusión y errores de candidatas. Esa elección no garantiza que el arreglo sea una STFT consistente: puede no existir una señal temporal que, analizada con la ventana y el salto correspondientes, produzca esos coeficientes. El banco puede validar propiedades matemáticas y comportamiento sintético; sus resultados no demuestran separación acústica ni calidad perceptual y no sustituyen pruebas posteriores con audio real autorizado.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Base documental: [revisión de candidatas en el commit 2a766bee36c4ee46aabeeac7e5e636c0597b8938](https://github.com/arielwilliam1986-source/SDV-SDI_SGM_CODERABBIT_LAB/blob/2a766bee36c4ee46aabeeac7e5e636c0597b8938/experimentos/motor_sinfonico/REVISION_CANDIDATAS_AUXILIARES_M0_M1.md); [fórmula y perfiles actuales](https://github.com/arielwilliam1986-source/SDV-SDI_SGM_CODERABBIT_LAB/blob/2a766bee36c4ee46aabeeac7e5e636c0597b8938/experimentos/motor_sinfonico/mascaras.py); [ejecución actual](https://github.com/arielwilliam1986-source/SDV-SDI_SGM_CODERABBIT_LAB/blob/2a766bee36c4ee46aabeeac7e5e636c0597b8938/experimentos/motor_sinfonico/motor_sinfonico.py#L211-L238). Rama autorizada: coderabbit/use-preferred-name/68ba415c, misma base 2a766bee36c4ee46aabeeac7e5e636c0597b8938.
 
@@ -72,22 +80,46 @@ En cada fixture y canal, primero clasificar X no finitos y magnitudes cuya energ
 
 Evaluar la división únicamente en las celdas válidas, evitando división anticipada; comprobar finitud de entradas y resultados y clasificar cualquier overflow como inválido explícito. Para celdas inválidas emitir estado NO_EVALUABLE y un valor ausente en el reporte, no cero, 0,5 ni NaN/Inf serializado como resultado válido. Registrar si falta energía, si hay valor no finito o si ocurrió overflow. Los valores inválidos no votan. El umbral es propio de este oráculo: **no reemplaza** el umbral 10⁻¹⁰ aplicado a |G|^1,8+|X−G|^1,8 por el motor actual, que tiene otra escala y se evalúa separadamente. Cubrir por debajo, igualdad y por encima de ambos límites.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:58bd6aadfe579daede7d85daee2c06fff830e5af8f832e64191f0f4a6de8e630 -->
+
+### Estado de evaluación por canal
+
+Aplicar las reglas existentes de validez a cada celda. Para el oráculo, cada canal se clasifica sobre la rejilla del fixture: **EVALUABLE** si todas las celdas son evaluables, **PARCIALMENTE_EVALUABLE** si solo una parte lo es y **NO_EVALUABLE** si ninguna lo es (o si no hay celdas). Informar el número de celdas evaluables y el total. La cobertura de una candidata o métrica puede ser menor: usar además sus condiciones de validez existentes y reportar su propio conjunto, sin cambiar retrospectivamente el estado del oráculo.
+
+Si X es finito e idénticamente cero en todo el canal, E_ref=0 y ninguna celda satisface la desigualdad estricta existente. El canal queda **NO_EVALUABLE**, ya sea por silencio o por cancelación entre fuentes no nulas. No emitir proyección, máscara evaluada ni puntuación para ese canal: marcar los valores como ausentes. Aunque el denominador de W pudiera superar su umbral por energía de la guía, eso no aporta información evaluable sobre X. Esto no modifica la fórmula ni la validez matemática de W; distingue esa validez de la posibilidad de puntuar o reportar una máscara del canal en el banco. Informar cobertura nula y motivo, sin introducir valores ficticios en promedios o puntuaciones conjuntas. Si el otro canal tiene datos, el resumen declara que solo ese canal contribuye; si ninguno contribuye, el resumen también es NO_EVALUABLE.
+
 ## 4. Candidatas y orientación
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Para comparar con el control existente sin reinterpretar M0/M1, definir aparte W_X(G)=|G|^1,8/(|G|^1,8+|X−G|^1,8), válido únicamente con denominador estrictamente mayor que 10⁻¹⁰. W es la razón vigente para el apoyo; p_X es la proyección propuesta. Deben producirse resultados separados. La comparación justa primaria usa el **mismo método de máscara** para todas las candidatas orientadas. En bins inválidos W no aporta voto; su 0,5 provisional no es evidencia.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:55c24c3b919257e3fecac29cfa22d945687b3a33a03ce82c690608f2a67c0fc3 -->
+
+Para un par aislado, m_V es la fracción de X que **se conserva en SDV**: SDV=m_V×X y SDI=(1−m_V)×X. m_I es la fracción que **se conserva en SDI**: SDI=m_I×X y SDV=(1−m_I)×X. Son dos formas de expresar el mismo reparto cuando una sola candidata define el par. Con apoyos independientes, cada rama usa su propia máscara; no se exige que las dos máscaras de conservación sumen uno.
+
+Para traducir el apoyo a la convención de eliminación usada por el motor, entregar **m_I a la rama SDV** como fracción instrumental a retirar, y **m_V a la rama SDI** como fracción vocal a retirar. La rama aplica a X el complemento de la máscara de eliminación final, después de la mezcla con la base que corresponda. Si una candidata vocal se usa para orientar SDV, primero se expresa como eliminación instrumental 1−m_V; eso no cambia el signo de la guía. En la tabla, m(G) significa W_X(G) o p⁰¹_X(G), según el ensayo y únicamente en sus celdas válidas. El nombre o la procedencia de G no certifica su validez ni que represente la fuente indicada.
+
 | Candidata | Hipótesis examinada | Orientación y referencia sintética |
 |---|---|---|
-| C | Guía parcial de voces de acompañamiento | W_X(C) o p⁰¹_X(C) como evidencia vocal para retirar de SDI; evaluar contra V total y, aparte, contra V_back. |
-| D_K | Guía parcial de voz principal | Igual orientación vocal; evaluar contra V y, aparte, V_lead. |
-| E | Guía de voz completa estimada | Orientación vocal para SDI; **control histórico**, no verdad. |
-| B | Guía instrumental estimada | Orientación instrumental a retirar de SDV; **control histórico**, no verdad. |
-| D_R | Guía vocal seca | Tratar como voz y usar su complemento instrumental 1−W_X(D_R) o 1−p⁰¹_X(D_R) para SDV. Evaluar omisión de colas. No llamarla guía instrumental por sí misma. |
-| A | Restored | Dos ensayos separados: A como indicio no clasificado; y W_X(A) o p⁰¹_X(A) como instrumental **solo bajo una hipótesis local explícita** de que A aproxima el complemento vocal. Una coincidencia en un fixture no redefine A. |
-| A−B | Diferencia de A y B | Hipótesis local de indicio vocal: orientar como voz y complementar para SDV; comparar contra V. No asumir que es voz pura. |
-| R₊=A−D_R | Reconstrucción instrumental hipotética | Máscara instrumental para SDV, comparar con I y B. |
-| R₋=A+D_R | Alternativa de signo para diagnóstico | Comparar también con I y B sin corregir ni invertir archivos. |
-| K=C+D_K | Reconstrucción vocal | Máscara vocal para SDI, comparar con V y con C, D_K y E. |
+| C | Guía parcial de voces de acompañamiento | m_V=m(C); retirar directamente de SDI. Evaluar contra V total y, aparte, V_back. |
+| D_K | Guía parcial de voz principal | m_V=m(D_K); retirar directamente de SDI. Evaluar contra V y, aparte, V_lead. |
+| E | Guía de voz completa estimada | m_V=m(E); retirar directamente de SDI. **Control histórico**, no verdad. |
+| B | Guía instrumental estimada | m_I=m(B); retirar directamente de SDV. **Control histórico**, no verdad. |
+| D_R | Guía vocal seca | Bajo la hipótesis vocal, m_V=m(D_R) y se entrega 1−m_V como eliminación instrumental en SDV. Evaluar omisión de colas. |
+| A | Restored | Como indicio no clasificado, no produce máscara. Solo bajo la hipótesis local de que aproxima el complemento vocal: m_I=m(A), retirada instrumental de SDV. |
+| A−B | Diferencia de A y B | Solo bajo la hipótesis local de indicio vocal: m_V=m(A−B) y se entrega 1−m_V como eliminación instrumental en SDV. Comparar contra V. |
+| R₊=A−D_R | Reconstrucción instrumental hipotética | m_I=m(R₊); retirada instrumental de SDV en el ensayo. Comparar con I y B. |
+| R₋=A+D_R | Alternativa diagnóstica con el signo opuesto de D_R | Misma orientación m_I=m(R₋) para contrastar con I y B; no selecciona ni corrige la polaridad. |
+| K=C+D_K | Reconstrucción vocal | m_V=m(K); retirar directamente de SDI y comparar con V, C, D_K y E. |
+
+La orientación indica qué fuente se intenta representar; la polaridad describe el signo de la **señal compleja**. Complementar una máscara (1−m) no equivale a cambiar el signo de su guía. La polaridad de D_R sigue **UNKNOWN**: D_R y −D_R son hipótesis de diagnóstico separadas, al igual que los signos de A−B cuando se prueba su interpretación vocal. Los ejemplos sintéticos pueden fijar un signo conocido, pero eso no valida la polaridad de una guía real. Ni el complemento ni el menor residual convierten una hipótesis de signo en una corrección automática.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Las diferencias ΔK=E−K y ΔR±=R±−B son información sobre discrepancias, no voces o instrumentos automáticamente. Se evalúan por bin y región. Aunque un residuo sea pequeño, seleccionar el signo que lo minimiza no garantiza que R sea correcto: para detectar esto los fixtures deben incluir fuentes y sesgos conocidos. No se modifica ninguna señal de usuario ni se corrige su polaridad.
 
@@ -153,4 +185,10 @@ Para métricas relativas, un denominador inferior o igual al umbral definido par
 
 ## 9. Pendientes y UNKNOWN
 
-Son **UNKNOWN** la precisión real por canción o región, el contenido adicional de cada señal, polaridad efectiva de D_R, los indicadores que puedan seleccionar una candidata sin fuentes verdaderas, los pesos útiles, la sensibilidad de ε_X a otras escalas, recursos en Termux y cualquier efecto audible. Los ejemplos de este documento son señales artificiales elegidas para falsar hipótesis, no distribuciones musicales. Queda por decidir el formato definitivo de los fixtures y reportes, políticas de abstención, reglas de combinación y criterios de escucha. Las conclusiones de diseño requieren auditoría; no se autoriza implementar ni modificar el motor.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:e7efa30c013a6eaefe491e248ad680c43f6a9470201c5176c78f4837267e0bcd -->
+
+Son **UNKNOWN** la precisión real por canción o región, el contenido adicional de cada señal, polaridad efectiva de D_R, los indicadores que puedan seleccionar una candidata sin fuentes verdaderas, los pesos útiles, la sensibilidad de ε_X a otras escalas, recursos en Termux y cualquier efecto audible. Los ejemplos de este documento son señales artificiales elegidas para falsar hipótesis, no distribuciones musicales. Queda por decidir el formato definitivo de los fixtures y reportes, políticas de abstención, reglas de combinación y criterios de escucha. La limitación de consistencia STFT de la sección 1 debe figurar también en las conclusiones y en cualquier informe derivado: las propiedades algebraicas verificables con estos arreglos no demuestran separación acústica ni calidad perceptual y no sustituyen pruebas posteriores con audio real autorizado. La aprobación final corresponde a la auditoría independiente; estas aclaraciones no autorizan implementar ni modificar el motor.
+
+<!-- /coderabbit-ai-generated:v1 -->
