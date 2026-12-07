@@ -1,0 +1,97 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+# Segunda revisión focalizada: máscaras M0, M1 y M2 del motor sinfónico
+
+**Para Will y Cris · Dictamen documental.** M0 puede servir de control. M1 y M2 quedan definidos abajo como propuestas para estimar una sola máscara vocal base en el sinfónico. La coincidencia con los núcleos Dual tiene condiciones locales; no implica reproducir sus motores ni sus salidas finales. Diseño: **entregado para auditoría**. Implementación: **NOT_AUTHORIZED**. Pruebas de máscaras, STFT/OLA, audio real y escucha: **NOT_EXECUTED**. Todos los números de ejemplo son deducciones, no mediciones.
+
+## Fuentes primarias y punto de comparación
+
+- [Diseño revisado, 9dc3359][dis]: en particular §§2–7 y 10. Este informe precisa sus criterios sin editarlo.
+- Dual v2, copia de Elis, 9b8e790: [EPS, mask_wiener, fusion_mask y own_mask][dual]. La comparación es contra estas funciones sobre tensores, no contra una corrida Dual con sus guías históricas.
+- Sinfónico, 3a4a1ea: [ratio, consensus, blend, familias y perfiles][mask]; [inventario, STFT por bloques, aplicación, métricas y procedencia][run]; [lectura, STFT y síntesis OLA][dsp].
+
+## M0: referencia y significado de «válido»
+
+Las cuatro familias obligatorias son BS-Roformer, Mel-Band Roformer, BS PolarFormer y Sub-RoFormer, en el orden de MODELS. Para cada una se exigen **dos archivos**, vocal e instrumental. El inventario rechaza un rol ausente, ruta repetida, formato o geometría incompatibles; se escanean las muestras para detectar valores no finitos. Copias de igual contenido en rutas distintas se registran como duplicadas. La abstención que sigue ocurre **después**, con todos los archivos presentes. Un iterable vacío tampoco es un caso soportado por consensus: no inicializaría los acumuladores.
+
+Para cada coordenada independiente (canal c, frecuencia f, trama t), sean Vj e Ij los coeficientes complejos de las dos guías del modelo j, a=|Vj|, b=|Ij|, p=1,8. La misma selección rige para los tres métodos: d=a^p+b^p; **J(c,f,t) contiene exactamente los j con d > 10⁻¹⁰**; n es su cardinal. Igualdad excluida. La prueba se hace sobre el d calculado, no sobre la amplitud del Mix. Ni J ni n se comparten entre canales, tramas o bins.
+
+En ratio, cada válido devuelve m=a^p/d y cada inválido devuelve provisionalmente 0,5 con indicador falso. consensus inicia suma de ceros (Float64 en este flujo) y conteo uint8; acumula en orden **solo** m válidos y una unidad por cada uno. Con n>0 devuelve B₀=suma/n y verdadero; con n=0 devuelve 0,5 y falso. render descarta el indicador de la **base** y usa B y 1−B; un apoyo válido aún puede actuar en un bin sin votos base. blend sí usa el indicador del **apoyo**. El diseño §3 corresponde al código; sería discrepante dividir siempre por cuatro, contar el 0,5 provisional, aplicar el neutro a un archivo ausente o desactivar automáticamente el apoyo donde n=0.
+
+**Oráculo M0:** con dos pares (1,0), uno (0,1) y uno (0,0), suma=2, conteo=3, B₀=2/3, instrumental=1/3. Cuatro pares nulos dan (0,5, falso); una sola guía vocal pura válida entre tres pares nulos da (1, verdadero). Verificar estas salidas y el numerador/conteo en el mismo bloque, en posiciones distintas.
+
+## M1: votos, pesos y vecindad
+
+En cada centro con n>0 formar solo para j∈J los valores lⱼ=ln(aⱼ+10⁻¹⁰)−ln(bⱼ+10⁻¹⁰). Este segundo 10⁻¹⁰ se suma a **magnitudes**, no a d. Ordenar los l como x₁≤…≤xₙ para la mediana. Para mediana m usar wⱼ=1/(1+|lⱼ−m|), S=Σwⱼ>0 y peso normalizado wⱼ/S. El centro g=Σ(wⱼlⱼ)/S conserva el orden de operaciones de Dual. h=1/(1+exp(−clip(p·g,−40,40))). Ningún voto ausente entra como logit cero.
+
+| n | Mediana y centro antes de suavizar | Oráculo de centro, con logits válidos dados |
+|---|---|---|
+| 0 | Sin mediana, pesos, g ni h; salida del centro 0,5. | Aun entre dos vecinos con h alto, queda 0,5. |
+| 1 | m=x₁; peso 1; g=x₁. | [1] → g=1. |
+| 2 | m=(x₁+x₂)/2; igual distancia; cada peso normalizado 1/2. | [0,2] → g=1. |
+| 3 | m=x₂; pesos por distancia. | [0,0,3] → w=(1,1,1/4); g=1/3. |
+| 4 | m=(x₂+x₃)/2, incluso si son distintos. | [0,0,2,4] → m=1, w=(1/2,1/2,1/2,1/4); g=8/7. |
+
+Estos oráculos admiten prueba desde magnitudes: elegir b=1 y a=(1+10⁻¹⁰)·exp(l)−10⁻¹⁰; para las familias ausentes del voto usar a=b=0. Con espectro constante en frecuencia la salida es la sigmoide indicada. En otro caso, primero calcular todos los h sin modificar sus vecinos; después suavizar.
+
+**Regla única de huecos y bordes.** Si n(f)=0, devolver 0,5. Si n(f)>0, tomar las posiciones f−1,f,f+1 con coeficientes 1/4,1/2,1/4, limitando cada índice al extremo más cercano. Replicar tanto valor como validez. Eliminar los términos con n=0, dividir la suma ponderada por la suma de coeficientes restantes y recortar a [0,1]. No saltar el hueco en busca de otro vecino; no suavizar en tiempo ni entre L y R. El divisor es al menos 1/2. Con un único bin válido en un eje de longitud uno, B=h.
+
+**Oráculo del suavizado aislado:** para h=(0,2; 0,8; hueco; 0,6), la salida es (0,35; 0,60; 0,50; 0,60). El segundo bin combina (0,25·0,2+0,5·0,8)/0,75. Útil para detectar a la vez relleno indebido con 0,5, borde sin replicación y filtrado en el eje equivocado.
+
+**Alcance de la equivalencia.** Cuatro válidos en el centro bastan para igualar h al núcleo own_mask antes de suavizar. Para garantizar el mismo B final basta que sean cuatro en cada posición distinta del stencil, con misma precisión y orden. Si algún vecino carece de votos o tiene votos parciales, su contribución puede cambiar aunque el centro tenga cuatro. Con n=1,2,3, la parte puntual equivale al núcleo sin suavizar restringido a los válidos; el original calcula también logits de los otros pares (0 para un par nulo) y siempre suaviza con tres coeficientes. No equivale en general a llamar al original con cuatro guías, ni a seleccionar una única lista de familias para todo el bloque. Puede haber igualdades accidentales.
+
+## M2: qué se promedia y cuándo puede cambiar el componente complejo
+
+Entrada Dual con forma (modelos,2,F,T); F=2049 y 1≤T≤32 en el sinfónico. Las siguientes operaciones son escalares por (c,f,t); sus salidas P,Q,C,B₂ tienen forma (2,F,T), sin suavizado. La adaptación filtra por el mismo J **antes de todas las medias**. n=0 → B₂=0,5 sin evaluar componentes (registrarlos como no aplicables). Dual sobre cuatro pares nulos devuelve 0,425. Con n>0, medias sobre n, no sobre cuatro. Con cuatro válidos la fórmula coincide localmente con fusion_mask.
+
+1. **P, magnitudes primero.** W(a,b)=a^p/(a^p+b^p) si la suma supera EPS Dual=10⁻²⁰; en otro caso 0,5. P=W(Σ|Vⱼ|/n,Σ|Iⱼ|/n). EPS aquí compara magnitudes elevadas a p. No tomar el módulo de las medias complejas.
+2. **Q, acuerdo.** mⱼ=W(|Vⱼ|,|Iⱼ|). Con n=1, Q=m₁ sin divisor n−1. En los demás casos qⱼ=max(10⁻⁶,1−Σₕ≠ⱼ |mⱼ−mₕ|/(n−1)); Q=Σ(qⱼmⱼ)/Σqⱼ. El tensor de diferencias del original tiene dos ejes de modelo (4×4 para cuatro); su diagonal suma cero. Con dos votos, ambos pesos son iguales, incluso para 0 y 1. El mínimo evita dividir por cero; el acuerdo no acredita exactitud.
+3. **C, medias complejas primero.** v=ΣVⱼ/n e i=ΣIⱼ/n. D=(v+i)+0,001·(|v|+|i|)+10⁻¹². Los dos últimos sumandos son **reales**; D es complejo y tiene unidades de coeficiente, distintas de las de la guarda de W. Si |D|≤10⁻²⁰, cociente complejo cero y C=0. Si |D|>10⁻²⁰, C=min(1,|v/D|); satura en 1 cuando |v|≥|D|. Si v=0, C=0 aun con guarda abierta. No se sustituye D por |D| más un piso, ni se proyecta la fase sobre X. Aunque el resultado sea una máscara real, el cálculo depende de las fases de las guías.
+4. **Salida.** B₂=clip(0,50P+0,35Q+0,15C,0,1). P,Q,C son adimensionales y acotados para entradas y operaciones finitas; la combinación convexa ya está en rango en aritmética exacta. El límite no avala un resultado numéricamente estable cerca de la guarda. Detectar intermedios no finitos como fallo, no como voto ausente. Conservar guardas, constantes y pesos heredados; otro regularizador requeriría otra variante.
+
+### Oráculos M2 que distinguen mecanismos (todos propuestos)
+
+| Caso y datos | Resultado manual y error que revelaría |
+|---|---|
+| Magnitudes frente a votos: tres válidos (V,I)=(1,0),(1,0),(0,4); cuarto nulo | P=1/(1+2^p); máscaras 1,1,0; q=(1/2,1/2,10⁻⁶); Q=1/(1+10⁻⁶); C=(2/3)/(2+0,002+10⁻¹²). Separar los tres términos detecta orden incorrecto, piso omitido o divisor fijo. |
+| Un único válido (1,1) | P=Q=1/2; C=1/(2+0,002+10⁻¹²). Evalúa ruta n=1 sin fingir que B₂=1/2. |
+| Cuatro pares de magnitudes unitarias: I=(−1,−1,−1,−1). A: V=(1,−1,1,−1); B: V=(1,1,1,1) | P=Q=1/2 en ambos. En A se cancela el numerador entre familias: v=0 y C=0 con guarda abierta. En B se cancela v+i: D=0,002+10⁻¹², C=1 por saturación. B₂ pasa de 0,425 a 0,575. La diferencia 0,15 es **alcanzable**; en general con P,Q fijos es 0,15·ΔC, no un cambio garantizado ni un porcentaje de sonoridad. En las máscaras finales la variación en magnitud es (1−r) o (1−k) veces la variación base. |
+| Rotación común | Para (1,1) y (−1,−1), P y Q no cambian. C vale respectivamente 1/(2+s) y 1/(2−s), s=0,002+10⁻¹². El sumando real impide invariancia general a rotación, incluso conjunta. |
+| Guarda y saturación, oráculo interno del cociente | Fijar v≠0 y entregar al paso de división D=0, un real representable justo inferior a EPS, EPS y su vecino superior: en los tres primeros C=0; en el último, para v=1, C=1. Con D=2 y v=1, C=1/2; con D=1, C=1. Comprobar también D imaginario del mismo módulo en este paso. Son datos del paso interno, no necesariamente D alcanzados por un único par válido. |
+
+**Cancelación frente a guarda:** un D pequeño no activa por sí solo la guarda (ejemplo B). Para un ensayo de extremo a extremo se puede construir en aritmética exacta v=1, i=−(1+0,001+10⁻¹²)/(1−0,001), que da D=0. En Float64, el redondeo de i y la cancelación al sumar pueden dejar |D| muy por encima de 10⁻²⁰. Registrar el D efectivamente calculado y exigir la rama correspondiente; no exigir C=0 a esa construcción redondeada. El oráculo interno con D inyectado verifica el comparador estricto. Registrar por separado fracciones de guarda cerrada, numerador cancelado y saturación con guarda abierta, tanto por conteo como ponderadas por |X|². Su incidencia en canciones es **UNKNOWN**.
+
+## Matriz de comparación y de verificación posterior
+
+**Único factor por lote:** el estimador de B sobre los mismos cuatro pares. Congelar bytes y SHA-256 del Mix, ocho guías, auxiliares EVF, manifiesto y evidencia de alineación; roles, orden, versiones de modelos cuando se conozcan, mismo segmento o canción completa. Igual geometría, 44.100 Hz, L/R independientes, mismas STFT Float64/Complex128, Hann periódica de 4096, salto 1024, bloque 32, centrado y ceros exteriores, p=1,8 y mismo J. Mantener mezcla de apoyos, síntesis OLA, longitud, títulos y WAV IEEE Float32 estéreo. No normalizar, desplazar, corregir polaridad, aplicar EQ ni reconciliar. Comparar cada tripleta **dentro** de un solo perfil; fijar pesos efectivos y registrar que no se usaron anulaciones de CLI. Conservar revisión, plataforma, versiones de Python, NumPy, SoundFile/libsndfile y huellas de muestras. Registrar n, máscara auxiliar e indicador por separado de B para verificar que el selector nunca intervenga en el apoyo.
+
+| Categoría (NOT_EXECUTED) | Comprobación y criterio |
+|---|---|
+| Máscara, cobertura e invariancias | Además de los oráculos anteriores, permutar conjuntamente los cuatro pares (24 órdenes) conservando identidad y asociación vocal/instrumental: mismo J por identidad y misma B dentro del redondeo. Replicar las cuatro guías iguales: el mismo voto puntual que con una sola válida, con vecindad idéntica. Intercambiar L/R y permutar tramas debe permutar las salidas de máscaras; perturbar un canal no debe cambiar el otro. M0 y M1 no cambian con fases de igual módulo. M0 es invariante a escala común por par solo sin cruce de umbral; M1 no es exactamente invariante por su piso aditivo, ni M2 por sus medias y constantes. No exigir invariancia a permutación arbitraria de frecuencias en M1. |
+| Umbrales y precisión | En las decisiones estrictas ensayar valor computado igual y vecinos representables a cada lado; registrar J, n y rama exactos. Para W, probar también directamente denominador bajo con pares pequeños: su guarda interna no sustituye la selección primaria. Para p·g, comparar saturación de argumento a ±40 y ambos lados. Las máscaras deben ser finitas, reales y acotadas. |
+| STFT/OLA, independiente del estimador | Proponer primero máscaras constantes 0, 1, 1/2 y Mix estéreo sintético con impulsos distintos por canal, en inicio, frontera entre bloques y última muestra; esperado 0, Mix o Mix/2. Probar longitud menor que la ventana, no múltiplo de salto y más de 32 tramas; exigir número de muestras, canales y padding correcto. OLA usa Hann de nuevo y suma de ventanas al cuadrado; con base sola el cierre se evalúa **después** de releer los WAV. Comparar M0 sin cambios con el motor fijado, por huella de muestras en entorno idéntico. |
+| Perfiles y apoyos | Sean Aᵣ y Aₖ las máscaras actuales de retirada, calculadas con (G,X−G); r,k son pesos locales, cero donde el apoyo se abstiene. Retención vocal u=B+r(1−Aᵣ−B); instrumental v=1−B+k(B−Aₖ). Comprobar base-sola (0,0), denso-duro (1/4,1/4), voces-multiples (1/4,1/3). Con B=3/4, Aᵣ=Aₖ=1/2: u,v son (3/4,1/4), (11/16,5/16), (11/16,1/3), respectivamente. Con solo Karaoke localmente inválido en denso-duro, (11/16,1/4). Verificar que la ausencia física de todo un grupo con peso no nulo se rechaza antes. |
+| Residual | Antes de OLA: (1−u−v)X. En el ejemplo voces-multiples es −X/48, en denso-duro sin Karaoke local +X/16. Después de síntesis comparar con la OLA lineal de ese residual, contando redondeo; el motor mide Mix−SDV−SDI sobre los WAV y no reparte el resultado. Si r=k, B se cancela de la suma aunque cada stem cambie. |
+| Escucha estéreo | Fijar pasajes y misma cadena con margen; ocultar método, aleatorizar orden, repetir y permitir «sin diferencia». Misma ganancia de reproducción, sin alterar los WAV; registrar diferencias de nivel que sesguen la preferencia. En SDV puntuar por separado naturalidad e intimidad (respiración, cercanía, timbre, coros/guturales y colas); en SDI, voz fantasma modular, ataques y continuidad de guitarras, violín o sintes. En ambos: posición, anchura y estabilidad estéreo respecto al Mix. Anotar canción, tiempo, stem, perfil y observación antes de revelar identidades. Distinguir discriminación, preferencia y reconstrucción. Sin fuentes aisladas verificadas, no asignar una «exactitud» de separación. |
+
+**Tolerancias: qué se puede fijar antes de tener medidas.** Conteos, indicadores, ramas de guarda y geometría son exactos: no usar tolerancia que cambie el lado de un umbral. Para el neutro 0,5 y extremos exactos de recorte comprobar igualdad. Para resultados fraccionarios o trascendentes, usar referencia independiente de mayor precisión sobre los valores de entrada realmente representados. Para casos regulares acotados se conserva 10⁻¹² absoluto del diseño como margen de regresión propuesto (unas 4500 veces el épsilon de Float64 a escala uno, holgado para reducciones de cuatro términos); no es una cota universal para log, exp o divisiones mal condicionadas. En estos últimos, verificar por etapas v,i,D, rama y C; cerca de cancelación, un error absoluto δD puede amplificarse en el cociente como |v|·|δD|/|D|². Una permutación en esa frontera puede cambiar de rama; documentar el caso con el orden canónico y reportar la sensibilidad por separado, sin exigir invariancia numérica incondicional ni ocultar el salto ampliando la tolerancia.
+
+Para cada muestra normal, el error de convertir un stem de Float64 a Float32 con redondeo al más cercano se acota por media ULP local (para subnormales, medio paso subnormal). En el cierre de dos stems se suman esas dos cotas **más** el error de análisis/síntesis Float64, que debe establecerse con los controles OLA de identidad y una referencia independiente para máscaras variables. Con picos ≤1 el presupuesto de redondeo de ambos WAV es a lo sumo 2⁻²³ en conjunto; el 10⁻⁶ del diseño es un techo provisional de regresión para esos fixtures, no una prueba de precisión de cada etapa. Para otros niveles fijar el presupuesto por muestra/escala antes del ensayo; si el término OLA no está caracterizado, dictamen numérico **UNKNOWN**. No imponer un umbral auditivo a partir del error de cierre.
+
+## Dictamen para Cris
+
+| Observación | Clasificación | Resolución documental o evidencia que falta |
+|---|---|---|
+| M0: archivo ausente frente a abstención y neutro provisional | REQUIRED CLARIFICATION | Resuelta arriba por inventory, ratio y consensus; exigir oráculo del conteo y del indicador. No se encontró discrepancia en su fórmula de consenso. |
+| M1: cobertura parcial, extremos y equivalencia | REQUIRED CLARIFICATION | Tabla n=0…4 y oráculo con hueco. La regla de vecindad es nueva frente a Dual. Cris debe ratificar esa política antes de implementar. |
+| M2: condición de guarda, saturación y alcance de 0,15 | REQUIRED CLARIFICATION | Distinguidos por oráculos independientes, incluido un extremo a extremo con P,Q constantes. Conservar término real; suprimirlo o cambiar la guarda sería otro método. |
+| Invariancia de permutación y tolerancia en punto singular | REQUIRED CLARIFICATION | Matizar la prueba general del §7 anterior: distinguir simetría matemática de sensibilidad Float64; registrar valores intermedios y orden, no ocultar cambios de rama. |
+| Corridas con variables distintas o M0 de control alterado | BLOCKER para interpretar la futura comparación | No comparar si difieren hashes, apoyos, perfiles, DSP o síntesis, o si M0 deriva en el mismo entorno. Exigir manifiesto común, huella de muestras control y diagnóstico de la divergencia. No se comprobó ninguna corrida en esta revisión. |
+| Sesgo común, diferencias locales de fase, nivel percibido y recursos móviles | NON-BLOCKING para el diseño | Dependencia de familias, coste en Termux e incidencia audible: UNKNOWN. Faltan referencias aisladas u observaciones ciegas y mediciones de memoria/tiempo en el dispositivo. Guías con igual hash no son evidencia independiente; hashes distintos no descartan error compartido. M1 incluye suavizado y M2 tres términos: se podrá atribuir una diferencia al estimador completo, no a uno de sus pasos sin otra comparación. |
+| Paso a implementación | BLOCKER de autorización | Requiere auditoría independiente de Cris y autorización posterior de Will. Publicar este dictamen no valida máscaras, canciones ni escucha. |
+
+[dis]: https://github.com/arielwilliam1986-source/SDV-SDI_SGM_CODERABBIT_LAB/blob/9dc335923c53e62db579ae730429c03b4f84d97c/experimentos/motor_sinfonico/DISENO_COMPARATIVO_MASCARAS_M0_M1_M2.md
+[dual]: https://github.com/arielwilliam1986-source/SDV-SDI_SGM_CODERABBIT_LAB/blob/9b8e7909042b79000efd336e6c888cb77c1ebf3c/experimentos/v2_evaluaciones/elis/motor/motor_base.py#L18-L69
+[mask]: https://github.com/arielwilliam1986-source/SDV-SDI_SGM_CODERABBIT_LAB/blob/3a4a1ea3f93e9375082e6df650096892c70b9ffd/experimentos/motor_sinfonico/mascaras.py#L4-L37
+[run]: https://github.com/arielwilliam1986-source/SDV-SDI_SGM_CODERABBIT_LAB/blob/3a4a1ea3f93e9375082e6df650096892c70b9ffd/experimentos/motor_sinfonico/motor_sinfonico.py
+[dsp]: https://github.com/arielwilliam1986-source/SDV-SDI_SGM_CODERABBIT_LAB/blob/3a4a1ea3f93e9375082e6df650096892c70b9ffd/experimentos/motor_sinfonico/audio_dsp.py#L25-L94
