@@ -1,9 +1,9 @@
-"""Oráculos manuales y pruebas de aislamiento de D01–D10."""
+"""Oráculos manuales y pruebas de aislamiento de D01–D11."""
 import inspect
 import unittest
 import numpy as np
 from analisis_desacuerdo import diagnostic, item, pair
-from comparar_desacuerdo import duplicate_report, evaluate
+from comparar_desacuerdo import compare_strategy_errors, duplicate_report, evaluate
 from fixtures_desacuerdo import cases
 
 ATOL=RTOL=1e-12
@@ -179,6 +179,69 @@ class DesacuerdoTests(unittest.TestCase):
         self.assertAlmostEqual(comparison['media'],0)
         self.assertIn('ind_E__E_K_50',p['comparaciones_estrategias']['ESTRICTA'])
         self.assertIn('comparacion_agrupacion_historica_completa',p['grupos_prefijados']['ESTRICTA'])
+
+    def test_d11_consenso_correcto_en_w_y_p(self):
+        for method in ('W', 'P'):
+            ev = self.ev('D11', method)['E__K']['por_canal']
+            for c, expected in enumerate(([[0, .5, 1]], [[1, 0, .5]])):
+                with self.subTest(method=method, channel=c):
+                    pair_result = self.p('D11', method=method, c=c)
+                    self.assertEqual(pair_result['diferencia_absoluta'], [[0, 0, 0]])
+                    self.assertEqual(pair_result['cobertura']['comparable'], 3)
+                    self.assertEqual(ev[c]['oraculo'], expected)
+                    self.assertEqual(ev[c]['celdas'], 3)
+                    self.assertEqual(ev[c]['error_medio_abs'], {'E':0, 'K':0})
+                    self.assertEqual(self.out['D11'][method]['candidatas']['K']['mascara_vocal'][c], expected)
+
+    def common(self, fixture, method):
+        c = self.cases[fixture]
+        return compare_strategy_errors(c['x'], c['v'], c['i'], self.out[fixture][method])
+
+    def test_cobertura_comun_metricas_por_metodo(self):
+        for method, error in [('P', .15), ('W', (.8**1.8/(.8**1.8+.2**1.8)-.5)/2)]:
+            result = self.common('D07', method)
+            for policy, n in [('ESTRICTA', 2), ('RENORMALIZADA', 3)]:
+                entries = result['entre_estrategias'][policy]
+                rows = entries['C_E_50__ind_C']
+                total = len(self.out['D07'][method]['estrategias_fijas'][policy])
+                self.assertEqual(len(entries), total*(total-1)//2)
+                for row in rows.values():
+                    self.assertEqual(row['cobertura_nativa'][0]['celdas'], n)
+                    self.assertEqual(row['cobertura_nativa'][1]['celdas'], 3)
+                    self.assertEqual(row['cobertura_comun'],
+                                     {'celdas': n, 'total': 3, 'porcentaje': 100*n/3})
+                    self.assertEqual(row['indices_evaluados'], [[0, j] for j in range(n)])
+                    expected = dict(mae=error/n, mse=error**2/n, error_maximo=error)
+                    for metric, value in expected.items():
+                        np.testing.assert_allclose(row['metricas'][0][metric], value, rtol=RTOL, atol=ATOL)
+                        self.assertEqual(row['metricas'][1][metric], 0)
+                        self.assertEqual(row['diferencia_primera_menos_segunda'][metric],
+                                         row['metricas'][0][metric])
+            row = result['entre_politicas']['C_E_50']['L']
+            self.assertEqual(row['cobertura_comun']['celdas'], 2)
+            self.assertEqual(row['diferencia_primera_menos_segunda'], dict(mae=0, mse=0, error_maximo=0))
+
+    def test_cobertura_comun_l_r_independientes(self):
+        for method, expected in [('P', .3), ('W', .5-.2**1.8/(.2**1.8+.8**1.8))]:
+            rows = self.common('D08', method)['entre_estrategias']['ESTRICTA']['E_K_50__ind_E']
+            np.testing.assert_allclose(rows['L']['metricas'][1]['mae'], expected, rtol=RTOL, atol=ATOL)
+            self.assertEqual(rows['R']['metricas'][1]['mae'], 0)
+
+    def test_cobertura_vacia_o_sin_oraculo(self):
+        case = self.cases['D11']
+        missing = case['v'].copy()
+        missing[1] = np.nan
+        for method in ('W','P'):
+            empty = self.common('D10', method)['entre_estrategias']['ESTRICTA']['ind_E__ind_K']['L']
+            self.assertEqual(empty['cobertura_comun']['celdas'], 0)
+            self.assertEqual(empty['estado'], 'NOT_EVALUABLE')
+            result = compare_strategy_errors(case['x'], missing, case['i'], self.out['D11'][method])
+            rows = result['entre_estrategias']['ESTRICTA']['ind_E__ind_K']
+            self.assertEqual(rows['L']['estado'], 'EVALUABLE')
+            self.assertEqual(rows['R']['cobertura_comun']['celdas'], 3)
+            self.assertEqual(rows['R']['cobertura_evaluada']['celdas'], 0)
+            self.assertEqual(rows['R']['estado'], 'NOT_EVALUABLE')
+            self.assertEqual(rows['R']['metricas'][0], dict(mae=None, mse=None, error_maximo=None))
 
 if __name__=='__main__':
     unittest.main()

@@ -1,6 +1,7 @@
-"""Ejecuta D01–D10: diagnóstico primero, evaluación sintética después."""
+"""Ejecuta D01–D11: diagnóstico primero, evaluación sintética después."""
 import argparse
 import json
+from itertools import combinations
 from pathlib import Path
 import numpy as np
 from banco import project, serialize
@@ -63,6 +64,64 @@ def evaluate_strategies(x, v, i, native):
     return result
 
 
+def compare_strategy_errors(x, v, i, native):
+    """Compara salidas prefijadas, usando verdad exclusivamente en esta etapa."""
+    _, oracle, truth_valid, _, _ = project(x, v)
+    truth_valid &= np.isfinite(v) & np.isfinite(i)
+    prepared = {}
+    for policy, strategies in native['estrategias_fijas'].items():
+        prepared[policy] = {}
+        for name, result in strategies.items():
+            mask = np.asarray(result['mascara'], dtype=float)
+            valid = np.asarray(result['validez'], dtype=bool)
+            prepared[policy][name] = (mask, valid)
+
+    def coverage(valid):
+        n = int(valid.sum())
+        return {'celdas': n, 'total': valid.size,
+                'porcentaje': 100*n/valid.size if valid.size else None}
+
+    def metrics(mask, truth, selected):
+        err = np.abs(mask[selected]-truth[selected])
+        if not err.size:
+            return dict(mae=None, mse=None, error_maximo=None)
+        return dict(mae=float(err.mean()), mse=float(np.mean(err**2)),
+                    error_maximo=float(err.max()))
+
+    def compare(left, right):
+        a, va = left
+        b, vb = right
+        channels = {}
+        for c, label in enumerate(('L', 'R')):
+            common = va[c] & vb[c]
+            selected = common & truth_valid[c]
+            first = metrics(a[c], oracle[c], selected)
+            second = metrics(b[c], oracle[c], selected)
+            channels[label] = {
+                'estado': 'EVALUABLE' if selected.any() else 'NOT_EVALUABLE',
+                'cobertura_nativa': [coverage(va[c]), coverage(vb[c])],
+                'cobertura_comun': coverage(common),
+                'cobertura_evaluada': coverage(selected),
+                'indices_comunes': np.argwhere(common).tolist(),
+                'indices_evaluados': np.argwhere(selected).tolist(),
+                'metricas': [first, second],
+                'diferencia_primera_menos_segunda': {
+                    k: first[k]-second[k] if first[k] is not None else None
+                    for k in first},
+            }
+        return channels
+
+    distinct = {
+        policy: {a+'__'+b: compare(entries[a], entries[b])
+                 for a, b in combinations(sorted(entries), 2)}
+        for policy, entries in prepared.items()
+    }
+    strict, renormalized = (prepared[p] for p in ('ESTRICTA', 'RENORMALIZADA'))
+    return {'entre_estrategias': distinct,
+            'entre_politicas': {name: compare(strict[name], renormalized[name])
+                                for name in sorted(strict)}}
+
+
 def duplicate_report(x, guides, method):
     derived=candidates(guides)
     e=mask_for(x,derived['E'],ORIENTATION['E'],method)
@@ -89,10 +148,12 @@ def report():
             evaluation=evaluate(case['x'],case['v'],case['i'],case['guides'],method,case['reference'])
             results[method]={'diagnostico':native, 'evaluacion_posterior':evaluation,
                              'evaluacion_estrategias':evaluate_strategies(case['x'],case['v'],case['i'],native),
+                             'evaluacion_cobertura_comun':compare_strategy_errors(case['x'],case['v'],case['i'],native),
                              'duplicacion_E_K':duplicate_report(case['x'],case['guides'],method)}
         output[ident]={'entradas':case['inputs'], 'entradas_sha256':case['sha256'],
                        'expectativa_antes_de_evaluar':case['expectation'], 'metodos':results}
     return {'base':'81d81785a1feba7d8c23e9700b75c88d656a9af3', 'numpy':np.__version__,
+            'base_ampliacion':'aac6ef51403257071ee2e31c225ac015ed0845fd',
             'fixtures':output, 'oraculo':'ORACULO_NO_DESPLEGABLE',
             'advertencia':'Coeficientes complejos independientes no garantizan STFT consistente ni validan separación acústica o calidad perceptual.'}
 

@@ -1,4 +1,4 @@
-"""D01–D10: coeficientes sintéticos prefijados; nunca audio."""
+"""D01–D11: coeficientes sintéticos prefijados; nunca audio."""
 import hashlib
 import json
 import numpy as np
@@ -45,4 +45,10 @@ def cases():
     out['D09']=pack(v,i,g,'P: referencia externa equivocada 0.2 coincide; oráculo 0.5.', np.full(v.shape,.2))
     v,i,g=make(); v[:]=1; i[:]=-1
     out['D10']=pack(v,i,g,'X=0: sin candidatas comparables ni oráculo; abstención.')
+    v, i, g = make(3)
+    v[:, 0, :] = [[0, .5, 1], [1, 0, .5]]
+    i[:] = 1-v
+    g['E'][:] = v
+    g['C'][:] = g['D_K'][:] = v/2
+    out['D11'] = pack(v, i, g, 'W y P: E=K=oráculo, 3/3 por canal, desacuerdo y error cero.')
     return out
