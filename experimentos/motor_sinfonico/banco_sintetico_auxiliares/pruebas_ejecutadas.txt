@@ -25,6 +25,6 @@ test_synthetic_reproducibility (test_banco.NumericsTests.test_synthetic_reproduc
 test_thresholds_strict (test_banco.NumericsTests.test_thresholds_strict) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 1.117s
+Ran 25 tests in 1.228s
 
 OK

@@ -166,13 +166,19 @@ def evaluate(fixture):
     vocal = {"C", "D_K", "E", "D_R", "A-B", "K"}
     _, oracle_v, oracle_valid, eps, states = project(x, v)
     _, oracle_i, _, _, _ = project(x, i)
+    energy_ref = []
+    with np.errstate(over="ignore", invalid="ignore"):
+        xe = np.abs(x)**2
+    for c in range(2):
+        finite = np.isfinite(x[c]) & np.isfinite(xe[c])
+        energy_ref.append(float(np.max(xe[c][finite])) if finite.any() else None)
     inputs = {"V": serialize(v), "I": serialize(i), "X": serialize(x),
               "guias": {k: serialize(a) for k, a in guides.items()},
               "contradiccion_declarada": fixture["contradiccion_declarada"]}
     encoded = json.dumps(inputs, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     out = {"entradas": inputs, "entradas_sha256": hashlib.sha256(encoded).hexdigest(),
            "oraculo": {"vocal": serialize(oracle_v), "instrumental": serialize(oracle_i),
-                       "validez": serialize(oracle_valid), "epsilon_x": eps, "estado_L_R": states},
+                       "validez": serialize(oracle_valid), "energia_referencia_L_R": energy_ref, "epsilon_x": eps, "estado_L_R": states},
            "candidatas": {},
            "contradiccion": "CONTRADICCION" if fixture["contradiccion_declarada"] else "NO_DECLARADA"}
     for name, g in candidates.items():
@@ -199,10 +205,18 @@ def evaluate(fixture):
             for index in np.ndindex(valid.shape):
                 if not valid[index]:
                     why = []
+                    if not np.isfinite(x[index]):
+                        why.append("X_NO_FINITO")
+                    elif not np.isfinite(xe[index]):
+                        why.append("ENERGIA_X_DESBORDE")
+                    elif xe[index] <= eps[index[0]]:
+                        why.append("X_ENERGIA_INSUFICIENTE")
+                    if not np.isfinite(g[index]):
+                        why.append("GUIA_NO_FINITA")
                     if not oracle_valid[index]:
                         why.append("ORACULO_NO_EVALUABLE")
                     if not (w_valid if label == "W" else p_valid)[index]:
-                        why.append("FORMULA_NO_VALIDA")
+                        why.append("FORMULA_NO_VALIDA_O_DESBORDE")
                     reasons.append({"celda": list(index), "motivos": why})
             rec["metodos"][label] = {
                 "mascara_objetivo": serialize(m), "mascara_vocal": serialize(mv),

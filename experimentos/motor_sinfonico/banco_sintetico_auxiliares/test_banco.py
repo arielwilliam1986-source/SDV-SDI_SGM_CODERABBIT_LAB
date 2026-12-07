@@ -99,6 +99,9 @@ class NumericsTests(unittest.TestCase):
         case["v"] = one_cell(1); case["i"] = one_cell(-1)
         r = evaluate(case)
         self.assertEqual(r["oraculo"]["estado_L_R"], ["NO_EVALUABLE"]*2)
+        self.assertEqual(r["oraculo"]["energia_referencia_L_R"], [0, 0])
+        reasons = r["candidatas"]["C"]["metodos"]["W"]["abstenciones_por_celda"]
+        self.assertIn("X_ENERGIA_INSUFICIENTE", reasons[0]["motivos"])
         m = r["candidatas"]["C"]["metodos"]["W"]
         self.assertIsNone(m["mascara_vocal"][0][0][0])
         self.assertIsNone(m["por_canal"][0]["error_fuente_v_suma"])
