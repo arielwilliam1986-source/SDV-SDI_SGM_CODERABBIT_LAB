@@ -14,8 +14,12 @@ Son pesos de las máscaras, no de los WAV. Los nombres de perfiles sugieren por 
 
 ## Preparar la carpeta maestra
 
-1. Copia [manifiesto.ejemplo.json](manifiesto.ejemplo.json) como `manifiesto.json`. Edita las rutas relativas a tu carpeta maestra y registra las versiones de las guías. Usa `null` cuando desconozcas la versión o preparación, y `[]` cuando sepas que no hubo preparación.
-2. Reúne el Mix y los cuatro pares vocal/instrumental: BS Roformer, Mel-Band, PolarFormer y Sub Roformer. Para los perfiles con apoyo, añade uno o dos archivos `Instrument` de Reverb Removal y uno o dos `Vocals Full` de Karaoke, ambos en modo **Extract Vocals First**. Cada lista admite una pista por modelo. Para base sola puedes omitir ambas listas.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:641e090801acc611811c3fa0a8553c32135c5462a52ae6117b2a1846aa93531c -->
+
+1. Para la estructura de 15 archivos, copia [manifiesto.sdv-sdi-sgm.ejemplo.json](manifiesto.sdv-sdi-sgm.ejemplo.json) como `manifiesto.json`. Edita las rutas relativas a tu carpeta maestra. Conserva los nombres originales, usa `null` si desconoces la versión o la preparación previa y `[]` si sabes que no hubo preparación.
+2. El esquema 2 exige el Mix, los cuatro pares vocal/instrumental (BS Roformer, Mel-Band, PolarFormer, Sub Roformer) y dos grupos EVF completos: Reverb Removal A/restored, B/instrumental, D/no-reverb; Karaoke C/backs, E/full, D/lead. B y E alimentan las mismas máscaras auxiliares de siempre. Los otros cuatro figuran en el inventario como referencias: se leen para validar formato, geometría y finitud, se registran sus hashes y metadatos, y no generan máscaras. No se añade un requisito de alineación para esas referencias. El [esquema 1 anterior](manifiesto.ejemplo.json) sigue admitido, incluidas sus listas de hasta dos apoyos por grupo o grupos omitidos en base sola.
 3. Todas las entradas deben ser estéreo, WAV PCM/IEEE Float o FLAC, a 44.100 Hz, del mismo Mix y con el mismo número de muestras. Se acepta la duración completa, sin tope de 30 segundos. Si una guía ya fue preparada, registra la transformación; coincidir en duración no demuestra alineación.
 
 El motor valida las entradas al recibirlas. La preparación con remuestreo controlado que solicita la sección 4 de la Base Universal para fuentes de otra frecuencia debe hacerse **antes**, con un proceso separado, conservando archivos originales y documentando la relación entre muestras y la alineación. Esta versión rechaza entradas distintas de 44,1 kHz; no realiza esa preparación ni aplica correcciones de latencia, polaridad o ganancia.
@@ -32,10 +36,15 @@ python "$motor" --carpeta "$maestra" --manifiesto "$maestra/manifiesto.json" \
   diagnosticar > "$maestra/diagnostico.json"
 
 python "$motor" --carpeta "$maestra" --manifiesto "$maestra/manifiesto.json" \
-  ejecutar --perfil denso-duro --evidencia "$maestra/evidencia.json"
+  ejecutar --perfil denso-duro --evidencia "$maestra/evidencia.json" \
+  --estimador-base M1 --salida RESULTADOS_CODERABBIT_M0_M1
 ```
 
-Entre ambos comandos, copia el objeto **plantilla_evidencia_externa** a un JSON independiente `evidencia.json`. Completa método, referencia y desfases L/R a partir de una verificación externa que corresponda a ese mismo Mix y a cada guía. Conserva los hashes originales de la plantilla. Pon `[0, 0]` solo si esa evidencia respalda retardo cero en ambos canales. El diagnóstico por correlación es orientativo y mantiene el estado `UNKNOWN`. Un indicio fuerte de retardo o polaridad opuesta bloquea la corrida; el motor no corrige las pistas.
+Entre ambos comandos, copia el objeto **plantilla_evidencia_externa** a un JSON independiente `evidencia.json`. Completa método, referencia y desfases L/R a partir de una verificación externa que corresponda a ese mismo Mix y a cada guía incluida en la plantilla. Conserva los hashes originales de la plantilla. Pon `[0, 0]` solo si esa evidencia respalda retardo cero en ambos canales. El diagnóstico por correlación es orientativo y mantiene el estado `UNKNOWN`. Un indicio fuerte de retardo o polaridad opuesta bloquea la corrida; el motor no corrige las pistas.
+
+El motor imprime la ruta de la corrida. M0 sigue siendo el estimador predeterminado. Cada corrida crea una subcarpeta nueva con nombre `<M0 o M1>_<perfil>_<identificador>` bajo `Carpeta_Maestra/RESULTADOS_CODERABBIT_M0_M1/`. Con `--salida` puedes indicar ese directorio o un descendiente, como ruta absoluta o relativa a `--carpeta`.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated:v1 -->
 
@@ -45,7 +54,13 @@ Entre ambos comandos, copia el objeto **plantilla_evidencia_externa** a un JSON 
 
 <!-- coderabbit-ai-generated-section:v1:54245105edb1b80b0908b3fd6bade8cfaf989fe5cee503fcfdc581129548a8aa -->
 
-El comando imprime la ruta de la subcarpeta nueva `SDV_SDI_<perfil>_<identificador>`, creada directamente dentro de la carpeta maestra. Los nombres de salida toman el nombre del archivo Mix indicado en el manifiesto, sin su extensión. Por ejemplo, `Elis - Die Stadt.flac` genera **Elis - Die Stadt (SDV).wav** y **Elis - Die Stadt (SDI).wav**, junto con **procedencia.json**. Para cambiar el título, usa el nombre deseado en el archivo del Mix y en el manifiesto. Los WAV se graban en **IEEE Float de 32 bits**, con dos canales y tantas muestras como el Mix. El informe registra los nombres reales, codificación, parámetros, evidencia, picos, error de reconstrucción por canal y dos hashes por salida: el del WAV completo para verificar el archivo y el de las muestras Float32 para comparar el audio entre corridas. La cabecera WAV puede incluir una marca de tiempo. Si hay picos por encima de 0 dBFS, se registran y se conservan en el WAV flotante. Comprueba cómo los reproduce tu editor.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:9e3c57932a3c6fceb42b0b3472d0b008344c4e7311d6aa57e5abc17d0dd72743 -->
+
+Los nombres de salida toman el nombre del archivo Mix indicado en el manifiesto, sin su extensión. Por ejemplo, `Elis - Die Stadt.flac` genera **Elis - Die Stadt (SDV).wav** y **Elis - Die Stadt (SDI).wav**, junto con **procedencia.json**. Los WAV se graban en **IEEE Float de 32 bits**, con dos canales y tantas muestras como el Mix. El informe registra los nombres reales, codificación, parámetros, evidencia, picos, error de reconstrucción por canal y dos hashes por salida: el del WAV completo para verificar el archivo y el de las muestras Float32 para comparar el audio entre corridas. La cabecera WAV puede incluir una marca de tiempo. Si hay picos por encima de 0 dBFS, se registran y se conservan en el WAV flotante. Comprueba cómo los reproduce tu editor.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

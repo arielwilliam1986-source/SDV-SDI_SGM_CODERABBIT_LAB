@@ -72,7 +72,7 @@ class MotorTest(unittest.TestCase):
         result = self.cli("ejecutar", "--perfil", profile, "--evidencia", evidence, *options)
         self.assertEqual(result.returncode, 0, result.stderr)
         out = Path(result.stdout.strip())
-        self.assertEqual(out.parent, self.root)
+        self.assertTrue(out.is_relative_to(self.root / motor.RESULTS_DIR))
         title = Path(json.loads(self.manifest.read_text(encoding="utf-8"))["mix"]["archivo"]).stem
         expected = {stem: f"{title} ({stem}).wav" for stem in ("SDV", "SDI")}
         self.assertEqual(set(p.name for p in out.iterdir()), {*expected.values(), "procedencia.json"})
@@ -152,6 +152,117 @@ class MotorTest(unittest.TestCase):
                                    m1["metricas_por_canal"]["residual"]["rms_L_R"], atol=1e-15)
         self.assertEqual(before, {name: motor.sha256(self.root / name) for name in before})
 
+    def complete_layout(self):
+        mix, data = self.fixture(1025)
+        for group, letters, active, folder in (
+                ("reverb", ("A", "B", "D"), "B", "Stems Masks Reverb Removal"),
+                ("karaoke", ("C", "E", "D"), "E", "Stems Masks MVSep Karaoke")):
+            spec = data[group][0]
+            data[group] = {active: spec}
+            for letter in letters:
+                if letter != active:
+                    name = f"{group} [{letter}].wav"
+                    sf.write(self.root / name, -mix, motor.RATE, subtype="FLOAT")
+                    data[group][letter] = dict(spec, archivo=name)
+            (self.root / folder).mkdir()
+            for info in data[group].values():
+                original = self.root / info["archivo"]
+                relative = Path(folder) / original.name
+                original.rename(self.root / relative)
+                info["archivo"] = str(relative)
+        folder = self.root / "Stems Masks Simples"
+        folder.mkdir()
+        for pair in data["base"].values():
+            for info in pair.values():
+                original = self.root / info["archivo"]
+                original.rename(folder / original.name)
+                info["archivo"] = str(Path(folder.name) / original.name)
+        data["esquema"] = 2
+        self.manifest.write_text(json.dumps(data), encoding="utf-8")
+        return data
+
+    def test_complete_layout_matches_legacy_for_both_estimators(self):
+        data = self.complete_layout()
+        evidence, diag = self.evidence()
+        self.assertEqual(len(diag["entradas"]), 15)
+        expected = {"reverb/A": "restored", "reverb/B": "instrumental",
+                    "reverb/D": "no-reverb-vocal", "karaoke/C": "vocals-back",
+                    "karaoke/E": "vocals-full", "karaoke/D": "vocals-lead"}
+        for role, component in expected.items():
+            self.assertEqual(diag["entradas"][role]["componente"], component)
+            self.assertEqual(role in diag["observaciones"], role in {"reverb/B", "karaoke/E"})
+        destination = self.root / motor.RESULTS_DIR / "Comparación"
+        destination.mkdir(parents=True)
+        sentinel = destination / "resultado anterior.wav"
+        sentinel.write_bytes(b"conservar")
+        sources = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        result_paths, current = {}, {}
+        for estimator in ("M0", "M1"):
+            path, report = self.execute(evidence, "voces-multiples", "--estimador-base", estimator,
+                                        "--salida", destination if estimator == "M0"
+                                        else destination.relative_to(self.root))
+            self.assertEqual(path.parent, destination)
+            self.assertTrue(path.name.startswith(f"{estimator}_"))
+            self.assertEqual(report["directorio_salida"], str(path))
+            self.assertEqual(report["estimador_base"], estimator)
+            self.assertEqual(report["entradas"], diag["entradas"])
+            result_paths[estimator], current[estimator] = path, report
+        prior = {p: p.read_bytes() for path in result_paths.values() for p in path.iterdir()}
+        repeat, _ = self.execute(evidence, "voces-multiples", "--estimador-base", "M1",
+                                 "--salida", destination)
+        self.assertNotEqual(repeat, result_paths["M1"])
+        self.assertTrue(all(p.read_bytes() == raw for p, raw in prior.items()))
+        self.assertEqual(sources, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()
+                                   and (not p.is_relative_to(self.root / motor.RESULTS_DIR)
+                                        or p == sentinel)})
+        data.update(esquema=1, reverb=[data["reverb"]["B"]], karaoke=[data["karaoke"]["E"]])
+        self.manifest.write_text(json.dumps(data), encoding="utf-8")
+        legacy_evidence, _ = self.evidence()
+        for estimator in ("M0", "M1"):
+            _, legacy = self.execute(legacy_evidence, "voces-multiples", "--estimador-base", estimator)
+            for stem in ("SDV", "SDI"):
+                key = "sha256_muestras_f32le"
+                self.assertEqual(current[estimator]["salidas"][stem][key], legacy["salidas"][stem][key])
+            self.assertEqual(current[estimator]["metricas_por_canal"], legacy["metricas_por_canal"])
+
+    def test_complete_layout_rejects_missing_and_incorrect_roles(self):
+        original = json.dumps(self.complete_layout())
+        for group, missing, wrong in (("reverb", "D", "C"), ("karaoke", "E", "B"),
+                                      ("base", "sub-roformer", "multichannel")):
+            for replace in (False, True):
+                data = json.loads(original)
+                spec = data[group].pop(missing)
+                if replace:
+                    data[group][wrong] = spec
+                with self.subTest(group=group, replace=replace):
+                    self.manifest.write_text(json.dumps(data), encoding="utf-8")
+                    result = self.cli("diagnosticar")
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn("roles" if group != "base" else "Sub Roformer", result.stderr)
+        data = json.loads(original)
+        data["reverb"]["D"]["archivo"] = data["reverb"]["A"]["archivo"]
+        self.manifest.write_text(json.dumps(data), encoding="utf-8")
+        result = self.cli("diagnosticar")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("más de un rol", result.stderr)
+
+    def test_output_rejects_input_folders_and_escape(self):
+        self.complete_layout()
+        evidence, _ = self.evidence()
+        reserved = self.root / motor.RESULTS_DIR
+        reserved.mkdir()
+        alias = reserved / "escape"
+        alias.symlink_to(self.root / "Stems Masks Simples", target_is_directory=True)
+        for destination in (".", "../fuera", "Stems Masks Simples", "Stems Masks Reverb Removal",
+                            alias):
+            with self.subTest(destination=destination):
+                result = self.cli("ejecutar", "--perfil", "base-sola", "--evidencia", evidence,
+                                  "--salida", destination)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("La salida debe estar dentro", result.stderr)
+        self.assertEqual(list(reserved.iterdir()), [alias])
+        self.assertFalse(list(self.root.rglob("*.pendiente")))
+
     def test_fresh_folders_for_same_profile(self):
         _, data = self.fixture(1)
         mix = self.root / data["mix"]["archivo"]
@@ -190,7 +301,7 @@ class MotorTest(unittest.TestCase):
         result = self.cli(*run)
         self.assertEqual(result.returncode, 1)
         self.assertIn("indicio de retardo o polaridad opuesta en R", result.stderr)
-        self.assertFalse(any(self.root.glob("SDV_SDI_*")))
+        self.assertFalse((self.root / motor.RESULTS_DIR).exists())
 
     def test_reject_bad_geometry_and_nonfinite(self):
         mix, data = self.fixture()

@@ -1,0 +1,125 @@
+{
+  "esquema": 2,
+  "mix": {
+    "archivo": "Mix original.flac",
+    "transformaciones_previas": null
+  },
+  "base": {
+    "bs-roformer": {
+      "vocal": {
+        "archivo": "Stems Masks Simples/bs-roformer_vocal.wav",
+        "modelo": "BS Roformer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": "Stems Masks Simples/bs-roformer_instrumental.wav",
+        "modelo": "BS Roformer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "mel-band": {
+      "vocal": {
+        "archivo": "Stems Masks Simples/mel-band_vocal.wav",
+        "modelo": "Mel-Band",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": "Stems Masks Simples/mel-band_instrumental.wav",
+        "modelo": "Mel-Band",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "polarformer": {
+      "vocal": {
+        "archivo": "Stems Masks Simples/polarformer_vocal.wav",
+        "modelo": "PolarFormer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": "Stems Masks Simples/polarformer_instrumental.wav",
+        "modelo": "PolarFormer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "sub-roformer": {
+      "vocal": {
+        "archivo": "Stems Masks Simples/sub-roformer_vocal.wav",
+        "modelo": "Sub Roformer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": "Stems Masks Simples/sub-roformer_instrumental.wav",
+        "modelo": "Sub Roformer",
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    }
+  },
+  "reverb": {
+    "A": {
+      "archivo": "Stems Masks Reverb Removal/restored [A].wav",
+      "modelo": "Anvuew v2 mt3",
+      "version": null,
+      "servicio": "MVSep",
+      "modo": "extract-vocals-first",
+      "transformaciones_previas": null
+    },
+    "B": {
+      "archivo": "Stems Masks Reverb Removal/instrumental [B].wav",
+      "modelo": "Anvuew v2 mt3",
+      "version": null,
+      "servicio": "MVSep",
+      "modo": "extract-vocals-first",
+      "transformaciones_previas": null
+    },
+    "D": {
+      "archivo": "Stems Masks Reverb Removal/no-reverb-vocal [D].wav",
+      "modelo": "Anvuew v2 mt3",
+      "version": null,
+      "servicio": "MVSep",
+      "modo": "extract-vocals-first",
+      "transformaciones_previas": null
+    }
+  },
+  "karaoke": {
+    "C": {
+      "archivo": "Stems Masks MVSep Karaoke/vocals-back [C].wav",
+      "modelo": "MVSep Team mt8",
+      "version": null,
+      "servicio": "MVSep",
+      "modo": "extract-vocals-first",
+      "transformaciones_previas": null
+    },
+    "E": {
+      "archivo": "Stems Masks MVSep Karaoke/vocals-full [E].wav",
+      "modelo": "MVSep Team mt8",
+      "version": null,
+      "servicio": "MVSep",
+      "modo": "extract-vocals-first",
+      "transformaciones_previas": null
+    },
+    "D": {
+      "archivo": "Stems Masks MVSep Karaoke/vocals-lead [D].wav",
+      "modelo": "MVSep Team mt8",
+      "version": null,
+      "servicio": "MVSep",
+      "modo": "extract-vocals-first",
+      "transformaciones_previas": null
+    }
+  }
+}
