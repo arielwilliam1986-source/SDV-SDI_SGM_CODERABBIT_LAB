@@ -119,6 +119,19 @@ class NumericsTests(unittest.TestCase):
         _, _, valid, _, state = project(x, one_cell(1))
         self.assertFalse(valid.any())
         self.assertEqual(state, ["NO_EVALUABLE"]*2)
+    def test_projection_limited_counts_by_candidate_and_channel(self):
+        result = evaluate(cases()["ESTEREO"])
+        for name, raw, clipped in (("E", 4, 1), ("B", -3, 0)):
+            with self.subTest(candidate=name):
+                candidate = result["candidatas"][name]
+                projection = candidate["metodos"]["proyeccion"]
+                self.assertEqual(candidate["proyeccion_sin_acotar"][0][1][0], raw)
+                self.assertEqual(projection["mascara_objetivo"][0][1][0], clipped)
+                coverage = projection["cobertura_L_R"]
+                self.assertEqual([c["proyecciones_limitadas"] for c in coverage], [1, 0])
+                self.assertEqual([c["abstenciones"] for c in coverage], [0, 2])
+                self.assertNotIn("proyecciones_limitadas", candidate["metodos"]["W"]["cobertura_L_R"][0])
+
     def test_thresholds_strict(self):
         # X=0 and G=1e-6: W denominator is below threshold; 1e-5 is above.
         x = one_cell(0)

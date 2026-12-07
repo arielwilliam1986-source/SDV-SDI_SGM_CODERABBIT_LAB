@@ -228,6 +228,10 @@ def evaluate(fixture):
                     for c in range(2)],
                 "conjunto": combined_metrics(metrics, eps),
             }
+            if label == "proyeccion":
+                limited = valid & ((p < 0) | (p > 1))
+                for c, coverage in enumerate(rec["metodos"][label]["cobertura_L_R"]):
+                    coverage["proyecciones_limitadas"] = int(np.count_nonzero(limited[c]))
         out["candidatas"][name] = rec
     fused, fusion_count = fixed_fusion(x, [guides["C"], guides["E"]])
     out["fusion_fija_C_E"] = {

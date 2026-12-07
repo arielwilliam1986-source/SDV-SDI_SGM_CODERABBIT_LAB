@@ -21,10 +21,11 @@ test_json_nonfinite_and_overflow (test_banco.NumericsTests.test_json_nonfinite_a
 test_metrics_known (test_banco.NumericsTests.test_metrics_known) ... ok
 test_no_import_motor (test_banco.NumericsTests.test_no_import_motor) ... ok
 test_projection_complements_and_clipping (test_banco.NumericsTests.test_projection_complements_and_clipping) ... ok
+test_projection_limited_counts_by_candidate_and_channel (test_banco.NumericsTests.test_projection_limited_counts_by_candidate_and_channel) ... ok
 test_synthetic_reproducibility (test_banco.NumericsTests.test_synthetic_reproducibility) ... ok
 test_thresholds_strict (test_banco.NumericsTests.test_thresholds_strict) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 1.228s
+Ran 26 tests in 1.369s
 
 OK
