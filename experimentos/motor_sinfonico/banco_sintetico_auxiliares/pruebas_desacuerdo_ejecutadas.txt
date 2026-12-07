@@ -1,0 +1,103 @@
+Entorno: Ubuntu 26.04.1 x86_64, Python 3.14.4, NumPy 2.5.5.
+Directorio: experimentos/motor_sinfonico/banco_sintetico_auxiliares
+
+Comando: OPENBLAS_NUM_THREADS=1 /tmp/sgm-desacuerdo-env/bin/python -B -m unittest -v test_analisis_desacuerdo
+Salida: 0
+test_aislamiento_oraculo (test_analisis_desacuerdo.DesacuerdoTests.test_aislamiento_oraculo) ... ok
+test_cobertura_parcial_con_dos_o_mas (test_analisis_desacuerdo.DesacuerdoTests.test_cobertura_parcial_con_dos_o_mas) ... ok
+test_comparaciones_estrategias_y_politicas (test_analisis_desacuerdo.DesacuerdoTests.test_comparaciones_estrategias_y_politicas) ... ok
+test_d01_consenso_erroneo (test_analisis_desacuerdo.DesacuerdoTests.test_d01_consenso_erroneo) ... ok
+test_d02_compensacion (test_analisis_desacuerdo.DesacuerdoTests.test_d02_compensacion) ... ok
+test_d03_local_cuantiles_y_perfiles (test_analisis_desacuerdo.DesacuerdoTests.test_d03_local_cuantiles_y_perfiles) ... ok
+test_d04_familias (test_analisis_desacuerdo.DesacuerdoTests.test_d04_familias) ... ok
+test_d05_componentes (test_analisis_desacuerdo.DesacuerdoTests.test_d05_componentes) ... ok
+test_d06_duplicacion (test_analisis_desacuerdo.DesacuerdoTests.test_d06_duplicacion) ... ok
+test_d07_cobertura_y_politicas (test_analisis_desacuerdo.DesacuerdoTests.test_d07_cobertura_y_politicas) ... ok
+test_d08_canales_y_conjunto (test_analisis_desacuerdo.DesacuerdoTests.test_d08_canales_y_conjunto) ... ok
+test_d09_referencia_erronea (test_analisis_desacuerdo.DesacuerdoTests.test_d09_referencia_erronea) ... ok
+test_d10_sin_evidencia (test_analisis_desacuerdo.DesacuerdoTests.test_d10_sin_evidencia) ... ok
+test_energia_excluida (test_analisis_desacuerdo.DesacuerdoTests.test_energia_excluida) ... ok
+test_energia_y_nearest_rank (test_analisis_desacuerdo.DesacuerdoTests.test_energia_y_nearest_rank) ... ok
+test_estrategias_no_alteradas (test_analisis_desacuerdo.DesacuerdoTests.test_estrategias_no_alteradas) ... ok
+test_fixtures_mantienen_reconstrucciones (test_analisis_desacuerdo.DesacuerdoTests.test_fixtures_mantienen_reconstrucciones) ... ok
+test_limite_p_sin_acotar (test_analisis_desacuerdo.DesacuerdoTests.test_limite_p_sin_acotar) ... ok
+test_metricas_evaluacion_sobre_interseccion (test_analisis_desacuerdo.DesacuerdoTests.test_metricas_evaluacion_sobre_interseccion) ... ok
+test_orden_y_signo (test_analisis_desacuerdo.DesacuerdoTests.test_orden_y_signo) ... ok
+test_permutacion_estereo (test_analisis_desacuerdo.DesacuerdoTests.test_permutacion_estereo) ... ok
+test_procedencia_diferente_no_comparable (test_analisis_desacuerdo.DesacuerdoTests.test_procedencia_diferente_no_comparable) ... ok
+test_rejilla_y_orientacion (test_analisis_desacuerdo.DesacuerdoTests.test_rejilla_y_orientacion) ... ok
+test_sin_modificar_entradas (test_analisis_desacuerdo.DesacuerdoTests.test_sin_modificar_entradas) ... ok
+test_sin_verdad_evaluacion_no_altera_diagnostico (test_analisis_desacuerdo.DesacuerdoTests.test_sin_verdad_evaluacion_no_altera_diagnostico) ... ok
+test_w_p_separados (test_analisis_desacuerdo.DesacuerdoTests.test_w_p_separados) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 4.511s
+
+OK
+
+Comando: OPENBLAS_NUM_THREADS=1 /tmp/sgm-desacuerdo-env/bin/python -B -m unittest -v test_banco
+Salida: 0
+test_F1 (test_banco.FixturesTests.test_F1) ... ok
+test_F10 (test_banco.FixturesTests.test_F10) ... ok
+test_F11 (test_banco.FixturesTests.test_F11) ... ok
+test_F12 (test_banco.FixturesTests.test_F12) ... ok
+test_F2 (test_banco.FixturesTests.test_F2) ... ok
+test_F3 (test_banco.FixturesTests.test_F3) ... ok
+test_F4 (test_banco.FixturesTests.test_F4) ... ok
+test_F5 (test_banco.FixturesTests.test_F5) ... ok
+test_F6 (test_banco.FixturesTests.test_F6) ... ok
+test_F7 (test_banco.FixturesTests.test_F7) ... ok
+test_F8 (test_banco.FixturesTests.test_F8) ... ok
+test_F9 (test_banco.FixturesTests.test_F9) ... ok
+test_estereo_fuentes_y_aislamiento (test_banco.FixturesTests.test_estereo_fuentes_y_aislamiento) ... ok
+test_fase (test_banco.FixturesTests.test_fase) ... ok
+test_all_zero_mix_no_scores (test_banco.NumericsTests.test_all_zero_mix_no_scores) ... ok
+test_bateria_determinista (test_banco.NumericsTests.test_bateria_determinista) ... ok
+test_complement_orientation_and_fixed_control (test_banco.NumericsTests.test_complement_orientation_and_fixed_control) ... ok
+test_fusion_abstains (test_banco.NumericsTests.test_fusion_abstains) ... ok
+test_invalid_and_overflow (test_banco.NumericsTests.test_invalid_and_overflow) ... ok
+test_json_nonfinite_and_overflow (test_banco.NumericsTests.test_json_nonfinite_and_overflow) ... ok
+test_metrics_known (test_banco.NumericsTests.test_metrics_known) ... ok
+test_no_import_motor (test_banco.NumericsTests.test_no_import_motor) ... ok
+test_projection_complements_and_clipping (test_banco.NumericsTests.test_projection_complements_and_clipping) ... ok
+test_projection_limited_counts_by_candidate_and_channel (test_banco.NumericsTests.test_projection_limited_counts_by_candidate_and_channel) ... ok
+test_synthetic_reproducibility (test_banco.NumericsTests.test_synthetic_reproducibility) ... ok
+test_thresholds_strict (test_banco.NumericsTests.test_thresholds_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.918s
+
+OK
+
+Comando: OPENBLAS_NUM_THREADS=1 /tmp/sgm-desacuerdo-env/bin/python -B -m unittest -v test_estrategias_combinacion
+Salida: 0
+test_N01_duplicacion (test_estrategias_combinacion.CombinationTests.test_N01_duplicacion) ... ok
+test_N02_error_compartido (test_estrategias_combinacion.CombinationTests.test_N02_error_compartido) ... ok
+test_N03_error_cruzado (test_estrategias_combinacion.CombinationTests.test_N03_error_cruzado) ... ok
+test_N04_familia_degradada (test_estrategias_combinacion.CombinationTests.test_N04_familia_degradada) ... ok
+test_N05_calidad_local (test_estrategias_combinacion.CombinationTests.test_N05_calidad_local) ... ok
+test_N06_cobertura_estereo (test_estrategias_combinacion.CombinationTests.test_N06_cobertura_estereo) ... ok
+test_N07_contradiccion (test_estrategias_combinacion.CombinationTests.test_N07_contradiccion) ... ok
+test_N08_fase (test_estrategias_combinacion.CombinationTests.test_N08_fase) ... ok
+test_N09_dominancia (test_estrategias_combinacion.CombinationTests.test_N09_dominancia) ... ok
+test_N10_pesos (test_estrategias_combinacion.CombinationTests.test_N10_pesos) ... ok
+test_N11_ausencia (test_estrategias_combinacion.CombinationTests.test_N11_ausencia) ... ok
+test_N12_polaridad_y_limites (test_estrategias_combinacion.CombinationTests.test_N12_polaridad_y_limites) ... ok
+test_aislamiento_izquierda_derecha (test_estrategias_combinacion.CombinationTests.test_aislamiento_izquierda_derecha) ... ok
+test_ceros_y_votos_ausentes (test_estrategias_combinacion.CombinationTests.test_ceros_y_votos_ausentes) ... ok
+test_cobertura_comun_vacia_y_resumen (test_estrategias_combinacion.CombinationTests.test_cobertura_comun_vacia_y_resumen) ... ok
+test_comparaciones_predeclaradas_y_reproducibilidad (test_estrategias_combinacion.CombinationTests.test_comparaciones_predeclaradas_y_reproducibilidad) ... ok
+test_estrategia_no_recibe_verdad (test_estrategias_combinacion.CombinationTests.test_estrategia_no_recibe_verdad) ... ok
+test_familias_renormalizan_en_dos_niveles (test_estrategias_combinacion.CombinationTests.test_familias_renormalizan_en_dos_niveles) ... ok
+test_intercambio_canales (test_estrategias_combinacion.CombinationTests.test_intercambio_canales) ... ok
+test_orientacion_y_metodos_separados (test_estrategias_combinacion.CombinationTests.test_orientacion_y_metodos_separados) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 11.362s
+
+OK
+
+Generador: OPENBLAS_NUM_THREADS=1 /tmp/sgm-desacuerdo-env/bin/python -B comparar_desacuerdo.py --salida /tmp/desacuerdo-final-a.json
+Generador: OPENBLAS_NUM_THREADS=1 /tmp/sgm-desacuerdo-env/bin/python -B comparar_desacuerdo.py --salida /tmp/desacuerdo-final-b.json
+Ambas salidas: 0
+cmp /tmp/desacuerdo-final-a.json /tmp/desacuerdo-final-b.json: salida 0
