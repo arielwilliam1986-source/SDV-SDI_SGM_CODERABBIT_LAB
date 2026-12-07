@@ -68,8 +68,8 @@ class MotorTest(unittest.TestCase):
         path.write_text(json.dumps(evidence), encoding="utf-8")
         return path, diag
 
-    def execute(self, evidence, profile):
-        result = self.cli("ejecutar", "--perfil", profile, "--evidencia", evidence)
+    def execute(self, evidence, profile, *options):
+        result = self.cli("ejecutar", "--perfil", profile, "--evidencia", evidence, *options)
         self.assertEqual(result.returncode, 0, result.stderr)
         out = Path(result.stdout.strip())
         self.assertEqual(out.parent, self.root)
@@ -126,6 +126,31 @@ class MotorTest(unittest.TestCase):
         a, b = observed["denso-duro"][1]["salidas"], observed["voces-multiples"][1]["salidas"]
         self.assertEqual(a["SDV"]["sha256_muestras_f32le"], b["SDV"]["sha256_muestras_f32le"])
         self.assertNotEqual(a["SDI"]["sha256_muestras_f32le"], b["SDI"]["sha256_muestras_f32le"])
+
+    def test_m1_cli_with_supports_and_unchanged_sources(self):
+        mix, _ = self.fixture(32 * motor.HOP + 17)
+        evidence, _ = self.evidence()
+        before = {p.name: motor.sha256(p) for p in self.root.iterdir()}
+        _, default = self.execute(evidence, "voces-multiples")
+        _, explicit = self.execute(evidence, "voces-multiples", "--estimador-base", "M0")
+        for stem in ("SDV", "SDI"):
+            key = "sha256_muestras_f32le"
+            self.assertEqual(default["salidas"][stem][key], explicit["salidas"][stem][key])
+        out, m1 = self.execute(evidence, "voces-multiples", "--estimador-base", "M1")
+        self.assertEqual(m1["estimador_base"], "M1")
+        self.assertEqual(m1["parametros"], default["parametros"])
+        self.assertEqual(m1["entradas"], default["entradas"])
+        self.assertNotEqual(m1["salidas"]["SDV"]["sha256_muestras_f32le"],
+                            default["salidas"]["SDV"]["sha256_muestras_f32le"])
+        v, i = [sf.read(out / m1["salidas"][stem]["archivo"], dtype="float64")[0]
+                for stem in ("SDV", "SDI")]
+        for stem in ("SDV", "SDI"):
+            info = sf.info(out / m1["salidas"][stem]["archivo"])
+            self.assertEqual((info.frames, info.samplerate, info.channels, info.format, info.subtype),
+                             (len(mix), motor.RATE, 2, "WAV", "FLOAT"))
+        np.testing.assert_allclose(np.sqrt(np.mean((mix-v-i)**2, axis=0)),
+                                   m1["metricas_por_canal"]["residual"]["rms_L_R"], atol=1e-15)
+        self.assertEqual(before, {name: motor.sha256(self.root / name) for name in before})
 
     def test_fresh_folders_for_same_profile(self):
         _, data = self.fixture(1)

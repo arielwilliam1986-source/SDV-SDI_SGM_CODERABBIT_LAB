@@ -17,6 +17,7 @@ import soundfile as sf
 
 from audio_dsp import (BITS, BLOCK, RATE, OLA, Stats, estimate, read_block,
                        read_span, regions_for, scan, sha256, stft)
+from mascara_m1 import own_consensus
 from mascaras import EPS, MODELS, POWER, PROFILES, blend, consensus
 
 VERSION = "0.1.0"
@@ -167,7 +168,7 @@ def assert_unchanged(entries, manifest, manifest_hash, evidence_path=None, evide
             raise ValueError(f"{role}: la entrada cambió durante el proceso.")
 
 
-def render(out, entries, frames, weights, chunk=CHUNK):
+def render(out, entries, frames, weights, chunk=CHUNK, *, estimator=consensus):
     window = .5 - .5 * np.cos(2 * np.pi * np.arange(FFT) / FFT)
     n_frames = (FFT // 2 + frames - 1) // HOP + 1
     with ExitStack() as stack:
@@ -188,7 +189,7 @@ def render(out, entries, frames, weights, chunk=CHUNK):
                 return stft(read_span(readers[role], start, end), last - first, window, HOP)
 
             mix = spectrum("mix")
-            base, _ = consensus((spectrum(f"{m}/vocal"), spectrum(f"{m}/instrumental")) for m in MODELS)
+            base, _ = estimator((spectrum(f"{m}/vocal"), spectrum(f"{m}/instrumental")) for m in MODELS)
             for idx, (group, removal) in enumerate((("reverb", 1-base), ("karaoke", base))):
                 guides = (spectrum(role) for role in readers if role.startswith(group + "/"))
                 keep = blend(removal, ((guide, mix-guide) for guide in guides), weights[idx])
@@ -229,7 +230,8 @@ def measure(out, mix_path, frames, output_names):
                     for name, path in zip(names, paths, strict=True)}
 
 
-def run(root, manifest, evidence_path, profile, weights):
+def run(root, manifest, evidence_path, profile, weights, *, estimator="M0"):
+    estimate_base = {"M0": consensus, "M1": own_consensus}[estimator]
     entries, frames, manifest_hash = inventory(root, manifest)
     # El título procede del nombre declarado del Mix, no de las guías.
     title = Path(entries["mix"][1]["archivo"]).stem
@@ -244,7 +246,7 @@ def run(root, manifest, evidence_path, profile, weights):
     assert_unchanged(entries, manifest, manifest_hash, evidence_path, evidence_hash)
     out = Path(tempfile.mkdtemp(prefix=f"SDV_SDI_{profile}_", dir=root))
     try:
-        render(out, entries, frames, weights)
+        render(out, entries, frames, weights, estimator=estimate_base)
         metrics, outputs = measure(out, entries["mix"][0], frames, output_names)
         assert_unchanged(entries, manifest, manifest_hash, evidence_path, evidence_hash)
         report = {
@@ -265,6 +267,8 @@ def run(root, manifest, evidence_path, profile, weights):
             "archivos_con_hash_identico": duplicates(entries), "salidas": outputs,
             "metricas_por_canal": metrics,
         }
+        if estimator == "M1":
+            report["estimador_base"] = estimator
         for name in outputs:
             (out / f"{name}.pendiente").rename(out / output_names[name])
         with (out / "procedencia.json").open("x", encoding="utf-8") as handle:
@@ -295,6 +299,8 @@ def main(argv=None):
     execute = commands.add_parser("ejecutar", help="Genera SDV, SDI y el informe en una subcarpeta nueva.")
     execute.add_argument("--perfil", choices=PROFILES, required=True)
     execute.add_argument("--evidencia", type=Path, required=True)
+    execute.add_argument("--estimador-base", choices=("M0", "M1"), default="M0",
+                         help="Estimador principal (predeterminado: M0).")
     execute.add_argument("--peso-reverb", type=weight)
     execute.add_argument("--peso-karaoke", type=weight)
     args = parser.parse_args(argv)
@@ -317,7 +323,8 @@ def main(argv=None):
             weights = tuple(original if override is None else override
                             for original, override in zip(PROFILES[args.perfil],
                                 (args.peso_reverb, args.peso_karaoke), strict=True))
-            print(run(root, manifest, args.evidencia.resolve(strict=True), args.perfil, weights))
+            print(run(root, manifest, args.evidencia.resolve(strict=True), args.perfil, weights,
+                      estimator=args.estimador_base))
     except (ValueError, OSError, RuntimeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
