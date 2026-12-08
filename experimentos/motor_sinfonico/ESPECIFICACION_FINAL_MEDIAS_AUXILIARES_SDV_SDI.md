@@ -70,7 +70,22 @@ Evaluar por separado cada grupo `G=(G1,G2)`: Reverb `(R1,R2)` o Karaoke `(K1,K2)
 
 **Variante M, media de máscaras:** si la política permite `n`, calcular `Q = Σ(v_j q_X(G_j))/n`, solo con valores válidos. `Q` es el apoyo válido; si `n=0` o la política estricta rechaza `n=1`, el apoyo es inválido. Las dos formas no son equivalentes por la no linealidad de `q` y por la fase anterior a la media. Se mantienen el control histórico `q_X(B)/q_X(E)` y el control base sola como comparaciones separadas.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fb1fb14abe14ab623837d063309dbbc0cdc7a2dfc2e55ca7a484910147ecccc9 -->
+
 **Aclaración frente al diseño de etapa 2:** allí se propuso evaluar `v_X(IR)`/`v_X(VK)` después de promediar, incluso si alguna representación individual carecía de evidencia. Esta especificación adicionalmente evalúa `v1/v2` **antes** de la media para poder aplicar las dos políticas; por tanto puede divergir de aquel borrador con cobertura parcial. En cobertura completa sigue usando IR/VK y luego comprueba su propia validez. No cambia el umbral ni oculta esa diferencia. Cuando se comparen políticas, registrar cobertura individual, cobertura de la media, cobertura del apoyo resultante y la intersección común por canal.
+
+**Cobertura:** para cada grupo auxiliar, canal y tensor STFT, el universo es el dominio común de frecuencia y trama: `N = F × T` celdas (`F` frecuencias y `T` tramas). Para cada cobertura se registra su conteo absoluto y el porcentaje `100 × número de celdas válidas / N`, con el mismo `N` para todos los conteos del grupo y canal:
+
+- **Individual:** contar por separado las celdas con `v1` verdadera y las celdas con `v2` verdadera.
+- **Intersección común de las representaciones:** contar las celdas donde `v1` y `v2` son verdaderas simultáneamente.
+- **Media compleja S:** contar las celdas donde la política permite formar `H` y `v_X(H)` es verdadera. Donde la política no permite formarla, la celda no cuenta como válida. Este conteo es también el del apoyo resultante de S.
+- **Apoyo resultante M:** contar las celdas donde `Q` es válido conforme a la política aplicada. El denominador sigue siendo `N`, no el número de celdas en que se formó `Q`.
+
+Registrar L y R por separado, sin mezclarlos ni realizar downmix. Una cobertura de cero celdas puede registrarse como tal; una métrica sin datos evaluables se registra como `NOT_EVALUABLE`, sin sustituirla por cero o PASS.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 **Justificación y riesgos:** la renormalizada permite aprovechar una representación informativa y se parece al consenso actual, que ignora votos inválidos; no demuestra que sea correcta. La estricta evita tratar una sola representación como una media de ambas, pero abandona el apoyo si falla una. Al cruzar ε, un bin vecino o trama contigua puede pasar de media a guía única o a base, según la política; la máscara puede saltar en frecuencia o tiempo y producir cambios audibles. No se incorpora interpolación, histéresis ni suavizado auxiliar nuevos. Se medirá el salto como diagnóstico, no se declarará un umbral perceptual sin evidencia.
 
@@ -89,7 +104,13 @@ SDI_STFT  = X × (1−retirar_K)
 
 Si el apoyo no es válido, **no se evalúa ni se multiplica un valor inexistente**: usar directamente `retirar_R=1−b` o `retirar_K=b`, respectivamente. Igual si el peso externo es cero. Así se conserva la secuencia operacional del [`blend` actual](mascaras.py#L32-L38), incluida la doble resta `1−(1−b)` para SDV; no reemplazarla por `b` en la prueba de identidad bit a bit. Una máscara indica la fracción que se retira en ese bin; se aplica al Mix su complemento para obtener cada stem. No se resta una máscara directamente a un archivo.
 
-**Criterio de peso cero:** con entradas, DSP, estimador, entorno y orden de operaciones idénticos al commit base, cada rama con su peso igual a cero debe producir muestras Float32 **idénticas bit a bit** a la rama correspondiente del motor base. Probar ambos estimadores, las dos ramas con pesos `(0,0)` y también `(0,k)` / `(r,0)` con el otro peso distinto de cero. Comparar muestras y su SHA-256, no exigir identidad del WAV completo ni de la procedencia, que pueden tener metadatos distintos. Para peso cero no calcular la máscara auxiliar de esa rama, aunque se mantenga el inventario de 15 entradas y sus validaciones. Es un requisito propuesto que aún no ha pasado una prueba.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:86bfb20e8b8b2e5295e63324cea111023f1f394fa6c825f17e3955ff247e5e6c -->
+
+**Criterio de peso cero — NOT_EXECUTED:** verificar por separado M0 y M1. Para cada estimador, comparar SDV y SDI con su rama correspondiente del motor base en `(0,0)`; en `(0,k)` con `k>0`, comprobar SDV mientras SDI tiene apoyo activo; en `(r,0)` con `r>0`, comprobar SDI mientras SDV tiene apoyo activo. Usar entradas, DSP, entorno y orden de operaciones idénticos. Se requiere igualdad bit a bit de las muestras Float32 y coincidencia de sus SHA-256. Una tolerancia numérica, la semejanza perceptual o la identidad del WAV completo no sustituyen la comparación de muestras. No calcular la máscara auxiliar de la rama cuyo peso es cero; se mantienen el inventario de 15 entradas y sus validaciones. La comprobación sigue `NOT_EXECUTED` hasta que se autorice y se ejecute realmente.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 La salida permanece por canal y se sintetiza con la OLA existente. Medir `R=Mix−SDV−SDI` al leer los WAV escritos; el motor actual registra métricas y no exporta un WAV residual. En espectros previos a OLA, `R_STFT=(retirar_R+retirar_K−1)×X`. No forzar R a cero ni distribuirlo automáticamente. Verificar `Mix≈SDV+SDI+R` controlando precisión y muestras; como R se define con esa misma resta, el cierre por sí solo es una identidad, no una prueba de separación ni de calidad acústica. Los errores de escritura/OLA y diferencias por Float32 se miden aparte.
 
@@ -163,20 +184,34 @@ Esta decisión cambia la garantía anterior de la Base Universal §3, que exigí
 
 ## 9. Plan de validación sintética — NOT_EXECUTED
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:a613372320d397c5a09fb952a2c1b92e9c37b05906329abc9e9adcf1565cbbe0 -->
+
 Fijar antes de ejecutar el generador, entradas, hashes, versiones y valores esperados; ensayar por separado M0/M1, S/M y ambas políticas, con perfiles fijos. El oráculo sintético se consulta solo después de obtener los resultados; no selecciona guías, políticas ni pesos. En las pruebas de razón distinguir validez exacta, cobertura nativa e intersección; no rellenar celdas sin evidencia para puntuar. Comparar MAE, MSE y error máximo por canal contra el oráculo y entre variantes sobre la **misma** intersección. Medir residuos, picos, RMS, cobertura y saltos entre bins/tramas por separado. Ninguna métrica aislada decide naturalidad.
+
+Aplicar los conteos de §5 a cada grupo auxiliar, tensor STFT y canal L/R por separado: validez de cada representación, coincidencia simultánea de las dos validaciones individuales, validez de `v_X(H)` para S donde exista `H`, y validez de `Q` para M según la política. Registrar para cada uno el conteo absoluto y el porcentaje `100 × conteo / N` sobre el mismo dominio común `N = F × T`. La intersección de cobertura entre salidas de variantes, cuando se use para comparar errores, cuenta las celdas donde ambas salidas auxiliares son válidas y se reporta también sobre `N`; es distinta de la intersección de las representaciones individuales. Si una métrica no tiene datos evaluables, registrar `NOT_EVALUABLE`, sin asignarle cero ni PASS.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c917b220b65744677779fc17db1bf719e58a531603a864ddf20010bef6168d56 -->
 
 | Prueba | Datos y resultado esperado predefinido |
 |---|---|
-| Igualdad exacta y mezcla con cola | Coeficientes ideales L: voz seca 0,2, cola 0,1, instrumento 0,7; R: 0,1, 0,1, 0,8. `X=seca+cola+instrumento`, `B=instrumento`, `D_R=seca`, `A=B+D_R`, `C=cola`, `D_K=seca`, `E=C+D_K`. Deben cumplirse R2=B, K2=E e IR=B/VK=E; sobre cobertura válida S y M coinciden con el control B/E, dentro de tolerancia. Este fixture describe una construcción sintética, no la semántica garantizada de MVSep. |
+| Igualdad exacta y mezcla con cola | Coeficientes ideales L: voz seca 0,2, cola 0,1, instrumento 0,7; R: 0,1, 0,1, 0,8. `X=seca+cola+instrumento`, `B=instrumento`, `D_R=seca`, `A=B+D_R`, `C=cola`, `D_K=seca`, `E=C+D_K`. Deben cumplirse R2=B, K2=E e IR=B y VK=E; sobre cobertura válida S y M coinciden con el control B/E, dentro de tolerancia. Este fixture describe una construcción sintética, no la semántica garantizada de MVSep. |
 | Diferencias de amplitud | Con `X=1`, `R1=0`, `R2=0,5`: q(R1)=0, q(R2)=0,5; M=0,25 mientras S=`1/(1+3^1,8)`. Cambiar R2 por un delta complejo conocido y comprobar `IR−R1=delta/2`; repetir para K. |
 | Polaridad y fase | Con `A=0,5`, `D_R=0,25`, R2=0,25; con D_R=−0,25, R2=0,75. Con `C=0,25`, `D_K=0,25i`, K2=0,25+0,25i; con D_K=−0,25i, K2=0,25−0,25i. Verificar módulo/fase de diferencias sin corregir polaridad. |
 | Cancelación de media | `X=0`, `G1=1`, `G2=−1`: ambas q son 0,5 y válidas; S carece de evidencia tras la media y conserva base, M es 0,5 válida. |
 | Cobertura nula/parcial/completa | `X=0`, `G1=G2=0`: ninguna válida, ambas políticas conservan base. Con `G1=0,G2=1`, valen los valores del ejemplo §5; con `G1=G2=1`, las dos políticas calculan q=0,5. En denominador igual a ε se abstiene; medir casos representables por encima/debajo, conservando comparación estricta `>ε`. |
 | Frecuencia y tiempo localizados | Cambiar solo una celda compleja de un tensor estéreo de al menos 3 frecuencias y 3 tramas; verificar cambios auxiliares únicamente en esa celda, junto con las diferencias de máscara por cobertura. M1 puede suavizar su **base** en frecuencia, pero los cambios auxiliares no alteran esa base ni suavizan el tiempo. |
 | Independencia de canales | Alterar solo L y verificar R igual bit a bit; permutar L/R en todas las entradas y esperar la permutación correspondiente de salidas, máscaras y métricas. |
-| M0/M1 y peso cero | Ejecutar cada estimador y cada perfil con fixtures válidos contra el commit base; comprobar igualdad bit a bit de muestras con peso cero por rama como en §6. Para peso no cero, usar los oráculos de arriba y conservar el control B/E. No exigir que M0 y M1 sean iguales. |
+| M0/M1 y peso cero — NOT_EXECUTED | Para cada estimador (M0 y M1) y cada perfil, comparar SDV y SDI por separado en `(0,0)`, SDV en `(0,k)` con `k>0` y SDI en `(r,0)` con `r>0`. Usar fixtures válidos, las mismas entradas, DSP, entorno y orden de operaciones que en el motor base. Exigir igualdad bit a bit de las muestras Float32 y coincidencia de sus SHA-256 por rama; no usar tolerancia, semejanza perceptual ni identidad del WAV completo como sustitutos. Verificar que no se calcula la máscara auxiliar con peso cero. Sigue `NOT_EXECUTED` hasta que se autorice y ejecute. Para peso no cero, usar los oráculos de arriba y conservar el control B/E. No exigir que M0 y M1 sean iguales. |
 | Residual | Para `X=1`, `b=0,5`, `r=k=0,25`, `q_R=q_K=0,8`, se esperan `retirar_R=retirar_K=0,575`, SDV=SDI=0,425 y residual 0,15 antes de OLA. Con q_R=1−b y q_K=b, residual espectral cero. No forzar cero en general. |
 | STFT/OLA y archivos | Señales sintéticas temporales acotadas, silencio, impulsos en inicio/final y límite de bloque, longitudes corta y superior a un bloque. Conservar FFT/hop/Hann/bloques productivos, comprobar formas, formato Float32, canales y hashes originales; comprobar cierre tras escritura y registrar residual real. |
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 **Criterios predefinidos:** para los casos acotados Float64/Complex128, error absoluto máximo `1e-12`, tolerancia relativa cero, coherente con las pruebas previas de M1. Para cierre OLA y escritura Float32 de fixtures acotados con salidas representables, `1e-6` de error absoluto máximo como criterio sintético ya usado en el proyecto; registrar magnitud y dtype. Son tolerancias de precisión, no umbrales perceptuales. Si un caso está fuera de ese dominio o requiere otra tolerancia, definirla y justificarla **antes** de ejecutarlo.
 
