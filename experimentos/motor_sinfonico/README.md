@@ -2,7 +2,13 @@
 
 # Motor SDV/SDI para metal sinfónico
 
-Motor experimental 0.1.0. El Mix estéreo original es la fuente de las dos salidas. Las pistas de MVSep son guías ya exportadas: este motor se ejecuta localmente y no llama al servicio.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:6b0e036bc2b0b800457ece1af9d7e154c8dcf53e2f801cd28e937eedac7df11a -->
+
+Motor experimental 0.2.0. El Mix estéreo original es la fuente de las dos salidas. Las pistas de MVSep son guías ya exportadas: este motor se ejecuta localmente y no llama al servicio.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 | Perfil | SDV: base / Reverb Removal | SDI: base / Karaoke |
 | --- | --- | --- |
@@ -30,11 +36,20 @@ Son pesos de las máscaras, no de los WAV. Los nombres de perfiles sugieren por 
 
 Requiere Python, NumPy y SoundFile. Esta integración permanece **NOT_EXECUTED** hasta que Will autorice ejecutar pruebas y procesar audio. Ejemplo de uso futuro:
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:4ebcd65042320d3ccf75c55dad12367fff4ea31cf1ce496ac5237a45542f02de -->
+
 ```bash
+motor="$HOME/motor_sinfonico/motor_sinfonico.py" # Ajusta a la ruta del script.
+maestra="/ruta/a/tu/carpeta-maestra" # Ajusta a la carpeta de tus archivos.
+
 python "$motor" --carpeta "$maestra" --manifiesto "$maestra/manifiesto.json" \
   ejecutar --perfil denso-duro --estimador-base M1 \
   --variante-auxiliar M --politica-cobertura estricta
 ```
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 El esquema 2 usa S y cobertura renormalizada si se omiten las opciones. También admite M, cobertura estricta y el control `historico` B/E. En el esquema 1 se conserva `historico`; las opciones S/M necesitan las 15 entradas del esquema 2 y la política de cobertura solo se aplica a S/M. M0 sigue predeterminado.
 

@@ -291,47 +291,97 @@ class MotorTest(unittest.TestCase):
             finally:
                 path.write_bytes(content)
 
-    def test_schema2_modes_and_coverage_provenance(self):
+    def test_schema2_active_auxiliaries_for_m0_and_m1(self):
         data = self.complete_layout()
-        mix, _ = sf.read(self.root / data["mix"]["archivo"])
-        # R2 y K2 distintas de B/E, en los dos canales.
-        for group, letter, multipliers in (
-            ("reverb", "A", [.65, .44]), ("reverb", "D", [.20, .11]),
-            ("karaoke", "C", [.16, .08]), ("karaoke", "D", [.34, .22]),
-        ):
-            sf.write(self.root / data[group][letter]["archivo"], mix * multipliers,
-                     motor.RATE, subtype="FLOAT")
+        # El impulso está en las primeras tres ventanas, fuera de la cuarta.
+        frames, impulse = 1025, 512
+        mix = np.zeros((frames, 2))
+        mix[impulse] = [1., -.75]
+        scales = np.array([[.125, .875], [.25, .75], [.375, .625], [.75, .5]])
+
+        def write(info, signal):
+            sf.write(self.root / info["archivo"], signal, motor.RATE, subtype="FLOAT")
 
         def q(a):
             a = np.asarray(a)
             return a**POWER / (a**POWER + (1-a)**POWER)
 
-        base = np.mean([q(scale) for scale in self.scales], axis=0)
-        for variant in ("S", "M"):
-            for policy in ("estricta", "renormalizada"):
-                with self.subTest(variant=variant, policy=policy):
-                    out, report = self.execute("denso-duro", "--variante-auxiliar", variant,
-                                               "--politica-cobertura", policy)
-                    for stem, base_keep, left, right in (
-                        ("SDV", base, np.array([.61, .43]), np.array([.45, .33])),
-                        ("SDI", 1-base, np.array([.8, .2]), np.array([.50, .30])),
-                    ):
-                        support = q((left+right)/2) if variant == "S" else (q(left)+q(right))/2
-                        signal, _ = sf.read(out / report["salidas"][stem]["archivo"])
-                        np.testing.assert_allclose(signal, mix*(.75*base_keep+.25*(1-support)),
-                                                   atol=4e-6, rtol=0)
-                    self.assertEqual(report["esquema_entradas"], 2)
-                    self.assertEqual(report["variante_auxiliar"], variant)
-                    self.assertEqual(report["politica_cobertura"], policy)
-                    self.assertEqual(len(report["entradas"]), 15)
-                    for group in ("reverb", "karaoke"):
-                        for channel in ("L", "R"):
-                            entry = report["cobertura_auxiliar"][group][channel]
-                            self.assertEqual(entry["N"], (motor.FFT // 2 + 1) * 4)
-                            metric = entry["apoyo"]
-                            self.assertGreater(metric["celdas"], 0)
-                            self.assertEqual(metric["porcentaje"], 100 * metric["celdas"] / entry["N"])
-                            self.assertEqual("media_compleja_S" in entry, variant == "S")
+        # Oráculos escalares: no invocan las funciones de máscara del motor.
+        logits = np.log(scales / (1-scales))
+        distances = np.abs(logits - np.median(logits, axis=0))
+        weights = 1 / (1 + distances)
+        center = (logits * weights).sum(axis=0) / weights.sum(axis=0)
+        bases = {"M0": q(scales).mean(axis=0), "M1": 1 / (1 + np.exp(-POWER*center))}
+        counts_per_frame = motor.FFT // 2 + 1
+        valid = 3 * counts_per_frame
+        cells = 4 * counts_per_frame
+        previous_left = {}
+
+        for partial in (False, True):
+            source = mix.copy()
+            if partial:
+                source[:, 1] = 0
+            write(data["mix"], source)
+            for model, scale in zip(MODELS, scales, strict=True):
+                write(data["base"][model]["vocal"], source * scale)
+                write(data["base"][model]["instrumental"], source * (1-scale))
+            # Incluso cuando X_R=0, B/E tienen energía en R, pero A-D/C+D no.
+            for group, letter, signal in (
+                ("reverb", "B", mix * [.625, .5]),
+                ("reverb", "A", source * [.625, .5]),
+                ("reverb", "D", source * [.25, .125]),
+                ("karaoke", "E", mix * [.75, .25]),
+                ("karaoke", "C", source * [.125, .125]),
+                ("karaoke", "D", source * [.375, .5]),
+            ):
+                write(data[group][letter], signal)
+
+            for estimator, base in bases.items():
+                for variant in ("S", "M"):
+                    for policy in ("estricta", "renormalizada"):
+                        case = (estimator, variant, policy)
+                        with self.subTest(case=case, partial=partial):
+                            out, report = self.execute(
+                                "denso-duro", "--estimador-base", estimator,
+                                "--variante-auxiliar", variant, "--politica-cobertura", policy)
+                            self.assertEqual(report["esquema_entradas"], 2)
+                            self.assertEqual(report["estimador_base"], estimator)
+                            self.assertEqual(report["variante_auxiliar"], variant)
+                            self.assertEqual(report["politica_cobertura"], policy)
+                            self.assertEqual(len(report["entradas"]), 15)
+
+                            for stem, keep, first, second in (
+                                ("SDV", base, np.array([.625, .5]), np.array([.375, .375])),
+                                ("SDI", 1-base, np.array([.75, .25]), np.array([.5, .625])),
+                            ):
+                                support = (q((first+second)/2) if variant == "S"
+                                           else (q(first)+q(second))/2)
+                                signal, _ = sf.read(out / report["salidas"][stem]["archivo"])
+                                expected = source * (.75*keep + .25*(1-support))
+                                np.testing.assert_allclose(signal, expected, atol=4e-6, rtol=0)
+                                # Cambiar solo R no puede alterar ninguna muestra de L.
+                                if partial:
+                                    np.testing.assert_array_equal(
+                                        signal[:, 0], previous_left[case, stem])
+                                    np.testing.assert_array_equal(signal[:, 1], 0.)
+                                else:
+                                    previous_left[case, stem] = signal[:, 0].copy()
+
+                            for group in ("reverb", "karaoke"):
+                                for channel in ("L", "R"):
+                                    entry = report["cobertura_auxiliar"][group][channel]
+                                    only_first = partial and channel == "R"
+                                    both = 0 if only_first else valid
+                                    support_count = both if policy == "estricta" else valid
+                                    expected_counts = {"primera": valid, "segunda": both,
+                                                       "interseccion": both, "apoyo": support_count}
+                                    if variant == "S":
+                                        expected_counts["media_compleja_S"] = support_count
+                                    self.assertEqual(set(entry), {"N", *expected_counts})
+                                    self.assertEqual(entry["N"], cells)
+                                    for metric, count in expected_counts.items():
+                                        self.assertEqual(entry[metric], {
+                                            "celdas": count, "porcentaje": 100 * count / cells})
 
     def test_schema2_rejects_mixed_models(self):
         data = self.complete_layout()
