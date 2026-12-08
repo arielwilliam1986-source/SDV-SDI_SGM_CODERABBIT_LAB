@@ -80,11 +80,21 @@ Los coeficientes complejos independientes por celda no garantizan una STFT consi
 
 **UNKNOWN:** polaridad real de D_R, dependencia y fiabilidad de familias en canciones, efecto audible y utilidad práctica de los indicadores, rendimiento en Android/Termux. **NOT_EXECUTED:** canciones, audio real, WAV/FLAC reales, escucha, Termux, integración y validación acústica. No se han detectado discrepancias con los oráculos prefijados del diseño en los fixtures ejecutados; eso no cierra la auditoría independiente. Cualquier uso en producción, nueva fase, selección, umbral o integración requiere decisión y autorización posteriores.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:4c9d80f59edfb662375e82627e25a2d9301c111e4e1ffd9bef820971f1e46d63 -->
+
 ## Ampliación: D11 y evaluación en cobertura común
 
-**Dictamen:** las dos observaciones quedan resueltas en el banco sintético, pendientes de auditoría independiente de Cris y aprobación de Will. La base de esta ampliación y padre directo del commit final es `aac6ef51403257071ee2e31c225ac015ed0845fd`, en `coderabbit/use-preferred-name/68ba415c`. El SHA final se proporciona en la entrega; también puede consultarse con `git log -1 --format=%H -- INFORME_ANALISIS_DESACUERDO.md` desde esta carpeta en la revisión publicada. Las secciones anteriores conservan la evidencia de la implementación original.
+**Dictamen:** las dos observaciones quedan resueltas en el banco sintético, pendientes de auditoría independiente de Cris y aprobación de Will. La ampliación se publicó en `56a81ab69ac2f96a361c459f2985ea1ca84927bb`, cuyo padre directo es `aac6ef51403257071ee2e31c225ac015ed0845fd`, en `coderabbit/use-preferred-name/68ba415c`. El cierre documental parte del commit publicado y actualiza únicamente este informe. Las secciones anteriores conservan la evidencia de la implementación original.
 
-**Archivos modificados:** `fixtures_desacuerdo.py`, `comparar_desacuerdo.py`, `test_analisis_desacuerdo.py`, `resultados_desacuerdo_sinteticos.json`, `pruebas_desacuerdo_ejecutadas.txt` e `INFORME_ANALISIS_DESACUERDO.md`. No se añadieron archivos. Al retirar del JSON D11 y los campos nuevos, su contenido coincide íntegramente con la base: las entradas y los resultados anteriores D01–D10 se conservaron.
+**Archivos modificados en la ampliación original:** `fixtures_desacuerdo.py`, `comparar_desacuerdo.py`, `test_analisis_desacuerdo.py`, `resultados_desacuerdo_sinteticos.json`, `pruebas_desacuerdo_ejecutadas.txt` e `INFORME_ANALISIS_DESACUERDO.md`. No se añadieron archivos. Al retirar del JSON D11 y los campos nuevos, su contenido coincide íntegramente con la base: las entradas y los resultados anteriores D01–D10 se conservaron.
+
+### Identificación del JSON auditado
+
+- Archivo: `resultados_desacuerdo_sinteticos.json` en el commit `56a81ab69ac2f96a361c459f2985ea1ca84927bb`.
+- Tamaño exacto: **51 151 695 bytes**. SHA-256: `7082cfd310353a9a8b87823ff9b72c946fc024023b41a0dc76c476febb3f0575`.
+- **11 casos** bajo `fixtures.D01`–`fixtures.D11`, con resultados W y P separados. Hay **31 estrategias y 465 parejas** por caso, método y política. El bloque `evaluacion_cobertura_comun` reúne **42 284 registros de cobertura común** en total, contando cada fila L o R por separado: 40 920 entre estrategias y 1 364 entre políticas.
 
 ### D11: control positivo
 
@@ -97,6 +107,8 @@ Con X = 1 en cada celda, V sintética vale [0, 0,5, 1] en L y [1, 0, 0,5] en R; 
 | P | L | 3/3 | 0 | 0 |
 | P | R | 3/3 | 0 | 0 |
 
+En las cuatro filas hay dos candidatos comparables (E y K), tres celdas evaluadas de tres (100 %) y error absoluto cero en cada celda para ambos candidatos. El estado de la pareja es `COMPARABLE`; el de cada canal, `EVALUABLE`. Rutas: `fixtures.D11.metodos.{W,P}.diagnostico.pares.E__K` y `fixtures.D11.metodos.{W,P}.evaluacion_posterior.E__K`.
+
 D11 muestra acuerdo exacto y correcto frente a la referencia sintética. D01 muestra acuerdo con error compartido; D02, compensación al promediar errores opuestos; D09, coincidencia con una referencia incorrecta en P. La coincidencia de E y K en D11 no demuestra independencia estadística ni corrección fuera del fixture.
 
 ### Evaluación de estrategias sobre las mismas celdas
@@ -105,16 +117,28 @@ Cada método, política y fixture incluye las 465 parejas distintas del catálog
 
 Ejemplo D07, `C_E_50` frente a `ind_C`. L y R se calcularon independientemente y dieron los mismos valores. La segunda estrategia tiene MAE, MSE y máximo cero en todas estas intersecciones; por eso los valores de la primera también son las diferencias:
 
-| Método | Política | Cobertura común por canal | MAE | MSE | Máximo |
-|---|---|---:|---:|---:|---:|
-| W | Estricta | 2/3 (66,67 %) | 0,105953 | 0,022452 | 0,211907 |
-| W | Renormalizada | 3/3 (100 %) | 0,070636 | 0,014968 | 0,211907 |
-| P | Estricta | 2/3 (66,67 %) | 0,075 | 0,01125 | 0,15 |
-| P | Renormalizada | 3/3 (100 %) | 0,05 | 0,0075 | 0,15 |
+| Método | Política | Cobertura nativa (C_E_50 / ind_C) | Intersección evaluada por canal | MAE | MSE | Máximo |
+|---|---|---|---|---:|---:|---:|
+| W | Estricta | 2/3 · 3/3 | 2/3 (66.66666666666667 %) | 0.10595344397816076 | 0.0224522645816665 | 0.2119068879563215 |
+| W | Renormalizada | 3/3 · 3/3 | 3/3 (100 %) | 0.07063562931877383 | 0.014968176387777666 | 0.2119068879563215 |
+| P | Estricta | 2/3 · 3/3 | 2/3 (66.66666666666667 %) | 0.07500000000000001 | 0.011250000000000003 | 0.15000000000000002 |
+| P | Renormalizada | 3/3 · 3/3 | 3/3 (100 %) | 0.05000000000000001 | 0.007500000000000002 | 0.15000000000000002 |
 
-Comparadas entre sí sobre las mismas dos celdas, las políticas de `C_E_50` tienen diferencias de error cero en W y P: la caída del MAE en tres celdas se debe a que entra una celda adicional en este caso, no a un cambio en el resultado de las dos celdas compartidas. D08 identifica métricas distintas según el canal; D10 no tiene celdas evaluables. Las métricas entre métodos no se restan ni se agregan. El oráculo se calcula después de generar las máscaras; su ausencia no cambia la cobertura nativa ni las celdas comunes.
+Ruta: `fixtures.D07.metodos.{W,P}.evaluacion_cobertura_comun.entre_estrategias.{ESTRICTA,RENORMALIZADA}.C_E_50__ind_C.{L,R}`. En `entre_politicas.C_E_50`, estricta y renormalizada tienen diferencias de error cero cuando se evalúan sobre las mismas dos celdas, para W y P, en L y R. El MAE disminuye al incluir una tercera celda en este caso.
 
-### Pruebas y reproducibilidad de la ampliación
+Se verificó que ambas salidas de cada pareja usan las mismas celdas de la intersección evaluada. D08 muestra que los resultados pueden diferir entre L y R. Los **3 844 registros `NOT_EVALUABLE`** pertenecen a D10: la mezcla es cero, no hay intersección válida y las métricas y sus diferencias son `null`. Por cada método y canal hay 465 en estricta, 465 en renormalizada y 31 entre políticas. No se encontraron intersecciones válidas descartadas por falta de oráculo.
+
+### Orden de evaluación y uso del oráculo
+
+- `diagnostic()` genera las salidas de candidatos y estrategias a partir de la mezcla, las guías y el método, antes de la evaluación posterior contra el oráculo.
+- Dentro de `evaluate()` se calcula el oráculo antes de volver a construir las máscaras candidatas. Esa reconstrucción recibe la mezcla, las guías, la orientación y el método; no recibe el oráculo. El orden local de las llamadas no implica que el oráculo influya en la construcción.
+- `compare_strategy_errors()` recibe las salidas ya calculadas por `diagnostic()`. La validez del oráculo solo restringe qué celdas de la intersección se puntúan; no cambia las salidas ni su cobertura nativa.
+
+### Alcance de la verificación extractiva
+
+Las cifras se verificaron mediante lectura local del archivo publicado y comprobaciones extractivas. Los 42 284 registros se contrastaron con las máscaras y entradas almacenadas: no se encontraron parejas ausentes, claves duplicadas ni inconsistencias de cobertura, índices, estado o métricas; el recálculo de lectura coincidió con tolerancia absoluta de `1e-15`. El orden de evaluación se verificó por inspección del código. No se regeneró el JSON ni se volvieron a ejecutar las suites. Esto documenta el cierre de las dos observaciones sintéticas; la auditoría final de Cris y la decisión de Will siguen pendientes.
+
+### Pruebas y reproducibilidad de la ampliación original
 
 En Ubuntu 26.04.1 x86_64, Linux 6.18.56, Python 3.14.4 y NumPy 2.5.5, desde esta carpeta:
 
@@ -127,7 +151,9 @@ cmp /tmp/sgm-d11-a.json /tmp/sgm-d11-b.json
 
 Todos terminaron con código 0. Pasaron 30 pruebas de análisis (4 nuevas), 26 del banco y 20 de estrategias, sin errores, fallos ni omisiones. El registro incluye las salidas. Los dos JSON son idénticos. SHA-256: `7082cfd310353a9a8b87823ff9b72c946fc024023b41a0dc76c476febb3f0575`.
 
-**Riesgos y límites:** métricas de coberturas distintas pueden ocultar diferencias de dificultad; no se infiere calidad de una cobertura mayor ni se generalizan resultados de casos construidos. El JSON de unos 51 MB contiene todas las parejas y sus trazas. Son coeficientes sintéticos independientes y no demuestran consistencia STFT, separación acústica o calidad perceptual. La polaridad de D_R y la utilidad en canciones siguen `UNKNOWN`. Audio real, archivos de canciones, escucha, Termux e integración: `NOT_EXECUTED`. No se modificaron los motores ni se seleccionaron ganadores.
+**Riesgos y límites:** métricas de coberturas distintas pueden ocultar diferencias de dificultad; no se infiere calidad de una cobertura mayor ni se generalizan resultados de casos construidos. El tamaño del JSON refleja que contiene todas las parejas y sus trazas. Son coeficientes sintéticos independientes y no demuestran consistencia STFT, separación acústica o calidad perceptual. La polaridad de D_R y la utilidad en canciones siguen `UNKNOWN`. Audio real, archivos de canciones, escucha, Termux e integración: `NOT_EXECUTED`. No se modificaron los motores ni se seleccionaron ganadores.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 
 <!-- /coderabbit-ai-generated:v1 -->
