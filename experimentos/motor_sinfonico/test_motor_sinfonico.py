@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import ModuleType
 import unittest
 from unittest.mock import patch
 
@@ -55,21 +56,8 @@ class MotorTest(unittest.TestCase):
                                "--manifiesto", str(self.manifest), *map(str, args)],
                               capture_output=True, text=True, check=False)
 
-    def evidence(self):
-        result = self.cli("diagnosticar")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        diag = json.loads(result.stdout)
-        self.assertEqual(diag["estado_alineacion"], "UNKNOWN")
-        evidence = diag["plantilla_evidencia_externa"]
-        evidence.update(metodo="Construcción muestra a muestra", referencia="Fixture determinista")
-        for guide in evidence["guias"].values():
-            guide["desplazamiento_L_R"] = [0, 0]
-        path = self.root / "evidencia.json"
-        path.write_text(json.dumps(evidence), encoding="utf-8")
-        return path, diag
-
-    def execute(self, evidence, profile, *options):
-        result = self.cli("ejecutar", "--perfil", profile, "--evidencia", evidence, *options)
+    def execute(self, profile, *options):
+        result = self.cli("ejecutar", "--perfil", profile, *options)
         self.assertEqual(result.returncode, 0, result.stderr)
         out = Path(result.stdout.strip())
         self.assertTrue(out.is_relative_to(self.root / motor.RESULTS_DIR))
@@ -84,11 +72,6 @@ class MotorTest(unittest.TestCase):
     def test_full_song_cli_profiles_and_float32(self):
         frames = 32 * motor.RATE + 17
         mix, _ = self.fixture(frames)
-        evidence, diag = self.evidence()
-        windows = diag["observaciones"]["karaoke/1"]
-        self.assertEqual(len(windows), 24)
-        self.assertGreater(windows[-1]["inicio"], 30 * motor.RATE)
-        self.assertEqual([windows[-1][c]["lag_muestras"] for c in ("L", "R")], [0, 0])
 
         def fraction(a):
             a = np.asarray(a)
@@ -97,7 +80,7 @@ class MotorTest(unittest.TestCase):
         expected_base = np.mean([fraction(a) for a in self.scales], axis=0)
         observed = {}
         for profile in ("base-sola", "denso-duro", "voces-multiples"):
-            out, report = self.execute(evidence, profile)
+            out, report = self.execute(profile)
             v, i = [sf.read(out / report["salidas"][s]["archivo"], dtype="float64")[0]
                     for s in ("SDV", "SDI")]
             for stem in ("SDV", "SDI"):
@@ -129,14 +112,13 @@ class MotorTest(unittest.TestCase):
 
     def test_m1_cli_with_supports_and_unchanged_sources(self):
         mix, _ = self.fixture(32 * motor.HOP + 17)
-        evidence, _ = self.evidence()
         before = {p.name: motor.sha256(p) for p in self.root.iterdir()}
-        _, default = self.execute(evidence, "voces-multiples")
-        _, explicit = self.execute(evidence, "voces-multiples", "--estimador-base", "M0")
+        _, default = self.execute("voces-multiples")
+        _, explicit = self.execute("voces-multiples", "--estimador-base", "M0")
         for stem in ("SDV", "SDI"):
             key = "sha256_muestras_f32le"
             self.assertEqual(default["salidas"][stem][key], explicit["salidas"][stem][key])
-        out, m1 = self.execute(evidence, "voces-multiples", "--estimador-base", "M1")
+        out, m1 = self.execute("voces-multiples", "--estimador-base", "M1")
         self.assertEqual(m1["estimador_base"], "M1")
         self.assertEqual(m1["parametros"], default["parametros"])
         self.assertEqual(m1["entradas"], default["entradas"])
@@ -183,14 +165,16 @@ class MotorTest(unittest.TestCase):
 
     def test_complete_layout_matches_legacy_for_both_estimators(self):
         data = self.complete_layout()
-        evidence, diag = self.evidence()
+        result = self.cli("diagnosticar")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        diag = json.loads(result.stdout)
         self.assertEqual(len(diag["entradas"]), 15)
         expected = {"reverb/A": "restored", "reverb/B": "instrumental",
                     "reverb/D": "no-reverb-vocal", "karaoke/C": "vocals-back",
                     "karaoke/E": "vocals-full", "karaoke/D": "vocals-lead"}
         for role, component in expected.items():
             self.assertEqual(diag["entradas"][role]["componente"], component)
-            self.assertEqual(role in diag["observaciones"], role in {"reverb/B", "karaoke/E"})
+        self.assertNotIn("plantilla_evidencia_externa", diag)
         destination = self.root / motor.RESULTS_DIR / "Comparación"
         destination.mkdir(parents=True)
         sentinel = destination / "resultado anterior.wav"
@@ -198,17 +182,19 @@ class MotorTest(unittest.TestCase):
         sources = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
         result_paths, current = {}, {}
         for estimator in ("M0", "M1"):
-            path, report = self.execute(evidence, "voces-multiples", "--estimador-base", estimator,
+            path, report = self.execute("voces-multiples", "--estimador-base", estimator,
+                                        "--variante-auxiliar", "historico",
                                         "--salida", destination if estimator == "M0"
                                         else destination.relative_to(self.root))
             self.assertEqual(path.parent, destination)
             self.assertTrue(path.name.startswith(f"{estimator}_"))
             self.assertEqual(report["directorio_salida"], str(path))
             self.assertEqual(report["estimador_base"], estimator)
-            self.assertEqual(report["entradas"], diag["entradas"])
+            self.assertEqual({role: {k: v for k, v in meta.items() if k != "uso"}
+                              for role, meta in report["entradas"].items()}, diag["entradas"])
             result_paths[estimator], current[estimator] = path, report
         prior = {p: p.read_bytes() for path in result_paths.values() for p in path.iterdir()}
-        repeat, _ = self.execute(evidence, "voces-multiples", "--estimador-base", "M1",
+        repeat, _ = self.execute("voces-multiples", "--estimador-base", "M1",
                                  "--salida", destination)
         self.assertNotEqual(repeat, result_paths["M1"])
         self.assertTrue(all(p.read_bytes() == raw for p, raw in prior.items()))
@@ -217,9 +203,8 @@ class MotorTest(unittest.TestCase):
                                         or p == sentinel)})
         data.update(esquema=1, reverb=[data["reverb"]["B"]], karaoke=[data["karaoke"]["E"]])
         self.manifest.write_text(json.dumps(data), encoding="utf-8")
-        legacy_evidence, _ = self.evidence()
         for estimator in ("M0", "M1"):
-            _, legacy = self.execute(legacy_evidence, "voces-multiples", "--estimador-base", estimator)
+            _, legacy = self.execute("voces-multiples", "--estimador-base", estimator)
             for stem in ("SDV", "SDI"):
                 key = "sha256_muestras_f32le"
                 self.assertEqual(current[estimator]["salidas"][stem][key], legacy["salidas"][stem][key])
@@ -248,7 +233,6 @@ class MotorTest(unittest.TestCase):
 
     def test_output_rejects_input_folders_and_escape(self):
         self.complete_layout()
-        evidence, _ = self.evidence()
         reserved = self.root / motor.RESULTS_DIR
         reserved.mkdir()
         alias = reserved / "escape"
@@ -256,7 +240,7 @@ class MotorTest(unittest.TestCase):
         for destination in (".", "../fuera", "Stems Masks Simples", "Stems Masks Reverb Removal",
                             alias):
             with self.subTest(destination=destination):
-                result = self.cli("ejecutar", "--perfil", "base-sola", "--evidencia", evidence,
+                result = self.cli("ejecutar", "--perfil", "base-sola",
                                   "--salida", destination)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("La salida debe estar dentro", result.stderr)
@@ -275,9 +259,8 @@ class MotorTest(unittest.TestCase):
         spec["archivo"] = "guía sub-roformer.flac"
         sf.write(self.root / spec["archivo"], np.clip(signal, -.9, .9), rate, subtype="PCM_24")
         self.manifest.write_text(json.dumps(data), encoding="utf-8")
-        evidence, _ = self.evidence()
-        first, report = self.execute(evidence, "base-sola")
-        second, repeat = self.execute(evidence, "base-sola")
+        first, report = self.execute("base-sola")
+        second, repeat = self.execute("base-sola")
         self.assertNotEqual(first, second)
         self.assertEqual(report["entradas"]["sub-roformer/vocal"]["formato"], "FLAC")
         for stem in ("SDV", "SDI"):
@@ -285,23 +268,115 @@ class MotorTest(unittest.TestCase):
             self.assertEqual(report["salidas"][stem][key], repeat["salidas"][stem][key])
         self.assertTrue((first / "Björk - Jóga.v2 (SDV).wav").exists())
 
-    def test_stale_or_contradicted_alignment(self):
-        mix, data = self.fixture(65536)
-        evidence, _ = self.evidence()
+    def test_no_alignment_gate(self):
+        mix, data = self.fixture(4097)
         guide = self.root / data["karaoke"][0]["archivo"]
-        signal = mix * [.8, .2]
-        signal[1:, 1] = signal[:-1, 1]
-        signal[0, 1] = 0
+        signal = np.zeros_like(mix)
+        signal[1:] = -mix[:-1]
         sf.write(guide, signal, motor.RATE, subtype="FLOAT")
-        run = ["ejecutar", "--perfil", "voces-multiples", "--evidencia", evidence]
-        result = self.cli(*run)
+        _, report = self.execute("voces-multiples")
+        self.assertEqual(report["entradas"]["karaoke/1"]["sha256"], motor.sha256(guide))
+        for key in ("evidencia", "evidencia_sha256", "observaciones_alineacion"):
+            self.assertNotIn(key, report)
+
+    def test_entry_and_manifest_mutations_still_detected(self):
+        _, data = self.fixture(1025)
+        for path in (self.manifest, self.root / data["karaoke"][0]["archivo"]):
+            entries, _, digest = motor.inventory(self.root, self.manifest)
+            content = path.read_bytes()
+            try:
+                path.write_bytes(content + b" ")
+                with self.assertRaisesRegex(ValueError, "cambió"):
+                    motor.assert_unchanged(entries, self.manifest, digest)
+            finally:
+                path.write_bytes(content)
+
+    def test_schema2_modes_and_coverage_provenance(self):
+        data = self.complete_layout()
+        mix, _ = sf.read(self.root / data["mix"]["archivo"])
+        # R2 y K2 distintas de B/E, en los dos canales.
+        for group, letter, multipliers in (
+            ("reverb", "A", [.65, .44]), ("reverb", "D", [.20, .11]),
+            ("karaoke", "C", [.16, .08]), ("karaoke", "D", [.34, .22]),
+        ):
+            sf.write(self.root / data[group][letter]["archivo"], mix * multipliers,
+                     motor.RATE, subtype="FLOAT")
+
+        def q(a):
+            a = np.asarray(a)
+            return a**POWER / (a**POWER + (1-a)**POWER)
+
+        base = np.mean([q(scale) for scale in self.scales], axis=0)
+        for variant in ("S", "M"):
+            for policy in ("estricta", "renormalizada"):
+                with self.subTest(variant=variant, policy=policy):
+                    out, report = self.execute("denso-duro", "--variante-auxiliar", variant,
+                                               "--politica-cobertura", policy)
+                    for stem, base_keep, left, right in (
+                        ("SDV", base, np.array([.61, .43]), np.array([.45, .33])),
+                        ("SDI", 1-base, np.array([.8, .2]), np.array([.50, .30])),
+                    ):
+                        support = q((left+right)/2) if variant == "S" else (q(left)+q(right))/2
+                        signal, _ = sf.read(out / report["salidas"][stem]["archivo"])
+                        np.testing.assert_allclose(signal, mix*(.75*base_keep+.25*(1-support)),
+                                                   atol=4e-6, rtol=0)
+                    self.assertEqual(report["esquema_entradas"], 2)
+                    self.assertEqual(report["variante_auxiliar"], variant)
+                    self.assertEqual(report["politica_cobertura"], policy)
+                    self.assertEqual(len(report["entradas"]), 15)
+                    for group in ("reverb", "karaoke"):
+                        for channel in ("L", "R"):
+                            entry = report["cobertura_auxiliar"][group][channel]
+                            self.assertEqual(entry["N"], (motor.FFT // 2 + 1) * 4)
+                            metric = entry["apoyo"]
+                            self.assertGreater(metric["celdas"], 0)
+                            self.assertEqual(metric["porcentaje"], 100 * metric["celdas"] / entry["N"])
+                            self.assertEqual("media_compleja_S" in entry, variant == "S")
+
+    def test_schema2_rejects_mixed_models(self):
+        data = self.complete_layout()
+        data["reverb"]["D"]["modelo"] = "modelo diferente"
+        self.manifest.write_text(json.dumps(data), encoding="utf-8")
+        result = self.cli("ejecutar", "--perfil", "base-sola")
         self.assertEqual(result.returncode, 1)
-        self.assertIn("SHA-256", result.stderr)
-        self.evidence()
-        result = self.cli(*run)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("indicio de retardo o polaridad opuesta en R", result.stderr)
-        self.assertFalse((self.root / motor.RESULTS_DIR).exists())
+        self.assertIn("compartir modelo", result.stderr)
+
+    def test_weight_zero_against_pinned_motor_per_stem_and_estimator(self):
+        self.complete_layout()
+        revision = "d163d135f3f5fb364b2570e1262419ca9124a0ac"
+        reference = ModuleType("motor_base_auditado")
+        content = subprocess.check_output([
+            "git", "show", revision + ":experimentos/motor_sinfonico/motor_sinfonico.py"
+        ], cwd=SCRIPT.parent)
+        exec(compile(content, f"{revision}:motor_sinfonico.py", "exec"), reference.__dict__)
+        entries, frames, _ = motor.inventory(self.root, self.manifest)
+        old_entries, _, _ = reference.inventory(self.root, self.manifest)
+
+        def samples(folder, stem):
+            return sf.read(folder / (stem + ".pendiente"), dtype="float32")[0].astype("<f4").tobytes()
+
+        for label, estimator in (("M0", motor.consensus), ("M1", motor.own_consensus)):
+            previous = self.root / f"anterior-{label}"
+            previous.mkdir()
+            reference.render(previous, old_entries, frames, (0, 0), estimator=estimator)
+            for variant in ("S", "M"):
+                for weights, stems, active_groups in (
+                    ((0, 0), ("SDV", "SDI"), ()),
+                    ((0, 1/3), ("SDV",), ("karaoke",)),
+                    ((.25, 0), ("SDI",), ("reverb",)),
+                ):
+                    with self.subTest(estimator=label, variant=variant, weights=weights):
+                        current = Path(tempfile.mkdtemp(dir=self.root))
+                        with patch.object(motor, "representations", wraps=motor.representations) as calls:
+                            motor.render(current, entries, frames, weights, estimator=estimator,
+                                         variant=variant, policy="renormalizada")
+                        self.assertEqual({call.args[0] for call in calls.call_args_list},
+                                         set(active_groups))
+                        for stem in stems:
+                            expected, actual = samples(previous, stem), samples(current, stem)
+                            self.assertEqual(actual, expected)
+                            self.assertEqual(hashlib.sha256(actual).hexdigest(),
+                                             hashlib.sha256(expected).hexdigest())
 
     def test_reject_bad_geometry_and_nonfinite(self):
         mix, data = self.fixture()

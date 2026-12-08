@@ -15,12 +15,13 @@ import tempfile
 import numpy as np
 import soundfile as sf
 
-from audio_dsp import (BITS, BLOCK, RATE, OLA, Stats, estimate, read_block,
-                       read_span, regions_for, scan, sha256, stft)
+from audio_dsp import (BITS, BLOCK, RATE, OLA, Stats, read_block, read_span, scan, sha256, stft)
+from auxiliares import (POLICIES, VARIANTS, auxiliary_mask, coverage_report,
+                        keep_with_support, representations)
 from mascara_m1 import own_consensus
 from mascaras import EPS, MODELS, POWER, PROFILES, blend, consensus
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 RESULTS_DIR = "RESULTADOS_CODERABBIT_M0_M1"
 SUPPORT_ROLES = {
     "reverb": {"A": "restored", "B": "instrumental", "D": "no-reverb-vocal"},
@@ -96,9 +97,11 @@ def inventory(root, manifest):
                 spec = supports[letter]
                 role = f"{group}/{letter}"
                 add_support(root, entries, role, spec)
-                entries[role][1].update(componente=component,
-                                        uso="mascara_auxiliar" if letter == MASK_SUPPORTS[group]
-                                        else "referencia")
+                entries[role][1]["componente"] = component
+            provenance = [entries[f"{group}/{letter}"][1] for letter in roles]
+            for key in ("modelo", "servicio", "version"):
+                if len({meta[key] for meta in provenance if meta[key] is not None}) > 1:
+                    raise ValueError(f"{group}: las tres guías deben compartir {key}.")
         else:
             supports = data.get(group, [])
             if not isinstance(supports, list) or len(supports) > 2:
@@ -119,18 +122,20 @@ def add_support(root, entries, role, spec):
     add_entry(root, entries, role, spec)
 
 
-def processing_entries(entries):
-    """Selecciona señales de proceso; las referencias quedan en el inventario."""
-    return {role: entry for role, entry in entries.items() if entry[1].get("uso") != "referencia"}
+def processing_entries(entries, variant):
+    """Reserva la selección B/E para el control histórico del esquema 2."""
+    return {role: entry for role, entry in entries.items()
+            if variant != "historico" or "componente" not in entry[1]
+            or MASK_SUPPORTS[role.split("/")[0]] == role.split("/")[1]}
 
 
-def output_directory(root, output, entries, manifest, evidence):
+def output_directory(root, output, entries, manifest):
     reserved = root / RESULTS_DIR
     requested = reserved if output is None else root / output
     destination = requested.resolve()
     if reserved.resolve() != reserved or not destination.is_relative_to(reserved):
         raise ValueError(f"La salida debe estar dentro de {reserved}, sin redirigir esa carpeta.")
-    sources = [path for path, _ in entries.values()] + [manifest.resolve(), evidence.resolve()]
+    sources = [path for path, _ in entries.values()] + [manifest.resolve()]
     if any(path.is_relative_to(reserved) for path in sources):
         raise ValueError("La carpeta de resultados no puede contener las entradas de la corrida.")
     destination.mkdir(parents=True, exist_ok=True)
@@ -144,76 +149,22 @@ def duplicates(entries):
     return [roles for roles in matches.values() if len(roles) > 1]
 
 
-def alignment_template(entries, frames):
-    return {"mix_sha256": entries["mix"][1]["sha256"], "muestras": frames, "hz": RATE,
-            "metodo": "", "referencia": "", "guias": {
-                role: {"sha256": meta["sha256"], "desplazamiento_L_R": [None, None]}
-                for role, (_, meta) in entries.items() if role != "mix"}}
-
-
-def diagnostics(entries, frames):
-    radius = min(2048, frames // 8)
-    window = min(16384, frames - 2 * radius)
-    starts = regions_for(frames, window, radius) if window >= 256 and radius else []
-    observations = {}
-    with sf.SoundFile(str(entries["mix"][0])) as mix:
-        for role, (path, _) in entries.items():
-            if role == "mix":
-                continue
-            observations[role] = []
-            with sf.SoundFile(str(path)) as guide:
-                for start in starts:
-                    mix.seek(start - radius)
-                    guide.seek(start)
-                    ref = read_block(mix, window + 2 * radius)
-                    audio = read_block(guide, window)
-                    observations[role].append({
-                        "inicio": start, "fin_exclusivo": start + window,
-                        **{name: estimate(ref[:, c], audio[:, c], radius)
-                           for c, name in enumerate(("L", "R"))}})
-    return observations
-
-
-def verify_alignment(template, evidence, observations):
-    if (not isinstance(evidence, dict) or any(evidence.get(k) != template[k]
-            for k in ("mix_sha256", "muestras", "hz")) or not all(
-            isinstance(evidence.get(k), str) and evidence[k].strip() for k in ("metodo", "referencia"))):
-        raise ValueError("Se requiere evidencia externa de alineación del Mix exacto.")
-    guides = evidence.get("guias")
-    if not isinstance(guides, dict) or guides.keys() != template["guias"].keys():
-        raise ValueError("La evidencia debe cubrir todas las guías del manifiesto.")
-    for role, expected in template["guias"].items():
-        item = guides[role]
-        if not isinstance(item, dict) or item.get("sha256") != expected["sha256"]:
-            raise ValueError(f"{role}: la evidencia no corresponde a esta guía (SHA-256).")
-        offsets = item.get("desplazamiento_L_R")
-        if (not isinstance(offsets, list) or len(offsets) != 2 or
-                any(type(x) is not int or x != 0 for x in offsets)):
-            raise ValueError(f"{role}: alineación desconocida o desplazamiento distinto de cero.")
-        for region in observations[role]:
-            for channel in ("L", "R"):
-                finding = region[channel]
-                if finding["estado"] == "INDICIO" and (
-                        finding["lag_muestras"] != 0 or finding["correlacion"] < 0):
-                    raise ValueError(f"{role}: indicio de retardo o polaridad opuesta en "
-                                     f"{channel}, muestra {region['inicio']}. Revise la evidencia.")
-
-
-def assert_unchanged(entries, manifest, manifest_hash, evidence_path=None, evidence_hash=None):
-    if sha256(manifest) != manifest_hash or (
-            evidence_path is not None and sha256(evidence_path) != evidence_hash):
-        raise ValueError("El manifiesto o su evidencia cambió durante el proceso.")
+def assert_unchanged(entries, manifest, manifest_hash):
+    if sha256(manifest) != manifest_hash:
+        raise ValueError("El manifiesto cambió durante el proceso.")
     for role, (path, meta) in entries.items():
         if sha256(path) != meta["sha256"]:
             raise ValueError(f"{role}: la entrada cambió durante el proceso.")
 
 
-def render(out, entries, frames, weights, chunk=CHUNK, *, estimator=consensus):
+def render(out, entries, frames, weights, chunk=CHUNK, *, estimator=consensus,
+           variant="historico", policy=None):
     window = .5 - .5 * np.cos(2 * np.pi * np.arange(FFT) / FFT)
     n_frames = (FFT // 2 + frames - 1) // HOP + 1
+    coverage = {}
     with ExitStack() as stack:
         readers = {role: stack.enter_context(sf.SoundFile(str(path)))
-                   for role, (path, _) in processing_entries(entries).items()
+                   for role, (path, _) in processing_entries(entries, variant).items()
                    if not (role.startswith("reverb/") and not weights[0])
                    and not (role.startswith("karaoke/") and not weights[1])}
         synthesis = []
@@ -231,11 +182,31 @@ def render(out, entries, frames, weights, chunk=CHUNK, *, estimator=consensus):
             mix = spectrum("mix")
             base, _ = estimator((spectrum(f"{m}/vocal"), spectrum(f"{m}/instrumental")) for m in MODELS)
             for idx, (group, removal) in enumerate((("reverb", 1-base), ("karaoke", base))):
-                guides = (spectrum(role) for role in readers if role.startswith(group + "/"))
-                keep = blend(removal, ((guide, mix-guide) for guide in guides), weights[idx])
+                weight = weights[idx]
+                if not weight:
+                    keep = 1 - removal
+                elif variant == "historico":
+                    guides = (spectrum(role) for role in readers if role.startswith(group + "/"))
+                    keep = blend(removal, ((guide, mix-guide) for guide in guides), weight)
+                else:
+                    with np.errstate(over="raise", invalid="raise"):
+                        first_guide, second_guide = representations(group, spectrum)
+                    support, valid, counts = auxiliary_mask(
+                        mix, first_guide, second_guide, variant, policy)
+                    if group not in coverage:
+                        coverage[group] = counts
+                    else:
+                        for name, values in counts.items():
+                            coverage[group][name] += values
+                    keep = keep_with_support(removal, support, valid, weight)
                 synthesis[idx].push(mix * keep)
         for ola in synthesis:
             ola.flush()
+    cells = (FFT // 2 + 1) * n_frames
+    return {group: coverage_report(coverage[group], cells, variant)
+            if group in coverage else {"estado": "NOT_EVALUABLE",
+                                       "motivo": "peso_cero" if not weight else "control_historico"}
+            for group, weight in zip(("reverb", "karaoke"), weights, strict=True)}
 
 
 def measure(out, mix_path, frames, output_names):
@@ -270,27 +241,42 @@ def measure(out, mix_path, frames, output_names):
                     for name, path in zip(names, paths, strict=True)}
 
 
-def run(root, manifest, evidence_path, profile, weights, *, estimator="M0", output=None):
+def run(root, manifest, profile, weights, *, estimator="M0", output=None,
+        variant=None, policy=None):
     estimate_base = {"M0": consensus, "M1": own_consensus}[estimator]
     entries, frames, manifest_hash = inventory(root, manifest)
+    schema = 2 if "reverb/B" in entries else 1
+    variant = variant or ("S" if schema == 2 else "historico")
+    if schema == 1 and variant != "historico":
+        raise ValueError("Las variantes S y M requieren el esquema 2.")
+    if variant == "historico":
+        if policy is not None:
+            raise ValueError("La política de cobertura solo se aplica a S o M.")
+    else:
+        policy = policy or "renormalizada"
+    if variant not in ("historico", *VARIANTS) or (policy is not None and policy not in POLICIES):
+        raise ValueError("Variante auxiliar o política desconocida.")
+    active = processing_entries(entries, variant)
+    for role, (_, meta) in entries.items():
+        if role.startswith(("reverb/", "karaoke/")):
+            index = 0 if role.startswith("reverb/") else 1
+            meta["uso"] = ("referencia" if role not in active else
+                           "mascara_auxiliar" if weights[index] else "peso_cero")
+
     # El título procede del nombre declarado del Mix, no de las guías.
     title = Path(entries["mix"][1]["archivo"]).stem
     output_names = {name: f"{title} ({name}).wav" for name in ("SDV", "SDI")}
     for group, weight in zip(("reverb", "karaoke"), weights, strict=True):
         if weight and not any(key.startswith(group + "/") for key in entries):
             raise ValueError(f"La configuración seleccionada requiere apoyo de {group}.")
-    raw = evidence_path.read_bytes()
-    evidence, evidence_hash = json.loads(raw), hashlib.sha256(raw).hexdigest()
-    active = processing_entries(entries)
-    observations = diagnostics(active, frames)
-    verify_alignment(alignment_template(active, frames), evidence, observations)
-    assert_unchanged(entries, manifest, manifest_hash, evidence_path, evidence_hash)
-    destination = output_directory(root, output, entries, manifest, evidence_path)
+    assert_unchanged(entries, manifest, manifest_hash)
+    destination = output_directory(root, output, entries, manifest)
     out = Path(tempfile.mkdtemp(prefix=f"{estimator}_{profile}_", dir=destination))
     try:
-        render(out, entries, frames, weights, estimator=estimate_base)
+        coverage = render(out, entries, frames, weights, estimator=estimate_base,
+                          variant=variant, policy=policy)
         metrics, outputs = measure(out, entries["mix"][0], frames, output_names)
-        assert_unchanged(entries, manifest, manifest_hash, evidence_path, evidence_hash)
+        assert_unchanged(entries, manifest, manifest_hash)
         report = {
             "motor": VERSION, "fecha_utc": datetime.now(timezone.utc).isoformat(), "perfil": profile,
             "estado": "candidatas_para_escucha", "muestras": frames, "hz": RATE, "canales": 2,
@@ -300,11 +286,11 @@ def run(root, manifest, evidence_path, profile, weights, *, estimator="M0", outp
             "precision": "acumulación Float64; una conversión final a WAV IEEE Float32",
             "numpy": np.__version__, "soundfile": sf.__version__,
             "libsndfile": sf.__libsndfile_version__, "python": sys.version.split()[0],
-            "manifiesto_sha256": manifest_hash, "evidencia_sha256": evidence_hash,
+            "manifiesto_sha256": manifest_hash, "esquema_entradas": schema,
+            "variante_auxiliar": variant, "politica_cobertura": policy,
+            "cobertura_auxiliar": coverage,
             "verificaciones": {"entradas_sha256_sin_cambios": True,
-                               "salidas_geometria_formato_y_finitud": True,
-                               "alineacion": "evidencia externa cotejada; correlaciones indicativas"},
-            "evidencia": evidence, "observaciones_alineacion": observations,
+                               "salidas_geometria_formato_y_finitud": True},
             "entradas": {k: m for k, (_, m) in entries.items()},
             "archivos_con_hash_identico": duplicates(entries), "salidas": outputs,
             "metricas_por_canal": metrics,
@@ -337,10 +323,11 @@ def main(argv=None):
     parser.add_argument("--carpeta", required=True, type=Path, help="Carpeta maestra del proyecto.")
     parser.add_argument("--manifiesto", required=True, type=Path, help="JSON de entradas.")
     commands = parser.add_subparsers(dest="accion", required=True)
-    commands.add_parser("diagnosticar", help="Emite JSON de diagnóstico y plantilla de evidencia.")
+    commands.add_parser("diagnosticar", help="Emite un inventario de integridad sin generar salidas.")
     execute = commands.add_parser("ejecutar", help="Genera SDV, SDI y el informe en una subcarpeta nueva.")
     execute.add_argument("--perfil", choices=PROFILES, required=True)
-    execute.add_argument("--evidencia", type=Path, required=True)
+    execute.add_argument("--variante-auxiliar", choices=(*VARIANTS, "historico"))
+    execute.add_argument("--politica-cobertura", choices=POLICIES)
     execute.add_argument("--estimador-base", choices=("M0", "M1"), default="M0",
                          help="Estimador principal (predeterminado: M0).")
     execute.add_argument("--salida", type=Path,
@@ -354,23 +341,21 @@ def main(argv=None):
             raise ValueError("La carpeta maestra debe ser un directorio.")
         manifest = args.manifiesto.resolve(strict=True)
         if args.accion == "diagnosticar":
-            entries, frames, manifest_hash = inventory(root, manifest)
-            active = processing_entries(entries)
-            observations = diagnostics(active, frames)
+            entries, _, manifest_hash = inventory(root, manifest)
             assert_unchanged(entries, manifest, manifest_hash)
             print(json_text({
-                "estado_alineacion": "UNKNOWN", "manifiesto_sha256": manifest_hash,
+                "manifiesto_sha256": manifest_hash,
                 "entradas": {k: m for k, (_, m) in entries.items()},
-                "plantilla_evidencia_externa": alignment_template(active, frames),
-                "observaciones": observations, "hashes_identicos": duplicates(entries),
+                "hashes_identicos": duplicates(entries),
             }), end="")
         else:
             weights = tuple(original if override is None else override
                             for original, override in zip(PROFILES[args.perfil],
                                 (args.peso_reverb, args.peso_karaoke), strict=True))
-            print(run(root, manifest, args.evidencia.resolve(strict=True), args.perfil, weights,
-                      estimator=args.estimador_base, output=args.salida))
-    except (ValueError, OSError, RuntimeError) as exc:
+            print(run(root, manifest, args.perfil, weights, estimator=args.estimador_base,
+                      output=args.salida, variant=args.variante_auxiliar,
+                      policy=args.politica_cobertura))
+    except (ValueError, OSError, RuntimeError, FloatingPointError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     return 0
