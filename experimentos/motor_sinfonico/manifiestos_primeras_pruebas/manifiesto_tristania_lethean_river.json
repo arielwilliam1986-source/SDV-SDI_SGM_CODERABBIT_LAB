@@ -1,0 +1,126 @@
+{
+  "_provenance": "Generado por CodeRabbit; plantilla documental incompleta, campos null pendientes de inventario.",
+  "esquema": 2,
+  "mix": {
+    "archivo": null,
+    "transformaciones_previas": null
+  },
+  "base": {
+    "bs-roformer": {
+      "vocal": {
+        "archivo": null,
+        "modelo": null,
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": null,
+        "modelo": null,
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "mel-band": {
+      "vocal": {
+        "archivo": null,
+        "modelo": null,
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": null,
+        "modelo": null,
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "polarformer": {
+      "vocal": {
+        "archivo": null,
+        "modelo": null,
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": null,
+        "modelo": null,
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    },
+    "sub-roformer": {
+      "vocal": {
+        "archivo": null,
+        "modelo": null,
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      },
+      "instrumental": {
+        "archivo": null,
+        "modelo": null,
+        "version": null,
+        "servicio": "MVSep",
+        "transformaciones_previas": null
+      }
+    }
+  },
+  "reverb": {
+    "A": {
+      "archivo": null,
+      "modelo": null,
+      "version": null,
+      "servicio": "MVSep",
+      "transformaciones_previas": null,
+      "modo": "extract-vocals-first"
+    },
+    "B": {
+      "archivo": null,
+      "modelo": null,
+      "version": null,
+      "servicio": "MVSep",
+      "transformaciones_previas": null,
+      "modo": "extract-vocals-first"
+    },
+    "D": {
+      "archivo": null,
+      "modelo": null,
+      "version": null,
+      "servicio": "MVSep",
+      "transformaciones_previas": null,
+      "modo": "extract-vocals-first"
+    }
+  },
+  "karaoke": {
+    "C": {
+      "archivo": null,
+      "modelo": null,
+      "version": null,
+      "servicio": "MVSep",
+      "transformaciones_previas": null,
+      "modo": "extract-vocals-first"
+    },
+    "E": {
+      "archivo": null,
+      "modelo": null,
+      "version": null,
+      "servicio": "MVSep",
+      "transformaciones_previas": null,
+      "modo": "extract-vocals-first"
+    },
+    "D": {
+      "archivo": null,
+      "modelo": null,
+      "version": null,
+      "servicio": "MVSep",
+      "transformaciones_previas": null,
+      "modo": "extract-vocals-first"
+    }
+  }
+}
