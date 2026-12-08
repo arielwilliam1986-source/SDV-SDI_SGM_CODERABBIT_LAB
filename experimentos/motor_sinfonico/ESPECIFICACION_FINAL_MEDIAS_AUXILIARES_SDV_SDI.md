@@ -139,9 +139,27 @@ En ambos diagramas el cálculo auxiliar se omite cuando el peso de su rama es ce
 
 Una inversión de polaridad global multiplica una señal por −1; para coeficientes distintos de cero equivale a una diferencia de fase espectral de π. Una diferencia de fase general puede variar por frecuencia y trama y no equivale necesariamente a invertir una pista completa. Un retraso temporal puede producir cambios de fase dependientes de frecuencia, pero fase distinta también puede resultar de contenido o estimación distinta. No es posible identificar su causa solo con estas relaciones.
 
-Las restas y sumas se realizan complejamente: A−D_R o C+D_K pueden cancelar/reforzar según fase y amplitud. Un diagnóstico propuesto, por canal y región, registra ΔR y ΔK, pico/RMS/energía de las diferencias y razones relativas cuando el denominador tiene energía; y la diferencia de fase `arg(G2 × conj(G1))` solo con coeficientes finitos y magnitudes de ambos no nulas. Celdas sin fase definida: `NOT_EVALUABLE`. Fase cerca de silencio puede ser inestable, aun siendo matemáticamente definida. También puede reportarse la diferencia de ambas hipótesis `A−D_R−B` y `A+D_R−B`; un menor residuo en cualquiera **no demuestra** la polaridad correcta. No se asignan nuevos umbrales de decisión ni se corrige el signo automáticamente.
+<!-- coderabbit-ai-generated:v1 -->
 
-La política de Will presume alineación de señales del mismo proceso salvo anomalía concreta; presunción no equivale a verificación. El [código actual](motor_sinfonico.py#L147-L208) aún exige evidencia externa y puede bloquear ante ciertas correlaciones. La simplificación solicitada por Will para un flujo futuro elimina esos requisitos/bloqueos por correlación y conserva geometría, formato, finitud, hashes y demás integridad: esto **cambia la garantía** de verificación exigida por la Base Universal §3, como se documentó en el [estudio anterior](ESTUDIO_SENALES_AUXILIARES_M0_M1.md#L133-L143). Registrar alineación como `UNKNOWN` si no existe evidencia fiable y los indicios como observaciones, no PASS. El diagnóstico no corrige offsets, polaridad o ganancias, y no introduce una barrera general nueva. Este cambio todavía no está implementado.
+<!-- coderabbit-ai-generated-section:v1:3a7117aa3f58b910499aaea78845aca0c54283a46917915bae1655d7d3486a83 -->
+
+<!-- coderabbit-ai-generated-section:v1:cdfbd0e16069a4488af677a208e619898b46e54fc4a7e6f7c678a51421e3879a -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+Las restas y sumas se realizan complejamente: A−D_R o C+D_K pueden cancelar/reforzar según fase y amplitud. Para estudiar las representaciones auxiliares, se propone opcionalmente registrar por canal y región ΔR y ΔK, pico/RMS/energía de las diferencias y razones relativas cuando el denominador tiene energía; y la diferencia de fase `arg(G2 × conj(G1))` solo con coeficientes finitos y magnitudes de ambos no nulas. Este análisis no verifica alineación ni es condición para ejecutar el motor. Celdas sin fase definida: `NOT_EVALUABLE`. Fase cerca de silencio puede ser inestable, aun siendo matemáticamente definida. También puede reportarse la diferencia de ambas hipótesis `A−D_R−B` y `A+D_R−B`; un menor residuo en cualquiera **no demuestra** la polaridad correcta. No se asignan nuevos umbrales de decisión ni se corrige el signo automáticamente.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:662fd7694b408b413d9b319983c12b05eb9647f119cf6f13bacdf485a7ad963a -->
+
+**Política decidida por Will:** la alineación no es un requisito que el motor deba demostrar, verificar externamente o utilizar para bloquear una ejecución. Will comunica que ya comprobó la alineación de sus archivos con ayuda de Gémini; esta etapa no repite esa comprobación ni verifica sus resultados. No se exige un manifiesto, archivo de evidencia, inspección o certificación adicional de alineación y no se sustituyen por un procedimiento equivalente. Las diferencias de desplazamiento, correlación o polaridad no condicionan la ejecución. Se conservan los controles de integridad de formato y codificación, frecuencia de muestreo, dos canales estéreo independientes, longitud compatible con el Mix, finitud, integridad de los archivos y SHA-256, sin convertirlos en comprobaciones de alineación. El motor no aplicará desplazamientos, inversiones de polaridad, correcciones de fase, ajustes de ganancia, normalización ni remuestreo automáticos.
+
+Esta decisión cambia la garantía anterior de la Base Universal §3, que exigía verificar la alineación, según el [estudio anterior](ESTUDIO_SENALES_AUXILIARES_M0_M1.md#L133-L143). El [código actual](motor_sinfonico.py#L147-L208) todavía exige evidencia externa y puede bloquear por correlación o polaridad; esta corrección es solo documental y no ha modificado ese comportamiento. Su adaptación requiere una autorización posterior de Will.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## 9. Plan de validación sintética — NOT_EXECUTED
 
@@ -175,12 +193,28 @@ Solo tras autorización específica:
 
 1. `motor_sinfonico.py`: adaptar `processing_entries` y `render` para leer A/D_R/C/D_K en bloques cuando el peso lo requiera, formar R/K, aplicar S/M y política explícita por celda; mantener orden y funciones base, atajo de peso cero y compatibilidad de esquema 1. Actualizar `run` y procedencia para modo, política, cobertura, roles y versiones sin cambiar la estructura de 15 archivos del esquema 2.
 2. `mascaras.py`: si se necesita, añadir funciones auxiliares aisladas de razón/cobertura; mantener intactos `ratio`, `consensus`, `blend`, constantes y perfiles. `mascara_m1.py` no necesita cambios. No introducir M2.
-3. Alineación: si se autoriza la simplificación descrita, adaptar `run`, `main`, `output_directory`, `assert_unchanged`, y el uso de `diagnostics`/`verify_alignment` para que evidencia y correlación no bloqueen, registrando `UNKNOWN` sin eliminar integridad. Revisar consumidores de `procedencia.json` y compatibilidad histórica. No se introduce corrección de desfase.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:833400e77d11e571b9240b928c3ccef30f2d3b9b752e412f42cb716232573e7f -->
+
+3. Política de alineación: cuando se autorice implementar, adaptar `run`, `main`, `output_directory`, `assert_unchanged` y el uso de `diagnostics`/`verify_alignment` para retirar la evidencia, los archivos auxiliares de acreditación y los bloqueos o verificaciones de alineación como condición de ejecución, sin sustituirlos por otro procedimiento equivalente. Conservar los controles de integridad de §8 y revisar los consumidores de `procedencia.json` y la compatibilidad histórica. No introducir correcciones automáticas de las señales.
+
+<!-- /coderabbit-ai-generated:v1 -->
 4. Ampliar `test_motor_sinfonico.py` y añadir pruebas unitarias independientes para cobertura, medias, umbrales, cero por rama, L/R, fase, residual y referencias de §9; contrastar M0/M1 existentes con el commit base. Mantener pruebas históricas y sus contratos salvo la adaptación expresamente autorizada del requisito de alineación.
 5. Actualizar guía y contratos de procedencia para reflejar el comportamiento efectivamente implementado; mantener sin sobrescritura las carpetas de corrida. No cambiar manifiestos ni parámetros en esta etapa.
 
 Termux/Android: disponibilidad de versiones y bibliotecas, compatibilidad, memoria pico y tiempo de las nuevas lecturas y matrices son **UNKNOWN**. El tamaño de bloque limita el tamaño de arreglos respecto a la duración, pero no demuestra un presupuesto de memoria o rendimiento en el dispositivo. Futuras mediciones necesitan autorización, equipo y condiciones identificados. La arquitectura no incorpora dependencias nuevas en este documento.
 
-**Riesgos residuales:** errores compartidos; cancelación por fase o polaridad; discontinuidad al cambiar cobertura; pérdida de voz, reverberación, ataques o instrumentos; voz fantasma en SDI; diferencias entre canales; falta de referencias aisladas; incertidumbre de alineación; acumulación y redondeo. Las salidas podrían reconstruir bien el Mix y contener errores de separación. Polaridad de D_R, utilidad de las medias y calidad musical permanecen **UNKNOWN**.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:cb3b32e3afe0459d87ce8cb073b590594c65e02ed54f521db69835fe3870c732 -->
+
+<!-- coderabbit-ai-generated-section:v1:765797b57345c9177d6507e8a58ae83a0de6fcf6e30f15fbb6f62fe2f9c991d8 -->
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+**Riesgos residuales:** errores compartidos; cancelación por fase o polaridad; discontinuidad al cambiar cobertura; pérdida de voz, reverberación, ataques o instrumentos; voz fantasma en SDI; diferencias entre canales; falta de referencias aisladas; acumulación y redondeo. Las salidas podrían reconstruir bien el Mix y contener errores de separación. Polaridad de D_R, utilidad de las medias y calidad musical permanecen **UNKNOWN**.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 **Fuentes internas:** [diseño de segunda etapa](DISENO_TECNICO_MEDIAS_AUXILIARES_M0_M1.md), [investigación de 15 entradas](INVESTIGACION_MEDIAS_AUXILIARES_15_ENTRADAS.md), [M0/M1](DISENO_COMPARATIVO_MASCARAS_M0_M1_M2.md), [estudio de auxiliares](ESTUDIO_SENALES_AUXILIARES_M0_M1.md), [máscaras](mascaras.py), [M1](mascara_m1.py), [motor](motor_sinfonico.py), [audio DSP](audio_dsp.py). Todas se examinan en el commit base. No se realizaron pruebas, se mantiene **NOT_EXECUTED**.
