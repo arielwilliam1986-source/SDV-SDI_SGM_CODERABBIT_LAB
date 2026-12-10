@@ -14,7 +14,13 @@ El [diff incremental](./propuesta_bloque_c_investigacion_6.diff) parte de Invest
 
 **Contraejemplo.** Si el prior efectivo de un modelo es justo $w_{\min}>0$ y su factor exponencial es menor que el de los demás, la media ponderada de los factores supera el suyo. Por tanto, el softmax da a ese modelo un peso menor que $w_{\min}$ pese a mantenerlo positivo en aritmética exacta. Un promedio convexo posterior conserva las cotas que ya cumplen todas sus entradas y estados; no restaura la cota anterior al softmax. La normalización a suma uno tampoco impone ese mínimo.
 
-**Corrección propuesta.** Sustituir la alusión a un piso final por las garantías concretas del prior y del simplex final. En DES, los pesos de los excluidos son cero por diseño; la exclusión es una decisión por puntaje y margen, que incluye el prior, no una prueba de incompatibilidad física. Por ejemplo, con descriptores iguales, una diferencia en el logaritmo del prior puede superar el margen. La referencia del resumen de DES se corrige para evitar esa contradicción sin cambiar su procedimiento, soporte ni parámetros. Un peso positivo tampoco garantiza preservar un detalle: pueden intervenir la amplitud, la fase y las transformaciones posteriores.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:2116fa80f2db18c7869f5fba572a7f8f3b8634d8d3833cef965d4752050300fc -->
+
+**Corrección propuesta.** Sustituir la alusión a un piso final por las garantías concretas del prior y del simplex final. En DES (Inv. 3, Variante 2), los modelos fuera del subconjunto actual reciben peso cero en el softmax instantáneo. Tras el suavizado temporal y la renormalización, un modelo excluido puede conservar temporalmente peso del estado anterior. En H3, la proyección posterior sobre el subconjunto actual, ya definida en §3.2, pone ese peso final a cero. La exclusión depende del puntaje total, que incluye el prior, y del margen de competencia; por sí sola no demuestra incompatibilidad física con el Mix. Por ejemplo, con descriptores iguales, una diferencia en el logaritmo del prior puede superar el margen. La referencia del resumen de DES se corrige para evitar esa contradicción sin cambiar su procedimiento, soporte ni parámetros. Un peso positivo tampoco garantiza preservar un detalle: pueden intervenir la amplitud, la fase y las transformaciones posteriores.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 **Coherencia documental.** Se conserva la combinación de Inv. 1, y no se trasladan los pisos de escala de Inv. 2 a pesos. Se mantiene el softmax y DES de Inv. 3, la restricción del vector estructural de Inv. 4 y la distinción entre pesos y resultado físico de Inv. 5. No se añade un piso final ni una proyección.
 
