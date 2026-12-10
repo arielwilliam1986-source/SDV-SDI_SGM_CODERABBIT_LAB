@@ -1,0 +1,10 @@
+# Propuesta incremental de CodeRabbit sobre 6911e4c: CR6-03, §6.2.
+diff --git a/public/investigaciones/Investigacion_6_Consensos_Hibridos.md b/public/investigaciones/Investigacion_6_Consensos_Hibridos.md
+index 79a38bd..2f6c31b 100644
+--- a/public/investigaciones/Investigacion_6_Consensos_Hibridos.md
++++ b/public/investigaciones/Investigacion_6_Consensos_Hibridos.md
+@@ -309,3 +309,3 @@ Hereda sin cambios la infraestructura común y las validaciones de entrada defin
+ - `stage_domain` (Inv. 5): `"soft_mask_proj"` | `"soft_mask_mag"` | `"complex_stft"` | `"multi_res_subband"` | `"log_ratio_geom"` (restringido y desaconsejado con Huber/Wiener).
+-- `stage_structural` (Inv. 4 Mod. 1B, solo en H2): parámetros heredados de Inv. 4 (`shrinkage_mode`, `min_variance_floor`, `min_model_weight`, `prior_shrinkage_gamma`, `max_cov_cond`, `deg_variance_tol`, `analysis_window`); en H2, `max_cov_cond` designa el umbral de condición de $R_{\text{reg},c}$, con calibración propia pendiente según §3.2. Se añaden `redundancy_ess_low` ($\tau_{\text{ess}}^{\text{low}}$) y `redundancy_ess_high` ($\tau_{\text{ess}}^{\text{high}}$, ambos **pendientes de calibración experimental**).
++- `stage_structural` (Inv. 4 Mod. 1B, solo en H2): parámetros heredados de Inv. 4 (`shrinkage_mode`, `min_variance_floor`, `min_model_weight`, `prior_shrinkage_gamma`, `deg_variance_tol`, `analysis_window`). H2 reutiliza únicamente la clave `max_cov_cond` para su propio umbral de condición de $R_{\text{reg},c}$; no hereda el valor ni la calibración de Inv. 4. La calibración de H2 es independiente y sigue pendiente según §3.2. Se añaden `redundancy_ess_low` ($\tau_{\text{ess}}^{\text{low}}$) y `redundancy_ess_high` ($\tau_{\text{ess}}^{\text{high}}$, ambos **pendientes de calibración experimental**).
+ - `stage_contextual` (Inv. 3, en H1b/H2/H3): parámetros heredados de Inv. 3 (`band_scheme`, `beta`, `lambda_t`, `smoothing_mode`, perfiles $\theta_{k,d}(b)$, pesos de penalización $\omega_m$, `mix_energy_floor`, `margin_comp` $\Delta_{\text{comp}}$).
