@@ -1,0 +1,43 @@
+# Propuesta documental CodeRabbit contra el candidato bb24da4.
+diff --git a/auditorias/g-mini-v2/CANDIDATO_INTEGRADO_INVESTIGACION_6.md b/auditorias/g-mini-v2/CANDIDATO_INTEGRADO_INVESTIGACION_6.md
+index 89a4589..8e413ec 100644
+--- a/auditorias/g-mini-v2/CANDIDATO_INTEGRADO_INVESTIGACION_6.md
++++ b/auditorias/g-mini-v2/CANDIDATO_INTEGRADO_INVESTIGACION_6.md
+@@ -128,13 +128,19 @@ Del cruce de la tabla anterior se deduce una distinción fundamental: **la mayor
+ 
+ ### 2.1 Compatibilidad por cardinalidad de entradas ($K_{inst}, K_{voc}$)
+ 
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:4a63e569875bbf292648a74fe9af878d20b60b8ce6b701e34b02531a850349bf -->
++
+ | Cardinalidad acreditada por rama | ¿Qué híbridos intra-rama son viables? | Qué está prohibido o bloqueado | Alternativa simple preferida por defecto |
+ | :--- | :--- | :--- | :--- |
+ | **$K = 1$** | Ninguno (*passthrough*) | Toda combinación de consenso | Modelo único directo |
+-| **$K = 2$** | Únicamente **H1** (`multi_res_subband` + Inv. 1 o Inv. 3 si hay complementariedad declarada onda/espectro) | Inv. 2 (degenera en media), Inv. 4 en modo ciego (subdeterminado), **H2** y **H3** | **Inv. 1** (Media aritmética o ponderada estática/por banda en `soft_mask_proj`, `complex_stft` o `waveform`) |
++| **$K = 2$** | Únicamente **H1** (`multi_res_subband`: **H1a** con pesos de Inv. 1 y bancos STFT, con posible rama interna `waveform` si hay complementariedad declarada onda/espectro y se cumplen las condiciones de síntesis; **H1b** con pesos de Inv. 3 y solo bancos STFT (véase §2.2)) | Inv. 2 (degenera en media), Inv. 4 en modo ciego (subdeterminado), **H2** y **H3** | **Inv. 1** (Media aritmética o ponderada estática/por banda en `soft_mask_proj`, `complex_stft` o `waveform`) |
+ | **$K = 3$** | **H1** plenamente viable; **H3** solo con media lineal (Inv. 1) o Huber suave no redescendente con $\sigma_{\min}>0$ si $|\mathcal A_c|=3$ (§3.2) | **H2** (sin redundancia de $K \ge 4$); en Inv. 2, evitar `tukey_biweight` y $\text{MAD}=0$ sin piso; precaución en `median` con calidad heterogénea | **Inv. 1** o **Inv. 3** simple (enrutamiento por banda/régimen sin capa estadística extra) |
+ | **$K \ge 4$** | **H1, H2, H3** técnicamente compatibles (con tope $\le 2$ etapas algorítmicas + $1$ dominio) | Prohibidos los anti-patrones **AP-1 a AP-5** | Mantener **Inv. 1 / Inv. 3 / Inv. 4** individual salvo ganancia demostrada por ablación |
+ 
++<!-- /coderabbit-ai-generated:v1 -->
++
+ *(Nota de sistema: la especialización asimétrica entre ramas `branch_sdv` $\neq$ `branch_sdi` es compatible con cualquier combinación de cardinalidades $K_{inst}, K_{voc} \ge 1$ al configurarse ambas ramas de forma independiente, sin constituir una cuarta topología híbrida intra-rama).*
+ 
+ ### 2.2 Compatibilidad entre representaciones de audio (Inv. 5) y etapas algorítmicas híbridas
+@@ -319,8 +325,14 @@ La evaluación auditiva sigue siendo **prioritaria y eliminatoria** (naturalidad
+ 
+ 1. **Experimento E1 (Ablación de H1 — Multi-resolución $\times$ Ponderación):** Respetar §2.2: la variante interna `waveform` corresponde solo a H1a; H1b usa bancos STFT.
+ 
+-<!-- /coderabbit-ai-generated:v1 -->
+-   Comparar sobre un conjunto mixto ($K \ge 2$: p. ej. HTDemucs + BS/Mel-Band RoFormer) en escucha ciega: Inv. 1 en STFT única vs. Inv. 3 en STFT única vs. Inv. 5 `multi_res_subband` con pesos uniformes vs. **H1a/H1b** (`multi_res_subband` con ventana larga para bajas/armónicos y ventana corta o rama temporal alineada para altas/transitorios + pesos por banda/régimen). Verificar si la separación tiempo-frecuencia aporta mejora audible real en graves armónicos y ataques sin generar coloración en las zonas de cruce.
++   <!-- /coderabbit-ai-generated:v1 -->
++   <!-- coderabbit-ai-generated:v1 -->
++
++   <!-- coderabbit-ai-generated-section:v1:ec0dddbd9ec3ab72310ffaaa310017c6ef1028efe79cc6a977bac3b9a117f26d -->
++
++   Comparar sobre un conjunto mixto ($K \ge 2$: p. ej. HTDemucs + BS/Mel-Band RoFormer) en escucha ciega: Inv. 1 en STFT única vs. Inv. 3 en STFT única vs. Inv. 5 `multi_res_subband` con pesos uniformes vs. **H1a** (`multi_res_subband` con bancos STFT: ventana larga para bajas/armónicos y ventana corta para altas/transitorios; solo en H1a puede usarse una rama temporal interna `waveform` para altas/transitorios, bajo las condiciones de síntesis de §3.2; pesos estáticos por banda) vs. **H1b** (`multi_res_subband` solo con bancos STFT, con ventana larga para bajas/armónicos y ventana corta para altas/transitorios; pesos adaptativos por régimen, sin rama `waveform`). Verificar si la separación tiempo-frecuencia aporta mejora audible real en graves armónicos y ataques sin generar coloración en las zonas de cruce.
++
++   <!-- /coderabbit-ai-generated:v1 -->
+ 2. **Experimento E2 (Ablación de H2 — Anti-Redundancia + Enrutamiento Contextual):**
+    Evaluar dos regímenes de entradas con $K=4$: (a) **conjunto desbalanceado** ($3$ variantes espectrales altamente correlacionadas + $1$ modelo diverso) y (b) **conjunto equilibrado** ($4$ familias distintas). Comparar Inv. 1 vs. Inv. 3 solo vs. Inv. 4 Mod. 1B solo vs. **H2**. Permite verificar si H2 supera a Inv. 3 en el escenario (a) y si iguala o empeora respecto a Inv. 3/Inv. 1 en el escenario (b) por error de estimación.
+ 3. **Experimento E3 (Ablación de H3 y comprobación de riesgo de anti-patrón):**
