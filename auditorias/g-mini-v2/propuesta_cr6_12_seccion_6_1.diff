@@ -1,0 +1,16 @@
+# Propuesta documental de CodeRabbit: CR6-12, §6.1.
+diff --git a/public/investigaciones/Investigacion_6_Consensos_Hibridos.md b/public/investigaciones/Investigacion_6_Consensos_Hibridos.md
+index 0d43ac0..fed2253 100644
+--- a/public/investigaciones/Investigacion_6_Consensos_Hibridos.md
++++ b/public/investigaciones/Investigacion_6_Consensos_Hibridos.md
+@@ -297,5 +297,9 @@ La evaluación auditiva sigue siendo **prioritaria y eliminatoria** (naturalidad
+ 
+ ### 6.1 Contrato heredado y precondiciones
+-Hereda sin cambios la infraestructura común y las validaciones de entrada definidas en Investigaciones 1–5: frecuencia de muestreo $f_s$ idéntica al Mix, estéreo real $2$ canales L/R exactos, longitud exacta $N$, finitud (`NaN`/`Inf`), trazabilidad `source_mix_sha256`, `target_scope` homogéneo por rama, y acreditación previa de alineación temporal y polaridad por procedencia (`declared_offset_samples == 0`, `declared_trim_samples == 0`, `known_residual_lag_samples == 0`, NCC solo auxiliar, prohibición de alteración automática).
++**Entrada de archivos.** Se conservan los controles de integridad, formato y codificación de los archivos, la frecuencia de muestreo idéntica a la del Mix, el estéreo real de dos canales independientes L/R, la longitud exacta $N$ exigida por el contrato, la finitud de las muestras (sin `NaN` ni `Inf`), la trazabilidad mediante `source_mix_sha256` y la homogeneidad de `target_scope` por rama.
++
++No se exige certificación externa de alineación temporal o polaridad, ni manifiestos o archivos de evidencia adicionales para acreditarlas. La NCC, los desplazamientos declarados y la polaridad no son condiciones de bloqueo. `declared_offset_samples`, `declared_trim_samples` y `known_residual_lag_samples` no son requisitos de certificación; su ausencia o valor no bloquea la ejecución. La NCC, si se reporta, es un indicio auxiliar y no prueba alineación, desalineación ni polaridad. La admisión de los archivos no garantiza la corrección del resultado: las diferencias temporales y de polaridad pueden afectar la combinación. No se introducen mecanismos obligatorios de detección ni se aplican desplazamientos de archivos, inversiones de polaridad, correcciones de fase, ajustes de ganancia, normalización ni remuestreo automáticos.
++
++**Integridad interna de H1.** Se mantienen las condiciones de síntesis de §3.2: NOLA con cobertura completa, comprobación de ida y vuelta (*roundtrip*) con la señal sin modificar y ausencia o compensación exacta del retardo diferencial de grupo entre bancos del análisis y la síntesis. Estas comprobaciones se refieren a los bancos internos y no certifican ni corrigen la alineación de los archivos de entrada.
+ 
+ ### 6.2 Esquema declarativo configurable y reglas de seguridad deterministas (por rama independiente)
