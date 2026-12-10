@@ -1,0 +1,143 @@
+# Propuesta documental CodeRabbit contra el candidato 41cd113.
+diff --git a/auditorias/g-mini-v2/CANDIDATO_INTEGRADO_INVESTIGACION_6.md b/auditorias/g-mini-v2/CANDIDATO_INTEGRADO_INVESTIGACION_6.md
+index 1f047d9..89a4589 100644
+--- a/auditorias/g-mini-v2/CANDIDATO_INTEGRADO_INVESTIGACION_6.md
++++ b/auditorias/g-mini-v2/CANDIDATO_INTEGRADO_INVESTIGACION_6.md
+@@ -11,7 +11,13 @@
+ - Investigación 3 — Consensos adaptativos y selección  
+ - Investigación 4 — Consensos estadísticos y probabilísticos  
+ - Investigación 5 — Fusiones específicas para audio  
+-**Estado:** **`en investigación`** *(investigación documental y exploratoria inicial; correcciones **H6-01 a H6-07** aplicadas, **no aprobada documentalmente**, pendiente de auditoría técnica independiente; **no ejecutado**, **no evaluado** auditivamente, **no implementado**)*  
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:f2a2fc100a64c8a0dfd63031d4d97b2ba8b1a2ef2e7f0d54f271afdcd64548bb -->
++
++**Estado:** **`en investigación`** *(investigación documental y exploratoria inicial; correcciones **H6-01 a H6-08** aplicadas, **no aprobada documentalmente**, pendiente de auditoría técnica independiente; **no ejecutado**, **no evaluado** auditivamente, **no implementado**)*
++
++<!-- /coderabbit-ai-generated:v1 -->
+ **Fecha:** 9 de diciembre de 2026  
+ 
+ ---
+@@ -89,7 +95,13 @@ Del cruce de la tabla anterior se deduce una distinción fundamental: **la mayor
+    - *Qué aporta cada etapa:*
+      - **Etapa 1 (Inv. 4 Mod. 1B, lenta / macro-ventana):** Calcula $\widehat{\mathbf{R}}_{\text{reg},c}(m,b)$ sobre diferencias centradas y genera pesos estructurales anti-redundancia $\boldsymbol{\pi}_c^{\text{eff}}(m,b) \in \Delta_{K,w_{\min}}$ regulados por $\alpha_{\text{red},c}(m,b) \in [0,1]$ con el objetivo de investigar si redistribuyen el peso en conjuntos correlacionados; la protección del disidente es una hipótesis pendiente.
+      - **Etapa 2 (Inv. 3 Mod. 1, rápida / contextual):** Toma $\boldsymbol{\pi}_c^{\text{eff}}(m,b)$ como *prior* estructural actualizado por macro-ventana en el *softmax* mix-driven ($\log \pi_{k,c}^{\text{eff}} + \beta \tilde{S}_{k,c}$) con suavizado $\lambda_t$.
+-     - **Etapa 3 (Inv. 5):** Aplica los pesos finales $w_{k,c}(t,f)$ en una única representación coherente (`soft_mask_proj`, `complex_stft` o `multi_res_subband`).
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:c3ae7dca72c8e6d1b12ff7b184e02207aa843474dd106a52c7c6192db09ce0f4 -->
++
++     - **Etapa 3 (Inv. 5):** Aplica los pesos finales $w_{k,c}(t,f)$ en una única representación coherente (`soft_mask_proj` o `complex_stft`; §2.2).
++
++<!-- /coderabbit-ai-generated:v1 -->
+    - *Desactivación local:* En una configuración H2 admisible, $\alpha_{\text{red},c}=0$ restituye el prior instantáneo en la macroventana y banda afectadas. La salida conserva la memoria temporal y las contribuciones de bandas vecinas conforme a §3.2.
+ 
+ 3. **Eje Ortogonal H3 — Filtrado Contextual de Competencia (Inv. 3 DES) $\rightarrow$ Agregación Convexa o Huber Suave (Inv. 1 / Inv. 2):**
+@@ -127,13 +139,23 @@ Del cruce de la tabla anterior se deduce una distinción fundamental: **la mayor
+ 
+ ### 2.2 Compatibilidad entre representaciones de audio (Inv. 5) y etapas algorítmicas híbridas
+ 
+-| Representación (Inv. 5) | Compatible con H1 (Multi-resolución) | Compatible con H2 (Inv. 4 $\to$ Inv. 3) | Compatible con H3 (DES $\to$ Inv. 1/2) | Restricción técnica obligatoria |
+-| :--- | :--- | :--- | :--- | :--- |
+-| **`waveform`** (Vía A temporal) | Rama temporal o subbanda transitoria alineada dentro de H1 (nunca como ventana STFT corta para graves) | Solo por **macro-segmentos largos** ($T_{\text{seg}} \ge 1\text{ s}$) con *crossfade* largo | Solo DES por macro-segmentos + suma lineal (prohibido Huber muestra-a-muestra) | Prohibida conmutación abrupta sin *crossfade* o variación rápida muestra-a-muestra de pesos |
+-| **`complex_stft`** (Vía A compleja) | Subbandas espectrales dentro de H1 | **Sí** (pesos reales $w_k \in \Delta_K$ suavizados en $(t,b)$) | **Sí** (usar media lineal o Huber complejo sobre $\|Z_k - \theta\|_2$, nunca mediana real/imag separada) | Sujeta a cancelación inter-modelo ($\rho_{\text{cancel}}$) si $|\Delta\phi| > 90^\circ$ y a $\delta_{\text{STFT}}$ |
+-| **`soft_mask_proj` / `soft_mask_mag`** (Vía B) | **Sí** (bajas/armónicos o subbandas altas según banco) | **Sí** (entorno más estable numéricamente) | **Sí** (ordenamiento bien definido en $[0,1]$) | Hereda aproximación $\angle X_c$, pérdida de cuadratura en $M^{(proj)}$ y $\delta_{\text{STFT}}$ |
+-| **`log_ratio_geom`** (Inv. 5 acotado) | Exploratorio en `branch_sdi` únicamente | **Condicionado:** evitar con $w_{\min}$ muy bajo por veto multiplicativo | **No recomendado** con Huber/mediana (riesgo de doble supresión tipo AP-1) | Requiere pisos $\varepsilon_{\text{num}}, \varepsilon_{\text{den}}, E_{\text{floor}}$ altos; desaconsejado en SDV |
+-| **`multi_res_subband`** (Inv. 5) | **Núcleo nativo de H1** | **Sí** (calculando $\widehat{\mathbf{R}}_{\text{reg},c}$ y pesos por subbanda dentro de cada banco) | **Sí** (por subbanda dentro de cada banco) | Verificar NOLA, retardo diferencial nulo y continuidad en zonas de cruce |
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:1e5f40135da162041272c33cb6a66f95fd3516f263eec0f5605b2a4c53589cdc -->
++
++La tabla es la única matriz normativa de compatibilidad de H1–H3. El **dominio exterior** es la representación declarada en `stage_domain`; el **dominio interno** es el de los bancos o subbandas donde se calculan pesos o se agregan estimaciones. En H2 y H3, las bandas de una sola STFT no constituyen un banco exterior `multi_res_subband`.
++
++| Topología y etapa | Dominio exterior | Dominio interno permitido | Condicionado o prohibido |
++| --- | --- | --- | --- |
++| H1a/H1b: análisis y síntesis de bancos, Inv. 5 | `multi_res_subband` | Bancos STFT con `soft_mask_proj` o `complex_stft` | `waveform` solo como rama interna de H1a, junto con bancos STFT, según §3.2. Toda configuración debe cumplir las condiciones internas de síntesis de H1. |
++| H1a: ponderación estática por banda, Inv. 1 | `multi_res_subband` | `soft_mask_proj`, `complex_stft` | `waveform` interno condicionado a la rama temporal alineada con los demás bancos según §3.2; no es un dominio exterior. |
++| H1b: ponderación contextual y agregación por banco, Inv. 3 | `multi_res_subband` | `soft_mask_proj`, `complex_stft` | `waveform` interno queda excluido hasta especificar cómo se definen y aplican los pesos por trama en esa rama. |
++| H2: prior estructural (Inv. 4), pesos contextuales (Inv. 3) y agregación (Inv. 5) | `soft_mask_proj` o `complex_stft` | La misma representación exterior, por macroventana y banda en el prior y por trama/banda y bin en las etapas siguientes | `waveform`, `multi_res_subband`, `soft_mask_mag` y `log_ratio_geom` quedan excluidos de H2 hasta disponer de una formulación compatible. |
++| H3: DES, seguido de agregación lineal o Huber | `soft_mask_proj`, `soft_mask_mag` o `complex_stft` | La misma representación exterior: selección por trama y banda, agregación por bin | Huber solo si se cumplen las condiciones de soporte y modo de §3.2; en caso contrario, ruta lineal. `log_ratio_geom` está prohibido tras DES, incluso en ruta lineal. `waveform` y `multi_res_subband` quedan excluidos hasta disponer de formulación suficiente. |
++
++Para los híbridos, cualquier combinación no indicada como permitida o condicionada queda excluida. Esto incluye `soft_mask_mag` y `log_ratio_geom` dentro de H1: no se incorporan por aparecer en la antigua tabla exploratoria. Las rutas simples (`none_single_family`) se rigen por su propia investigación y por §6.1; la especialización asimétrica selecciona una ruta por rama y no añade dominios. La tabla define el alcance documental; no acredita implementación, ejecución ni validación.
++
++<!-- /coderabbit-ai-generated:v1 -->
+ 
+ ### 2.3 Criterios explícitos para preferir una solución simple sobre un híbrido
+ 
+@@ -291,7 +313,13 @@ Además de heredar $\delta_{\text{STFT}}(c)$ (`float | null`, `below_norm_floor`
+ ### 5.3 Criterios de evaluación auditiva y experimentos por ablación (E1–E3)
+ La evaluación auditiva sigue siendo **prioritaria y eliminatoria** (naturalidad vocal, reverberación y aire en SDV; limpieza vocal sin *hollowing* en SDI; integridad de transitorios; coherencia estéreo L/R sin *stereo jitter* ni coloración en frecuencias de cruce):
+ 
+-1. **Experimento E1 (Ablación de H1 — Multi-resolución $\times$ Ponderación):**
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:6918b40d6de7e43267fa079be879cf77e7ff1ff89fafd0dace6b4aadd8099c0d -->
++
++1. **Experimento E1 (Ablación de H1 — Multi-resolución $\times$ Ponderación):** Respetar §2.2: la variante interna `waveform` corresponde solo a H1a; H1b usa bancos STFT.
++
++<!-- /coderabbit-ai-generated:v1 -->
+    Comparar sobre un conjunto mixto ($K \ge 2$: p. ej. HTDemucs + BS/Mel-Band RoFormer) en escucha ciega: Inv. 1 en STFT única vs. Inv. 3 en STFT única vs. Inv. 5 `multi_res_subband` con pesos uniformes vs. **H1a/H1b** (`multi_res_subband` con ventana larga para bajas/armónicos y ventana corta o rama temporal alineada para altas/transitorios + pesos por banda/régimen). Verificar si la separación tiempo-frecuencia aporta mejora audible real en graves armónicos y ataques sin generar coloración en las zonas de cruce.
+ 2. **Experimento E2 (Ablación de H2 — Anti-Redundancia + Enrutamiento Contextual):**
+    Evaluar dos regímenes de entradas con $K=4$: (a) **conjunto desbalanceado** ($3$ variantes espectrales altamente correlacionadas + $1$ modelo diverso) y (b) **conjunto equilibrado** ($4$ familias distintas). Comparar Inv. 1 vs. Inv. 3 solo vs. Inv. 4 Mod. 1B solo vs. **H2**. Permite verificar si H2 supera a Inv. 3 en el escenario (a) y si iguala o empeora respecto a Inv. 3/Inv. 1 en el escenario (b) por error de estimación.
+@@ -313,12 +341,24 @@ No se exige certificación externa de alineación temporal o polaridad, ni manif
+ *(Nota de fase documental: ningún parámetro numérico debe fijarse como valor calibrado definitivo hasta la ejecución del laboratorio E1–E3).*
+ 
+ - `hybrid_topology` (declarada independientemente para `branch_sdv` y para `branch_sdi`): `"none_single_family"` (desactivado por defecto hasta justificación) | `"h1_domain_subband_adaptive"` | `"h2_antiredundancy_prior_gating"` | `"h3_des_bounded_aggregation"`. *(La especialización asimétrica a nivel de sistema `branch_sdv` $\neq$ `branch_sdi` resulta de elegir topologías o familias distintas en cada rama, sin añadir un quinto valor al enumerado).*
+-- `stage_domain` (Inv. 5): `"soft_mask_proj"` | `"soft_mask_mag"` | `"complex_stft"` | `"multi_res_subband"` | `"log_ratio_geom"` (restringido y desaconsejado con Huber/Wiener).
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:ff299468de133e68b75c73bd31ee1c4f7559f64fe770550a6b6f634bd8307ed8 -->
++
++- `stage_domain` declara el dominio exterior por rama. Para H1–H3 sus valores admisibles y los dominios internos se determinan exclusivamente por §2.2. Una rama temporal de H1a se declara dentro del banco; no se selecciona como `stage_domain`. Para `none_single_family` aplica el contrato de la ruta simple correspondiente.
++
++<!-- /coderabbit-ai-generated:v1 -->
+ - `stage_structural` (Inv. 4 Mod. 1B, solo en H2): parámetros heredados de Inv. 4 (`shrinkage_mode`, `min_variance_floor`, `min_model_weight`, `prior_shrinkage_gamma`, `deg_variance_tol`, `analysis_window`). H2 reutiliza únicamente la clave `max_cov_cond` para su propio umbral de condición de $R_{\text{reg},c}$; no hereda el valor ni la calibración de Inv. 4. La calibración de H2 es independiente y sigue pendiente según §3.2. Se añaden `redundancy_ess_low` ($\tau_{\text{ess}}^{\text{low}}$) y `redundancy_ess_high` ($\tau_{\text{ess}}^{\text{high}}$, ambos **pendientes de calibración experimental**).
+ - `stage_contextual` (Inv. 3, en H1b/H2/H3): parámetros heredados de Inv. 3 (`band_scheme`, `beta`, `lambda_t`, `smoothing_mode`, perfiles $\theta_{k,d}(b)$, pesos de penalización $\omega_m$, `mix_energy_floor`, `margin_comp` $\Delta_{\text{comp}}$).
+ - `stage_aggregator` (en H3): `"linear_within_des"` | `"huber_within_des"` (con `huber_delta`, `min_scale_floor`, `rel_scale_alpha_min` para `complex_stft`, `max_iters`, `conv_tol`, `den_eps`, `h3_huber_init_mode`: `"des_weighted_mean"` [por defecto] | `"subset_median_inv2"` [comparativo en E3]; prohibiendo explícitamente Tukey *biweight* y Wiener posterior).
+ - `complexity_and_compatibility_guards`:
+-  1. Validación estática de incompatibilidades antes de procesar (rechazar combinaciones prohibidas como AP-1 `tukey + wiener`, H2 con $K < 4$, o `waveform` con conmutación abrupta o variación rápida muestra-a-muestra).
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:ac1d40f9f9efeb727ac6080c7270f941bc230418ea3b797cbf8814039a223318 -->
++
++  1. Validación estática de topología, etapa y dominios según §2.2, antes de procesar (rechazar combinaciones prohibidas como AP-1 `tukey + wiener`, H2 con $K < 4$, o `waveform` con conmutación abrupta o variación rápida muestra-a-muestra).
++
++<!-- /coderabbit-ai-generated:v1 -->
+   2. **Degradación determinista en cascada hacia la alternativa simple:**
+      - En H2 aplicar el orden y los motivos de §3.2. Con $\alpha_{\text{red},c}=0$, volver al prior antes del suavizado y conservar el estado del operador contextual. No conmutar localmente a otro motor.
+      - En H3 usar la cardinalidad de $\mathcal A_c(t,f)$ y la regla única de aceptación de §3.2: mejora estricta de objetivo para todo candidato final válido, con retorno a la inicialización en cualquier otro caso.
+@@ -363,8 +403,20 @@ Por rama (`branch_sdv`, `branch_sdi`) y canal (`L`, `R`):
+ ## 8. Etapa 8 — Estado preliminar, limitaciones, cuestiones abiertas y bibliografía
+ 
+ ### 8.1 Estado administrativo y experimental actual
+-- **Estado documental:** **`en investigación`** *(investigación documental y exploratoria de Investigación 6; correcciones **H6-01 a H6-07** aplicadas, **no aprobada documentalmente**, pendiente de auditoría técnica independiente y eventual aprobación del usuario conforme a la Opción C)*.
+-- **Estado experimental y de código:** **`no ejecutado`** / **`no evaluado`** auditivamente / **`no implementado`**.
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:219e76800e3cc29a81877aace5a33479c396bcf5e34545429c4b420d433b420b -->
++
++- **Estado documental:** **`en investigación`** *(investigación documental y exploratoria de Investigación 6; correcciones **H6-01 a H6-08** aplicadas, **no aprobada documentalmente**, pendiente de auditoría técnica independiente y eventual aprobación del usuario conforme a la Opción C)*.
++
++<!-- /coderabbit-ai-generated:v1 -->
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:e6617ff595e68824f7e7dc1b2593c4c959ccdb8190c6821507d24138b2c65b2a -->
++
++- **Estado experimental y de código:** **`no ejecutado`** / **`no evaluado`** auditivamente / **`no implementado`**. C7: `NOT_EXECUTED`.
++
++<!-- /coderabbit-ai-generated:v1 -->
+ 
+ ### 8.2 Limitaciones y cuestiones abiertas
+ 1. **Justificación empírica pendiente mediante ablación:** Ninguna de las tres arquitecturas híbridas exploradas (**H1, H2, H3**) ni su composición asimétrica entre ramas cuenta aún con evidencia auditiva sobre música real que demuestre superioridad frente a las variantes individuales de Inv. 1–5. La adopción o descarte de cada una queda estrictamente sujeta a los Experimentos E1–E3.
+@@ -400,4 +452,10 @@ Por rama (`branch_sdv`, `branch_sdi`) y canal (`L`, `R`):
+ 25. **Yu, C.-Y., & Cheuk, K.-W. (2021).** *Danna-Sep: Unite to separate them all.* ISMIR Workshop on Music Demixing (MDX 2021). URL: [https://arxiv.org/abs/2112.03752](https://arxiv.org/abs/2112.03752).
+ 
+ ---
+-*Documento exploratorio de Investigación 6 actualizado tras auditoría técnica (`en investigación`, hallazgos H6-01 a H6-07 resueltos; no aprobada documentalmente, no ejecutado, no evaluado auditivamente, no implementado) conforme al Plan Maestro SDV-SDI.*
++<!-- coderabbit-ai-generated:v1 -->
++
++<!-- coderabbit-ai-generated-section:v1:12b9d86762eeef612f52cc5a1852b8472654fac8411b975e41cc8e6e6f7febb3 -->
++
++*Documento exploratorio de Investigación 6 actualizado tras auditoría técnica (`en investigación`, correcciones H6-01 a H6-08 aplicadas; no aprobada documentalmente, no ejecutado, no evaluado auditivamente, no implementado) conforme al Plan Maestro SDV-SDI.*
++
++<!-- /coderabbit-ai-generated:v1 -->
