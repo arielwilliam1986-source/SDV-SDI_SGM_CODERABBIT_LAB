@@ -12,8 +12,9 @@ y estimates (lista de registros de esa corrida, incluidos los progenitores,
 con id, sha256, role, model_name, family, lineage y transformations).
 alignment declara status y evidence_ref. La evidencia registra status,
 source_mix_sha256, estimate_sha256, same_sample_index=true y conclusion.
-Este módulo coteja esos registros; no certifica acústicamente sus
-afirmaciones ni prescribe cómo obtener la evidencia.
+La comprobación de status, hashes, same_sample_index y registros de evidencia
+verifica coherencia documental y vinculación de archivos. No constituye por sí
+sola una medición acústica independiente que demuestre alineación temporal real.
 """
 from __future__ import annotations
 
@@ -44,6 +45,11 @@ MODE = {
 }
 REPRESENTATION_OPERATIONS = {"reencode", "recodificación"}
 FLOAT_MAX = float(np.finfo(np.float32).max)
+ALIGNMENT_LIMITATION = (
+    "La comprobación de status, hashes, same_sample_index y registros de evidencia "
+    "verifica coherencia documental y vinculación de archivos. No constituye por sí "
+    "sola una medición acústica independiente que demuestre alineación temporal real."
+)
 
 
 @dataclass(frozen=True)
@@ -109,7 +115,10 @@ def load_manifest(manifest_path):
 
 
 def _local_file(root, reference, label):
+    root = root.resolve(strict=True)
     path = (root / _text(reference, label)).resolve(strict=True)
+    if not path.is_relative_to(root):
+        raise ValueError(f"{label}: la ruta sale del directorio autorizado del manifiesto.")
     if not path.is_file():
         raise ValueError(f"{label}: no apunta a un archivo regular.")
     return path
@@ -230,11 +239,10 @@ def _check_alignment(spec, root, mix_sha, estimate_sha, fingerprints, cache):
     _text(evidence.get("conclusion"), "conclusión de correspondencia temporal")
 
 
-def admit_estimates(rows, role, mix, root, fingerprints, cache, seen_ids, seen_hashes):
+def admit_estimates(rows, role, mix, root, fingerprints, cache, seen_ids, seen_hashes, seen_roots):
     """Valida la rama completa: ante un conflicto no elimina ni repondera votos."""
     indexed = _index(rows)
     admitted = []
-    seen_roots = set()
     mix_sha = mix.descriptor["sha256"]
     for key, spec in indexed.items():
         for field in ("model_name", "family", "domain_origin"):
@@ -298,13 +306,14 @@ def validate_inputs(manifest, root, fingerprints):
         raise ValueError("Claves de manifiesto incompatibles con el piloto.")
     mix = _inspect_input(root, _object(manifest["mix_original"], "Mix"), fingerprints)
     cache, seen_ids, seen_hashes, branches = {}, set(), {mix.descriptor["sha256"]}, {}
+    seen_roots = set()
     for name, role, key in (("sdv", "instrumental", "inst_estimates"), ("sdi", "vocal", "voc_estimates")):
         config = _object(manifest[f"branch_{name}"], name)
         if set(config) != {*MODE, "epsilon"} or any(config[k] != v for k, v in MODE.items()):
             raise ValueError(f"{name}: configuración ajena al piloto.")
         epsilon = _epsilon(config["epsilon"])
         inputs = admit_estimates(manifest[key], role, mix, root, fingerprints,
-                                  cache, seen_ids, seen_hashes)
+                                  cache, seen_ids, seen_hashes, seen_roots)
         branches[name] = (inputs, {**MODE, "epsilon": epsilon})
     return mix, branches
 
@@ -566,6 +575,7 @@ def render_consensus(manifest_path, out_dir):
             "evidence_files": {str(path): checksum for path, checksum in fingerprints.items()
                                if path != manifest_path and path not in audio_paths},
             "validation": {"roundtrip": identity, "epsilon": "PENDING_NUMERICAL_VALIDATION",
+                           "alignment_limitation": ALIGNMENT_LIMITATION,
                            "C7": "NOT_EXECUTED"},
             "metrics": metrics,
         }
