@@ -369,7 +369,7 @@ def _irls(votes, mix, config):
     invalid = np.zeros_like(active)
     low = np.zeros_like(active)
     reduced = np.zeros_like(active)
-    discarded = np.zeros_like(active)
+    discarded = np.zeros_like(active, dtype=np.intp)
     with np.errstate(over="ignore", invalid="ignore", divide="ignore", under="ignore"):
         for _ in range(params["max_iters"]):
             distance = _distances(values, theta, sigma, gamma)
@@ -386,8 +386,8 @@ def _irls(votes, mix, config):
             invalid |= update & ~_group_valid(np.isfinite(candidate) & np.isfinite(step), joint)
             update &= ~invalid
             theta = np.where(update, candidate, theta)
-            reduced = np.where(update, np.any(weights < 1.0, axis=0), reduced)
-            discarded = np.where(update, np.any(weights == 0.0, axis=0), discarded)
+            reduced = np.where(update, np.any((weights > 0.0) & (weights < 1.0), axis=0), reduced)
+            discarded = np.where(update, np.count_nonzero(weights == 0.0, axis=0), discarded)
             converged = update & _group_valid(step < params["tol"], joint)
             active = update & ~converged
             if not np.any(active):
@@ -395,23 +395,25 @@ def _irls(votes, mix, config):
         candidate = theta if complex_mode else np.clip(theta, 0.0, 1.0)
         new_loss = np.sum(priors * _loss(_distances(values, candidate, sigma, gamma), threshold, tukey), axis=0)
         old_loss = np.sum(priors * _loss(_distances(values, initial, sigma, gamma), threshold, tukey), axis=0)
-    improved = active & np.isfinite(new_loss) & np.isfinite(old_loss) & (new_loss < old_loss)
-    fallback = low | invalid | (active & ~improved)
-    result = np.where(fallback, initial, candidate).reshape(shape)
+    eligible = ~(low | invalid)
+    improved = eligible & np.isfinite(new_loss) & np.isfinite(old_loss) & (new_loss < old_loss)
+    result = np.where(improved, candidate, initial).reshape(shape)
     counts = {
         "irls_fallback_zero_weight": int(np.count_nonzero(low)),
+        "irls_converged": int(np.count_nonzero(eligible & ~active)),
         "irls_non_converged": int(np.count_nonzero(active | invalid)),
         "irls_invalid_iterate": int(np.count_nonzero(invalid)),
         "irls_retained_lower_objective": int(np.count_nonzero(improved)),
     }
-    return (result, counts, np.broadcast_to(reduced & ~fallback, theta.shape).reshape(shape),
-            np.broadcast_to(discarded & ~fallback, theta.shape).reshape(shape))
+    return (result, counts, np.broadcast_to(reduced & improved, theta.shape).reshape(shape),
+            np.broadcast_to(np.where(improved, discarded, 0), theta.shape).reshape(shape))
 
 
 def _aggregate(votes, mix, config):
     method = config["robust_method"]
     reduced = np.zeros(votes.shape[1:], dtype=bool)
-    discarded = np.zeros_like(reduced)
+    discarded = np.zeros_like(reduced, dtype=np.intp)
+    winsorized = np.zeros_like(discarded)
     counts = {}
     if method == "median":
         # NumPy usa el valor central impar y la media de los dos centrales par.
@@ -423,18 +425,20 @@ def _aggregate(votes, mix, config):
         core = votes_sorted[low:stop]
         if method == "trimmed_mean":
             result = core.mean(axis=0)
-            discarded.fill(bool(low or high))
+            discarded.fill(low + high)
         else:
             result = (low * core[0] + core.sum(axis=0) + high * core[-1]) / len(votes)
-            reduced = (((votes_sorted[0] < core[0]) if low else reduced) |
-                       ((votes_sorted[-1] > core[-1]) if high else reduced))
+            if low:
+                winsorized += np.count_nonzero(votes_sorted[:low] < core[0], axis=0)
+            if high:
+                winsorized += np.count_nonzero(votes_sorted[stop:] > core[-1], axis=0)
     elif method == "geometric_median":
         result, counts = _geometric_median(votes, config["geometric_params"])
     else:
         result, counts, reduced, discarded = _irls(votes, mix, config)
     if not np.isfinite(result).all():
         raise ConsensusError("El estimador produjo valores no finitos.")
-    return result, counts, reduced, discarded
+    return result, counts, reduced, discarded, winsorized
 
 
 def _mask(mix, guide, config):
@@ -451,9 +455,10 @@ class _Diagnostics:
     def __init__(self):
         self.counts = Counter()
         self.frames = 0
-        self.mad = self.iqr = self.reduced = self.discarded = 0
+        self.vote_observations = 0
+        self.mad = self.iqr = self.reduced = self.discarded = self.winsorized = 0
 
-    def add(self, votes, counts, reduced, discarded):
+    def add(self, votes, counts, reduced, discarded, winsorized):
         values = np.abs(votes) if np.iscomplexobj(votes) else votes
         if np.iscomplexobj(votes):
             initial = np.median(votes.real, axis=0) + 1j * np.median(votes.imag, axis=0)
@@ -462,10 +467,12 @@ class _Diagnostics:
         mad = np.median(np.abs(votes - initial), axis=0)
         q1, q3 = np.percentile(values, [25, 75], axis=0)
         self.frames += votes.shape[-1]
+        self.vote_observations += len(votes) * votes.shape[-1]
         self.mad = self.mad + mad.sum(axis=-1)
         self.iqr = self.iqr + (q3 - q1).sum(axis=-1)
         self.reduced = self.reduced + reduced.sum(axis=-1)
         self.discarded = self.discarded + discarded.sum(axis=-1)
+        self.winsorized = self.winsorized + winsorized.sum(axis=-1)
         self.counts.update(counts)
 
     def report(self, domain, joint):
@@ -480,7 +487,13 @@ class _Diagnostics:
             "iqr_mean_lr": (self.iqr / self.frames).tolist(),
             "iqr_domain": "spectral_magnitude" if domain == "complex_stft" else domain,
             "reduced_fraction_lr": (self.reduced / self.frames).tolist(),
-            "discarded_fraction_lr": (self.discarded / self.frames).tolist(),
+            "discarded_fraction_lr": (self.discarded / self.vote_observations).tolist(),
+            "winsorized_fraction_lr": (self.winsorized / self.vote_observations).tolist(),
+            "fraction_units": {
+                "reduced_fraction_lr": "cells_with_positive_weight_reduction_per_cell",
+                "discarded_fraction_lr": "removed_votes_per_vote",
+                "winsorized_fraction_lr": "modified_votes_per_vote",
+            },
             "counts": counters,
             "decision_unit": "channel_pair_per_cell" if joint else "channel_per_cell",
             "attack_and_decay": {"value": None, "reason": "no_annotated_segments"},
@@ -513,9 +526,9 @@ def _render_branch(directory, name, mix, inputs, config):
                 n = min(pilot.BLOCK, frames - first)
                 x = pilot._read_exact(x_reader, n)
                 votes = np.stack([pilot._read_exact(f, n).T for f in readers])
-                estimate, counts, reduced, discarded = _aggregate(votes, x.T, config)
+                estimate, counts, reduced, discarded, winsorized = _aggregate(votes, x.T, config)
                 writer.write(x - estimate.T)
-                diagnostic.add(votes, counts, reduced, discarded)
+                diagnostic.add(votes, counts, reduced, discarded, winsorized)
         else:
             reference = stack.enter_context(sf.SoundFile(str(mix.path)))
             window = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(pilot.FFT) / pilot.FFT)
@@ -542,14 +555,14 @@ def _render_branch(directory, name, mix, inputs, config):
                 guides = (spectrum(f) for f in readers)
                 votes = np.stack([_mask(x, z, config) if domain == "mask_stft" else z for z in guides])
                 try:
-                    estimate, counts, reduced, discarded = _aggregate(votes, x, config)
+                    estimate, counts, reduced, discarded, winsorized = _aggregate(votes, x, config)
                 except ConsensusError as exc:
                     totals = diagnostic.counts.copy()
                     totals.update({key: value for key, value in exc.diagnostics.items()
                                    if type(value) is int})
                     raise ConsensusError(str(exc), branch=name, first_frame=first,
                                          **(exc.diagnostics | dict(totals))) from exc
-                diagnostic.add(votes, counts, reduced, discarded)
+                diagnostic.add(votes, counts, reduced, discarded, winsorized)
                 ola.push(x * (1.0 - estimate) if domain == "mask_stft" else estimate)
             identity.flush()
             ola.flush()
@@ -677,7 +690,11 @@ def render_consensus(manifest_path, out_dir):
             "input_and_evidence_sha256": {str(file): sha for file, sha in fingerprints.items()},
             "alignment_limitation": pilot.ALIGNMENT_LIMITATION,
             "branches": summaries, "outputs": outputs, "metrics": metrics,
-            "validation": {"per_branch": validation, "experimental": "NOT_EXECUTED", "C7": "NOT_EXECUTED"},
+            "processing_status": "EXECUTED",
+            "status": "OUTPUTS_WRITTEN",
+            "experimental_validation": "NOT_EXECUTED",
+            "C7": "NOT_EXECUTED",
+            "validation": {"per_branch": validation},
         }
         pilot.write_report(directory / "report.json", report)
         pilot._assert_unchanged(fingerprints)
