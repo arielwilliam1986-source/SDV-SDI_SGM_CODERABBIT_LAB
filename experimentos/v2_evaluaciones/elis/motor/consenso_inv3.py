@@ -9,7 +9,10 @@ no invertida en la evidencia o en alignment. VERIFIED es documental.
 Cada rama declara fusion_domain, adaptive_mode, mask_extraction_mode,
 custom_hz_edges mediante band_scheme y band_edges_hz, vocal_band_hz,
 energy_floors_and_scales, transient_params, gating_params y safety_fallback.
-Opcionales: prior_weights por ID (vectores por banda), model_profiles por ID
+Se exige prior_weights por ID (vectores por banda) o el literal "uniform".
+Cada máscara requiere solo su piso: projected_epsilon_power para
+|X|², magnitude_epsilon_amplitude para |X|; ambos en la escala de la
+STFT del piloto y sin defaults calibrados. Opcionales: model_profiles por ID
 (matrices banda x rasgo, orden percusividad, armonicidad, actividad vocal),
 penalty_convex_weights (riesgos de la rama) y complementarity_ref para K=2.
 El JSON de complementariedad contiene estimate_ids, strengths por ID, regime
@@ -38,6 +41,10 @@ from motor_base import OLA, stft
 VERSION = "0.1.0-pilot"
 SCOPES = {"instrumental": "instrumental_full", "vocal": "full_vocal_with_reverb"}
 ROLES = (("sdv", "instrumental", "inst_estimates"), ("sdi", "vocal", "voc_estimates"))
+MASK_EPSILONS = {
+    "projected_real": ("projected_epsilon_power", "squared_spectral_magnitude"),
+    "magnitude_ratio": ("magnitude_epsilon_amplitude", "spectral_magnitude"),
+}
 
 
 def _number(value, label, *, low=0.0, high=math.inf, strict=False):
@@ -63,17 +70,24 @@ def _entries(raw, fields, label):
 
 def _global_config(raw, role):
     c = io._object(raw, "rama")
-    required = {"fusion_domain", "adaptive_mode", "mask_extraction_mode", "epsilon",
+    mask_mode = c.get("mask_extraction_mode")
+    if mask_mode not in ("projected_real", "magnitude_ratio"):
+        raise ValueError("Se requiere un modo de máscara admitido por Inv. 3.")
+    epsilon_key, _ = MASK_EPSILONS[mask_mode]
+    if "prior_weights" not in c:
+        raise ValueError("Se requiere prior_weights por ID o el literal 'uniform'.")
+    if epsilon_key not in c:
+        raise ValueError(f"{mask_mode} requiere {epsilon_key} explícito.")
+    required = {"fusion_domain", "adaptive_mode", "mask_extraction_mode", epsilon_key, "prior_weights",
                 "band_scheme", "band_edges_hz", "vocal_band_hz", "energy_floors_and_scales",
                 "transient_params", "gating_params", "safety_fallback"}
-    optional = {"stereo_gating_mode", "prior_weights", "model_profiles", "penalty_convex_weights",
+    optional = {"stereo_gating_mode", "model_profiles", "penalty_convex_weights",
                 "complementarity_ref"}
     if not required <= set(c) <= required | optional:
         raise ValueError("Campos de rama incompatibles con el piloto de Inv. 3.")
     if (c["fusion_domain"] != "mask_stft" or c["adaptive_mode"] != "subband_soft_gating" or
             c.get("stereo_gating_mode", "independent_lr_gating") != "independent_lr_gating" or
-            c["band_scheme"] != "custom_hz_edges" or
-            c["mask_extraction_mode"] not in ("projected_real", "magnitude_ratio")):
+            c["band_scheme"] != "custom_hz_edges"):
         raise ValueError("Solo soft gating causal, máscaras, bandas Hz y L/R independiente.")
     nyquist = io.RATE / 2
     edges = c["band_edges_hz"]
@@ -140,7 +154,7 @@ def _global_config(raw, role):
         total = math.fsum(penalties.values())
         penalties = {k: v / total for k,v in penalties.items()}
     effective = {**c, "stereo_gating_mode": "independent_lr_gating", "band_edges_hz": edges,
-                 "vocal_band_hz": [lo, hi], "epsilon": _number(c["epsilon"], "epsilon", strict=True),
+                 "vocal_band_hz": [lo, hi], epsilon_key: _number(c[epsilon_key], epsilon_key, strict=True),
                  "energy_floors_and_scales": scales, "transient_params": transient,
                  "gating_params": gates, "safety_fallback": safety, "penalty_convex_weights": penalties}
     return effective, cuts, vocal_bins
@@ -265,20 +279,32 @@ def _complementarity(config, ids, root, fingerprints, cache):
 
 
 def _weights_config(config, ids, declared_ids, bands):
-    prior = np.full((len(ids), bands), 1.0 / len(ids))
     tol = config["safety_fallback"]["sum_tol"]
-    if "prior_weights" in config:
-        spec = io._object(config["prior_weights"], "prior por ID")
-        if set(spec) != declared_ids:
+    spec = config.get("prior_weights")
+    if spec == "uniform":
+        prior = np.full((len(ids), bands), 1.0 / len(ids)) if ids else np.empty((0, bands))
+    else:
+        spec = io._object(spec, "prior_weights: objeto por ID o literal 'uniform'")
+        if not spec or set(spec) != declared_ids:
             raise ValueError("Declarar los priors por ID de la lista original.")
-        weights = np.asarray([[_number(v, "prior", strict=True, high=1.0) for v in spec[k]]
-                              for k in sorted(spec)], dtype=np.float64)
-        if weights.shape != (len(spec), bands) or np.any(np.abs(weights.sum(axis=0) - 1) > tol):
+        keys = sorted(spec)
+        rows = []
+        for key in keys:
+            row = spec[key]
+            if not isinstance(row, list) or len(row) != bands:
+                raise ValueError(f"{key}: el prior debe declarar un peso por banda.")
+            rows.append([_number(v, "prior", strict=True, high=1.0) for v in row])
+        weights = np.asarray(rows, dtype=np.float64)
+        prior_tol = min(tol, 1e-12)
+        if np.any(np.abs(weights.sum(axis=0) - 1) > prior_tol):
             raise ValueError("Los priors originales deben ser convexos en cada banda.")
-        prior = weights[[sorted(spec).index(k) for k in ids]]
-        prior = prior / prior.sum(axis=0)
-        if not np.isfinite(prior).all() or np.any(prior <= 0):
-            raise ValueError("Prior de los modelos admitidos no representable.")
+        by_id = {key: i for i, key in enumerate(keys)}
+        prior = weights[np.asarray([by_id[k] for k in ids], dtype=int)]
+        if ids:
+            prior = prior / prior.sum(axis=0)
+    if ids and (not np.isfinite(prior).all() or np.any(prior <= 0) or
+                np.any(np.abs(prior.sum(axis=0) - 1) > min(tol, 1e-12))):
+        raise ValueError("Prior de los modelos admitidos no representable.")
     profiles = np.zeros((len(ids), bands, 3))
     source = io._object(config.get("model_profiles", {}), "perfiles")
     if set(source) - declared_ids:
@@ -489,10 +515,12 @@ def _gating(features, risks, profiles, state, config, hz, centers, prior_bins):
 
 
 def _mask(x, guides, config):
+    mode = config["mask_extraction_mode"]
+    epsilon_key, _ = MASK_EPSILONS[mode]
     with np.errstate(over="raise", invalid="raise", divide="raise", under="ignore"):
-        if config["mask_extraction_mode"] == "projected_real":
-            return io.projected_real(x, guides, config["epsilon"])
-        return np.clip(np.abs(guides) / (np.abs(x) + config["epsilon"]), 0.0, 1.0)
+        if mode == "projected_real":
+            return io.projected_real(x, guides, config[epsilon_key])
+        return np.clip(np.abs(guides) / (np.abs(x) + config[epsilon_key]), 0.0, 1.0)
 
 
 def _synthesize(directory, name, role, mix, branch):
@@ -572,12 +600,17 @@ def _synthesize(directory, name, role, mix, branch):
 def _prepare(manifest, root, fingerprints):
     if set(manifest) != {"mix_original", "inst_estimates", "voc_estimates", "branch_sdv", "branch_sdi"}:
         raise ValueError("Claves de manifiesto incompatibles con el piloto.")
+    prepared = {}
+    for name, role, key in ROLES:
+        config, cuts, vocal_bins = _global_config(manifest[f"branch_{name}"], role)
+        declared = list(io._index(manifest[key]))
+        _weights_config(config, declared, set(declared), len(cuts)-1)
+        prepared[name] = (config, cuts, vocal_bins, set(declared))
     mix = _input(root, io._object(manifest["mix_original"], "Mix"), fingerprints)
     cache, ids, hashes, roots = {}, set(), {mix.descriptor["sha256"]}, set()
     branches, summaries = {}, {}
     for name, role, key in ROLES:
-        config, cuts, vocal_bins = _global_config(manifest[f"branch_{name}"], role)
-        declared_ids = set(io._index(manifest[key]))
+        config, cuts, vocal_bins, declared_ids = prepared[name]
         items, rejected = _admit(manifest[key], role, mix, root, fingerprints, cache, ids, hashes, roots)
         admitted = [item.descriptor["id"] for item in items]
         summary = {"role": role, "config": config, "admitted": [item.descriptor for item in items],
@@ -585,6 +618,11 @@ def _prepare(manifest, root, fingerprints):
                        row for row in rejected if row["kind"] == "alignment"],
                    "warnings": []}
         summaries[name] = summary
+        mode = config["mask_extraction_mode"]
+        epsilon_key, units = MASK_EPSILONS[mode]
+        summary["mask_epsilon"] = {"mode": mode, "parameter": epsilon_key,
+                                   "value": config[epsilon_key], "units": units,
+                                   "stft_scaling": "unnormalized_forward"}
         if len(items) < 2:
             summary["consensus_suspended_reason"] = "Menos de dos estimaciones acreditadas."
             continue
@@ -614,8 +652,10 @@ def render_consensus(manifest_path, out_dir):
     mix, branches, summaries = _prepare(manifest, path.parent, fingerprints)
     io._assert_unchanged(fingerprints)
     report = {
-        "version": VERSION, "investigation": 3, "experimental": "NOT_EXECUTED", "C7": "NOT_EXECUTED",
-        "status": "SUSPENDED" if len(branches) != 2 else "OUTPUTS_WRITTEN",
+        "version": VERSION, "investigation": 3, "C7": "NOT_EXECUTED",
+        "experimental_validation": "NOT_EXECUTED",
+        "processing_status": "NOT_EXECUTED",
+        "status": "SUSPENDED",
         "mix_original": mix.descriptor, "manifest_sha256": manifest_hash,
         "config_sha256": hashlib.sha256(io._json_bytes(
             {name: summary["config"] for name, summary in summaries.items()})).hexdigest(),
@@ -639,6 +679,8 @@ def render_consensus(manifest_path, out_dir):
                 expected[name], diagnostics = _synthesize(staging, name, role, mix, branches[name])
                 report["branches"][name]["diagnostics"] = diagnostics
             report["outputs"], report["metrics"] = io.verify_export(staging, mix, expected)
+            report["processing_status"] = "EXECUTED"
+            report["status"] = "OUTPUTS_WRITTEN"
             names = ["SDV.wav", "SDI.wav", *names]
         io.write_report(staging / "report.json", report)
         io._assert_unchanged(fingerprints)
