@@ -23,9 +23,21 @@
 
 **Admisión de K=2.** El gating suave puede operar con dos entradas acreditadas; no se exige K≥3 como mínimo universal. Para admitir la rama en el perfil inicial, el manifiesto o un registro de procedencia enlazado debe identificar a ambos modelos, describir qué fortalezas distintas aportan y en qué banda o régimen tiene sentido aprovecharlas, e incluir referencias que permitan revisar la justificación. Dos modelos, dos nombres o arquitecturas distintas no demuestran complementariedad. Si falta esa justificación o no puede revisarse, registrar el motivo en `consensus_suspended_reason` y suspender la rama; no cambiar de método automáticamente. Mantener K≥3 como condición para el uso de mayor utilidad de DES efectivo previsto en §2.1, con `1≤M_top≤K` (§6.2; M_top=K es un control sin exclusión). C1 conserva K≥3.
 
-**Formatos.** El contrato heredado de entradas (Inv. 1 §6.1) contempla un Mix estéreo WAV Float32, PCM24 o PCM16. El perfil inicial de Inv. 3 especificado aquí admite esos subtipos para el **Mix**, solo WAV Float32 para las **estimaciones** y WAV IEEE Float32 para las **salidas**. Mantener estéreo L/R, frecuencia y longitud coincidentes. Los 44.100 Hz son el límite de la infraestructura del piloto, no una regla universal.
+<!-- coderabbit-ai-generated:v1 -->
 
-**Límite de reutilización.** En el [validador de Inv. 1][inv1ad], `_inspect_input` exige `FLOAT` cuando se llama para el Mix (`mix_frames=None`); la lista `BITS` se usa en la llamada para estimaciones. Esa lista es una condición de cabecera, no una validación operativa de compatibilidad ni soporte PCM24/PCM16 para las estimaciones del perfil de Inv. 3. El adaptador futuro deberá aceptar Mix PCM24/PCM16 conforme a las demás validaciones de Inv. 1 y exigir `FLOAT` para las estimaciones. Hasta que se implemente y valide ese adaptador, el Mix PCM entero no puede admitirse por reutilización directa. Las estimaciones PCM24/PCM16 quedan fuera; su eventual admisión sería una ampliación futura del adaptador, pendiente de implementación y validación. Fuera del perfil, rechazar explícitamente; no convertir ni remuestrear. Cada rama retira su propia estimación del Mix: **SDV = Mix − instrumental; SDI = Mix − vocal**. No se impone complementariedad; RES es solo diagnóstico. Sin ganancia automática, EQ, dither ni limitación.
+<!-- coderabbit-ai-generated-section:v1:68ac8024bdee516bc3d01a69696112b6d7458a148a9a514cee616d3dc1812f53 -->
+
+**Formatos.** Distinguir el contrato documental, el piloto existente y el perfil propuesto:
+
+| Nivel | Mix | Estimaciones | Salidas |
+|---|---|---|---|
+| Contrato documental de Inv. 1 (§6.1) | WAV estéreo Float32, PCM24 o PCM16. | Se conservan los requisitos de SR, canales y longitud respecto al Mix; esta fila no describe el filtro de subtipos del piloto. | El contrato general (§6.4) conserva el formato y la SR del Mix. |
+| Implementación de Inv. 1 | Solo WAV Float32: `_inspect_input(..., mix_frames=None)` usa `{"FLOAT"}`. | WAV Float32, PCM24 o PCM16. Al pasar `mix_frames=mix.descriptor["num_samples"]`, `_inspect_input` llama a `_audio_info` con `BITS`, que admite activamente `FLOAT`, `PCM_24` y `PCM_16`, además de exigir las demás validaciones. | WAV IEEE Float32. |
+| Perfil propuesto de Inv. 3 | WAV Float32, PCM24 o PCM16. | Solo WAV Float32. | WAV IEEE Float32. |
+
+**Límite de reutilización.** El [validador de Inv. 1][inv1ad] no implementa la combinación propuesta para Inv. 3. El adaptador de Inv. 3 deberá ampliar la admisión del Mix a PCM24/PCM16 y restringir explícitamente el subtipo de las estimaciones a Float32. Son cambios pendientes de implementación y validación. Los 44.100 Hz corresponden al piloto, no al contrato universal. Mantener estéreo L/R, SR y longitud coincidentes; rechazar lo que quede fuera del perfil sin convertir ni remuestrear. Cada rama retira su propia estimación del Mix: **SDV = Mix − instrumental; SDI = Mix − vocal**. No se impone complementariedad; RES es solo diagnóstico. Sin ganancia automática, EQ, dither ni limitación.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
