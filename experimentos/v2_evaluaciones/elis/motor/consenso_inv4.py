@@ -177,7 +177,37 @@ def _certificate(h, b, weights, active, lagrange, floor):
     }
 
 
-def _simplex_qp(r, prior, config):
+def _check_qp_matrix(matrix):
+    """Guarda Float64: K*eps*kappa_2 < 1; no sustituye el certificado KKT."""
+    if not np.isfinite(matrix).all():
+        return None, "nonfinite"
+    if not np.array_equal(matrix, matrix.T):
+        return None, "not_symmetric"
+    try:
+        eigenvalues = np.linalg.eigvalsh(matrix)
+    except np.linalg.LinAlgError:
+        return None, "eigenvalue_failure"
+    if not np.isfinite(eigenvalues).all():
+        return None, "eigenvalues_nonfinite"
+    lo, hi = float(eigenvalues[0]), float(eigenvalues[-1])
+    if lo <= 0.0:
+        return None, "not_positive_definite"
+    limit = 1.0 / (len(matrix) * float(np.finfo(matrix.dtype).eps))
+    # Evaluar el límite sin depender de un cociente potencialmente desbordado.
+    outside_limit = lo <= hi / limit
+    condition = hi / lo
+    if not math.isfinite(condition):
+        return None, "condition_nonfinite"
+    if outside_limit:
+        return condition, "numerically_ill_conditioned"
+    try:
+        np.linalg.cholesky(matrix)
+    except np.linalg.LinAlgError:
+        return condition, "cholesky_failed"
+    return condition, None
+
+
+def _simplex_qp(h, prior, config):
     """Conjunto activo primal para w'Rw + gamma ||w-pi||², w≥piso y sum(w)=1.
 
     Resolver el mínimo exacto de la cara por un sistema lineal (igualdad de suma).
@@ -190,10 +220,8 @@ def _simplex_qp(r, prior, config):
     k = len(prior)
     floor = config["min_model_weight"]
     gamma = config["prior_shrinkage_gamma"]
-    h = r + gamma * np.eye(k)
     b = gamma * prior
     with np.errstate(over="raise", invalid="raise", divide="raise", under="ignore"):
-        np.linalg.cholesky(h)
         w = np.full(k, 1.0 / k)
         active = np.zeros(k, dtype=bool)
         for step in range(1, config["max_iters"] + 1):
@@ -256,7 +284,9 @@ def _weights(x, votes, prior, config):
         raise ValueError("Dimensiones o tipos incompatibles para la estadística 1B.")
     report = {"state": "statistics_not_evaluable", "geometric_points": x.size,
               "observations": 0, "ess_diff": None, "mean_disagreement": None,
-              "cond_omega_reg": None, "qp_status": "not_run", "weights": prior.tolist(),
+              "cond_omega_reg": None, "cond_r_reg": None, "cond_h_qp": None,
+              "qp_cond_limit_exclusive": 1.0 / (len(prior) * float(np.finfo(np.float64).eps)),
+              "qp_status": "not_run", "weights": prior.tolist(),
               "weight_source": "prior"}
 
     def fallback(state, reason):
@@ -285,9 +315,11 @@ def _weights(x, votes, prior, config):
             d = centered.reshape(len(prior), -1)
             omega = (d @ d.T) / x.size
             v = np.diag(omega)
-            # §3.2: normalizar D(t,b) antes de promediar el mapa entre tramas.
-            disagreement = np.mean(centered**2, axis=(0, 1))
-            report["mean_disagreement"] = float(np.mean(disagreement / (disagreement + config["tau_unc"])))
+            # H4-M1: media de modelos por (f,t), normalización por celda y
+            # solo después media de la región. No es el cociente por banda de §3.2.
+            disagreement_ft = np.mean(centered**2, axis=0)
+            normalized_ft = disagreement_ft / (disagreement_ft + config["tau_unc"])
+            report["mean_disagreement"] = float(normalized_ft.mean())
             if not np.any(omega):
                 report["ess_diff"] = 0.0
                 return fallback("zero_discrepancy_consensus", "exact_zero_omega")
@@ -314,15 +346,28 @@ def _weights(x, votes, prior, config):
             report["cond_omega_reg"] = condition
             if condition > config["max_cov_cond"]:
                 return fallback("statistical_failure", "max_cov_cond_exceeded")
-            r = correlation(reg)
-            r = (r + r.T) / 2
-            if not np.isfinite(r).all():
-                return fallback("statistical_failure", "r_reg_nonfinite")
-            np.linalg.cholesky(r)
     except (FloatingPointError, OverflowError, np.linalg.LinAlgError):
         return fallback("statistical_failure", "invalid_statistical_matrix")
+    # La semántica de max_cov_cond no cambia. Estas guardas son de precisión
+    # aritmética y operan sobre las matrices efectivas del QP.
+    qp_matrix = "r_reg"
     try:
-        w, details = _simplex_qp(r, prior, config)
+        with np.errstate(over="raise", invalid="raise", divide="raise", under="ignore"):
+            r = correlation(reg)
+            # Restituir simetría de la normalización diagonal en Float64.
+            r = (r + r.T) / 2
+            report["cond_r_reg"], reason = _check_qp_matrix(r)
+            if reason:
+                return fallback("statistical_failure", f"r_reg_{reason}")
+            qp_matrix = "h_qp"
+            h = r + config["prior_shrinkage_gamma"] * np.eye(len(prior))
+            report["cond_h_qp"], reason = _check_qp_matrix(h)
+            if reason:
+                return fallback("statistical_failure", f"h_qp_{reason}")
+    except (FloatingPointError, OverflowError):
+        return fallback("statistical_failure", f"{qp_matrix}_arithmetic_invalid")
+    try:
+        w, details = _simplex_qp(h, prior, config)
     except (FloatingPointError, OverflowError, np.linalg.LinAlgError, ValueError):
         w, details = None, {"qp_status": "numerical_failure"}
     report.update(details)
@@ -434,6 +479,12 @@ def render_consensus(manifest_path, out_dir):
             "dependencies": {"python": sys.version.split()[0], "numpy": np.__version__,
                              "soundfile": sf.__version__, "libsndfile": sf.__libsndfile_version__},
             "interpretation": "Discrepancia centrada y residual; no son medidas de error acústico.",
+            "mean_disagreement_definition": "H4-M1: mean_ft(D_ft/(D_ft+tau_unc)); D_ft=mean_k(d_kft^2)",
+            "conditioning_policy": {
+                "omega_reg": "max_cov_cond",
+                "r_reg_and_h_qp": "symmetric SPD; kappa_2 < 1/(K*eps_Float64)",
+                "h_qp": "R_reg + prior_shrinkage_gamma*I",
+            },
             "branches": summaries, "outputs": outputs, "metrics": metrics,
             "validation": {"per_branch": validation},
             "processing_status": "EXECUTED", "status": "OUTPUTS_WRITTEN",
