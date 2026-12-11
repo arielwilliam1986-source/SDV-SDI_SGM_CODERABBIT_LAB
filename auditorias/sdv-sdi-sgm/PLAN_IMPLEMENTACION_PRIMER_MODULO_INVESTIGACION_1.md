@@ -47,13 +47,13 @@ Registrar por estimación el estado, la referencia a la procedencia o evidencia,
 
 Para cada rama `b` y canal `c` (L o R) calcular `X_c = STFT(Mix_c)`. De la lista de esa rama obtener `S[k,c] = STFT(estimación[k,c])` con idéntica rejilla y escala. Se extrae **una máscara de retirada por observación** según [Inv. 1 §2.2][proj]:
 
-~~`ext
+```text
 M[k,c] = clip(Re(S[k,c] · conj(X_c)) / (|X_c|² + epsilon), 0, 1)
 W[b,k] = 1/K_b
 M_b[c] = Σ_k W[b,k] · M[k,c]
 SDV_c  = iSTFT(X_c · (1 − M_instrumental[c]))
 SDI_c  = iSTFT(X_c · (1 − M_vocal[c]))
-~~~
+```
 
 Usar la misma lista y el mismo escalar `1/K_b` para ambos canales en una rama, sin renormalización local ni suavizado añadido. Las máscaras L/R pueden diferir; las señales y las salidas nunca cruzan canales ni ramas. Agregar en orden del manifiesto, después de acotar cada voto. No confundir esta media con promediar las señales antes de proyectarlas. `own_mask` calcula razones de magnitudes de pares y suaviza frecuencias; no se usa.
 
