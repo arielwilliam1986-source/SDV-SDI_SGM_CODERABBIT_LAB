@@ -34,14 +34,21 @@ La lista operativa de [§§6.1–6.2][contrato] y [§6.3.C][salidas] manda: la m
 
 **Entradas y ramas.** Mantener `mix_original`, `inst_estimates`, `voc_estimates` y configuración independiente en `branch_sdv` y `branch_sdi`. Exigir `target_scope` homogéneo y compatible en cada lista: no mezclar voz completa con solo voz principal o seca en una misma votación. Validar geometría, formato, finitud, longitud exacta, hashes, procedencia, contención y cardinalidad efectiva. Rechazar duplicados y linajes derivados/no verificables sin recuento alternativo ni reponderación silenciosa.
 
-**Evidencia para las vías directas.** En ambas, exigir `VERIFIED` documental ligado al Mix y a cada estimación exactos, con hashes, referencias resolubles y declaración del índice de muestras común. Cotejar L/R, frecuencia y longitud exactas y ausencia de transformaciones que invaliden la correspondencia. Estos controles demuestran coherencia documental; `same_sample_index` y los hashes por sí solos **no demuestran alineación acústica**.
+<!-- coderabbit-ai-generated:v1 -->
 
-| Vía | Evidencia adicional para admitir |
-|---|---|
-| `waveform` | Evidencia verificable por canal de correspondencia a nivel de muestras y de polaridad/fase coherentes respecto al Mix, incluidas las latencias del flujo de origen. Es necesaria porque la mediana cambia de observación muestra a muestra. |
-| `complex_stft` | Misma evidencia de correspondencia temporal y polaridad; comprobar además una rejilla STFT común con ventanas, salto, centrado y escala idénticos. La evidencia de origen o un diagnóstico por canal debe respaldar una referencia de fase coherente para combinar los fasores. Una rejilla idéntica no documenta por sí sola el desfase de una estimación; tampoco se exige igualdad de todos los ángulos. |
+<!-- coderabbit-ai-generated-section:v1:29efe8171707020832a7715859f2b889287b283f313d4ff1055f2f0b8e0b1cad -->
 
-La evidencia puede venir de registros de producción que acrediten esas propiedades o de comprobaciones pertinentes respaldadas y trazables, sin imponer una herramienta nueva. Si solo hay hashes, referencias y `same_sample_index`, o falta evidencia de fase/polaridad o de correspondencia para la vía seleccionada, rechazar esa vía y registrar el motivo. No corregir fase, invertir polaridad, desplazar ni modificar la longitud; tampoco sustituir la vía por otra en silencio.
+**Evidencia para las vías directas.** Para cada estimación, la admisión exige un registro verificable vinculado por `source_mix_sha256` y SHA-256 de la estimación, con ID de la ejecución de origen y referencia resoluble a su registro de producción, exportación o comprobación. Los campos siguientes son los datos que debe poder resolver el módulo; no se exige un archivo de evidencia nuevo ni una herramienta concreta:
+
+| Alcance | Campos o evidencia mínima | Condición de aceptación |
+|---|---|---|
+| Identidad y estado documental, ambas vías | `status`, `same_sample_index`, hashes de Mix y estimación, ID de ejecución, referencia, conclusión verificable y geometría L/R, SR y N. | `VERIFIED`, hashes vinculados a ambos archivos, referencia resoluble, mismo índice declarado y geometría coincidente. Esto verifica coherencia documental y vínculo de archivos, no alineación acústica. |
+| `waveform` y requisito temporal de `complex_stft` | Por canal L/R: mapeo de canal y del intervalo de muestras al Mix, latencia de la cadena de origen (en muestras a la SR declarada), si ya fue compensada en origen y desfase residual; conclusión de polaridad y coherencia de fase respecto al Mix, con referencia para cada conclusión. | La evidencia respalda el mismo intervalo e índice, sin desplazamiento residual, recorte o inversión de polaridad que invalide la correspondencia. Debe poder justificarse el resultado a partir de registros o comprobaciones respaldadas por el proyecto; una latencia desconocida, una afirmación sin respaldo o una contradicción no se aceptan. El módulo no aplica compensaciones. |
+| Solo `complex_stft` | Además, descriptor de rejilla de Mix y estimaciones: FFT, ventanas de análisis/síntesis y su periodicidad, salto en muestras, centrado y padding, origen de tramas y escala de FFT. Si analiza WAV, registrar la rejilla común aplicada; si recibe una rejilla declarada, cotejarla con la seleccionada antes de combinar. | Rejilla compatible e idéntica para la operación, y evidencia por canal de que los fasores comparten una referencia de fase coherente. No se exige que los ángulos de todos los coeficientes sean idénticos; la rejilla no demuestra por sí sola la alineación de las señales. |
+
+**Rechazo:** si la evidencia solo cubre estado, hashes, referencias o `same_sample_index`, o hay datos ausentes o contradictorios para tiempo, latencia, fase, polaridad o rejilla aplicable, rechazar la vía seleccionada. Registrar rama, vía, ID de estimación y qué dato falta o qué condición falló. No sustituir la vía ni corregir fase, polaridad, desplazamiento o longitud automáticamente. No exigir una medición ni un umbral instrumental que el proyecto no respalde.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
@@ -55,7 +62,16 @@ La evidencia puede venir de registros de producción que acrediten esas propieda
 
 **Mediana geométrica.** En cada bin y canal operar en ℂ, sin medianas separadas de Re/Im. Inicializar de forma determinista con la media compleja de las observaciones en el orden del manifiesto. Para el objetivo no ponderado usar `pi_k=1/K`. Con `epsilon_w>0` fijo, mantener la iteración de Weiszfeld regularizada: `d_k=sqrt(norm(Z_k−theta)^2+epsilon_w²)` y nuevo centro `Σ[(pi_k/d_k)·Z_k]/Σ(pi_k/d_k)`.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:a6edd6dd720321ed71505a9f7ba7da18acde5cf4260cdbd7cc2e0e7fbea40eed -->
+
 - **Parámetros del módulo:** `max_iters` entero ≥1 y `tol` finita y estrictamente positiva, en unidades de magnitud espectral de la STFT configurada. Propuesta inicial para futuras pruebas: `max_iters=50` y `tol=1e-5`. Son valores de estudio pendientes de calibración, no validados ni transferibles a otra escala. Registrar esos valores, `epsilon_w` y `den_eps` por corrida.
+
+- **Escala de `den_eps` en Weiszfeld:** `D=Σ(pi_k/d_k)` tiene unidades de **inverso de magnitud espectral**: los `pi_k` son adimensionales y tanto `d_k` como `epsilon_w` tienen las unidades de `Z_k`. Un reescalado de magnitud por `a>0`, aplicado también a `epsilon_w`, multiplica cada `d_k` por `a` y divide `D` por `a`. Para conservar la misma decisión, el umbral se divide también por `a`. El umbral controla el denominador de los pesos recíprocos; no es un piso de energía de la mezcla ni el epsilon de la proyección de Inv. 1.
+- **Configuración y validación previa:** declarar `den_eps` de Weiszfeld explícitamente, separado del umbral de IRLS, positivo, finito y en la misma escala que `D`. No hay un valor numérico justificado para este plan: queda **pendiente de calibración**. Registrar su valor y unidades, `epsilon_w` y la convención STFT (FFT, ventana y escala). Antes de habilitar el método, verificar en la escala seleccionada la comparación en y a ambos lados del umbral, la consistencia al reescalar y el tratamiento de denominadores no finitos. Un `D` finito y estrictamente mayor que el umbral permite actualizar; el caso finito insuficiente, el iterado no finito y el agotamiento conservan los resultados y diagnósticos separados descritos abajo.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - **Convergencia:** hacer como máximo `max_iters` actualizaciones; aceptar un centro finito cuando `norm(theta_nueva−theta_anterior)<tol`. Registrar por separado las celdas que convergen.
 - **Único fallback documentado:** si el denominador finito es `≤den_eps`, devolver la media compleja `Σ pi_k Z_k` de §6.3.A.4, siempre que sea finita, y registrar `weiszfeld_fallback_denominator`. Este caso no acredita convergencia.
 - **Sin salida válida:** si se agota el presupuesto sin converger, registrar `weiszfeld_non_converged`. Si hay centro, distancia o denominador no finitos, registrar `weiszfeld_invalid_iterate`. En ambos casos rechazar la salida de la rama y conservar el diagnóstico; no usar el último iterado, la media ni la mediana inicial como fallback alternativo. Tampoco entregar el par como válido. La comparación de objetivos y los fallbacks IRLS no se trasladan a Weiszfeld.
